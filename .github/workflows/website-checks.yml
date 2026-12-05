@@ -3,7 +3,7 @@ name: Website checks
 on:
   pull_request:
   push:
-    branches: [main, arena/2ab503ca-sornio-website]
+    branches: [main, 'arena/**']
   workflow_dispatch:
 
 permissions:

@@ -48,3 +48,16 @@
 .closing-form-note,.closing-interest-status{margin:6px 0 0;color:#fffaf3;font-size:9px;line-height:1.5}
 .closing-interest-status{max-width:310px;padding:12px;border:1px solid rgba(255,250,243,.65)}
 @media(max-width:600px){.closing-actions{margin-top:18px}.closing-cta{margin-top:0}}
+
+/* W04 quiet-power refinements: treat the established palette and orbital linework as a system, not decoration. */
+.hero-promise{font-size:clamp(19px,1.65vw,22px);letter-spacing:-.045em}
+.hero-stage{background-color:#23271f}
+.hero-stage:before{background:radial-gradient(ellipse at 53% 43%,rgba(193,158,111,.16),transparent 49%)}
+.stage-drawing{stroke:rgba(239,234,221,.22)}
+.stage-drawing-accent{stroke:var(--accent-light);stroke-width:1.7}
+.hero-caption{letter-spacing:.35px}
+@media(max-width:920px){.header-action{min-height:44px}.nav-toggle{width:44px;height:44px}.hero-caption{max-width:52%;line-height:1.35}.stage-index{max-width:29%;text-align:right;line-height:1.35}}
+@media(max-width:720px){.capability-option,.industry-pick{min-height:44px;height:44px}.hero-promise{font-size:19px}.footer-nav a{min-height:44px;justify-content:center;padding-block:8px}}
+@media(prefers-reduced-motion:reduce){.hero-stage:before{background:radial-gradient(ellipse at 53% 43%,rgba(193,158,111,.12),transparent 49%)}}
+[data-media-status="approved"]{overflow:hidden}
+[data-media-status="approved"]>.product-media-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#f5f2eb}

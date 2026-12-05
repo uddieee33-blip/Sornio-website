@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { capabilities } from '../data/content';
 import { Icon } from './Brand';
+import { ProductMedia } from './ProductMedia';
 
 const sectionIcons = {
   billing: 'receipt', inventory: 'stock', purchasing: 'purchase',
@@ -67,7 +68,7 @@ export function ProductExperience() {
               <p>{current.description}</p>
               <span className="concept-stamp">CONCEPT · SAMPLE FIGURES · NOT RELEASED SOFTWARE</span>
             </div>
-            <div className="concept-window" key={`window-${current.id}`} role="region" aria-label={`${current.label} conceptual interface`} aria-live="polite">
+            <ProductMedia slot="workflowWorkspace" className="concept-window" key={`window-${current.id}`} role="region" aria-label={`${current.label} conceptual interface`} aria-live="polite">
               <div className="concept-titlebar">
                 <span className="titlebar-mark"><i/><i/><i/></span>
                 <span>SORNIO / WORKSPACE CONCEPT</span>
@@ -113,7 +114,7 @@ export function ProductExperience() {
                   <div className="concept-foot"><span>{current.stamp}</span><span>FICTIONAL SCENARIO</span></div>
                 </div>
               </div>
-            </div>
+            </ProductMedia>
             <span className="focus-edge-note">A WORKING CONCEPT, NOT AN APPLICATION SCREENSHOT</span>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { Icon, SornioMark } from './Brand';
+import { ProductMedia } from './ProductMedia';
 
 function setTilt(event, strength = 1) {
   if (event.pointerType !== 'mouse') return;
@@ -21,8 +22,8 @@ export function Hero() {
         <p className="hero-eyebrow"><span className="eyebrow-mark"/>A BUSINESS OPERATING SYSTEM · IN THE MAKING</p>
         <h1>Powering<br/><em>Possibilities.</em></h1>
         <div className="hero-support">
-          <p className="hero-promise">A more intelligent way to run your business.</p>
-          <p className="hero-detail">Sornio brings billing, inventory, purchasing and the work around them into one considered experience.</p>
+          <p className="hero-promise">Small business, big numbers.</p>
+          <p className="hero-detail">An operating system in the making, designed to bring billing, inventory and purchasing into a clearer daily picture.</p>
           <a className="quiet-link" href="#capabilities">See how the pieces fit <Icon name="arrow" size={17}/></a>
         </div>
         <div className="hero-edition"><span>01</span><span>HUMAN-CENTERED PRECISION</span><span>INDIA · DESIGNED FOR WHAT’S NEXT</span></div>
@@ -41,13 +42,13 @@ export function Hero() {
         <div className="hero-satellite satellite-side"><span className="satellite-glyph"><Icon name="stock" size={17}/></span><b>Stock</b><span>in the picture</span></div>
         <div className="hero-satellite satellite-bottom"><span className="satellite-glyph"><Icon name="purchase" size={17}/></span><b>Replenish</b><span>when it makes sense</span></div>
         <div className="hero-laptop" aria-hidden="true">
-          <div className="laptop-screen">
+          <ProductMedia slot="heroWorkspace" className="laptop-screen">
             <div className="laptop-top"><SornioMark size={16}/><span>THE SORNIO WORKSPACE</span><i/></div>
             <div className="laptop-welcome"><span>CONCEPT · SAMPLE STORE</span><b>Good afternoon.</b><small>Here’s the shape of today.</small></div>
             <div className="laptop-stat"><span>SALES / SAMPLE</span><b>₹ 4,280</b><div className="laptop-bars"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div>
             <div className="laptop-rows"><span><i/> Billing <b>in view</b></span><span><i/> Inventory <b>in view</b></span><span><i/> Purchasing <b>in view</b></span></div>
             <div className="laptop-window-mark"><SornioMark size={25}/></div>
-          </div>
+          </ProductMedia>
           <div className="laptop-base"/>
         </div>
         <figcaption className="hero-caption"><span className="caption-pip"/>Conceptual interface · fictional sample figures · not an application screenshot</figcaption>

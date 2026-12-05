@@ -1,3 +1,4 @@
+import { mkdir, writeFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -20,7 +21,9 @@ test.beforeEach(async ({ page }) => {
 
 test('opening narrative, local nav, and all same-page destinations are present', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: /Powering.*Possibilities/i })).toBeVisible();
-  await expect(page.getByText('A more intelligent way to run your business.')).toBeVisible();
+  await expect(page.getByText('Small business, big numbers.')).toBeVisible();
+  await expect(page.locator('.hero-detail')).toContainText('operating system in the making');
+  await expect(page.locator('.hero-caption')).toContainText('not an application screenshot');
   await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible();
   const targets = await page.locator('a[href^="#"]').evaluateAll((links) => links.map((link) => ({ href: link.getAttribute('href'), found: Boolean(document.querySelector(link.getAttribute('href'))) })));
   expect(targets.length).toBeGreaterThanOrEqual(20);
@@ -70,6 +73,8 @@ test('the scroll-linked complexity sequence assembles the operations', async ({ 
 });
 
 test('product concepts change the sample workspace without implying released software', async ({ page }) => {
+  await expect(page.locator('[data-product-media="heroWorkspace"]')).toHaveAttribute('data-media-status', 'concept');
+  await expect(page.locator('[data-product-media="workflowWorkspace"]')).toHaveAttribute('data-media-status', 'concept');
   await page.getByRole('button', { name: /Purchasing/ }).click();
   await expect(page.getByRole('button', { name: /Purchasing/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('region', { name: 'Purchasing conceptual interface' })).toContainText('₹ 18,640');
@@ -126,13 +131,35 @@ test('the pre-launch interest form confirms honestly without sending or retainin
   expect(formRequests).toEqual([]);
 });
 
-test('reduced motion removes the moving story and preserves its static equivalent', async ({ page }) => {
+test('reduced motion stops an active story and preserves its static equivalent', async ({ page }) => {
+  const section = await page.locator('.clarity-chapter').evaluate((element) => ({
+    top: element.offsetTop,
+    travel: element.offsetHeight - element.querySelector('.clarity-sticky').offsetHeight,
+  }));
+  await page.evaluate(({ top, travel }) => window.scrollTo({ top: top + travel * .45, behavior: 'instant' }), section);
+  await page.waitForTimeout(100);
+  await expect(page.locator('.clarity-stage')).not.toHaveAttribute('data-progress', '0');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.reload();
   await expect(page.locator('.site-shell')).toHaveClass(/motion-reduced/);
-  const motion = await page.locator('.clarity-node').first().evaluate((node) => getComputedStyle(node).transform);
-  expect(motion).toBe('none');
+  await expect(page.locator('.clarity-stage')).toHaveAttribute('data-progress', '0');
+  const nodeState = await page.locator('.clarity-node').first().evaluate((node) => ({
+    computedTransform: getComputedStyle(node).transform,
+    inlineTransform: node.style.transform,
+  }));
+  expect(nodeState.computedTransform).toBe('none');
+  expect(nodeState.inlineTransform).toBe('');
   await expect(page.getByText('Billing', { exact: true }).first()).toBeVisible();
+});
+
+test('mobile controls provide 44-pixel touch targets', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const navToggle = await page.getByRole('button', { name: 'Open navigation' }).boundingBox();
+  expect(navToggle.width).toBeGreaterThanOrEqual(44);
+  expect(navToggle.height).toBeGreaterThanOrEqual(44);
+  for (const selector of ['.capability-option', '.industry-pick', '.footer-nav a']) {
+    const target = await page.locator(selector).first().boundingBox();
+    expect(target.height, `${selector} touch target`).toBeGreaterThanOrEqual(44);
+  }
 });
 
 test('desktop, iPad and mobile pass automated accessibility checks', async ({ page }) => {
@@ -148,9 +175,27 @@ test('desktop, iPad and mobile pass automated accessibility checks', async ({ pa
       }
       window.scrollTo(0, 0);
     });
-    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
-    reports.push({ viewport: viewport.name, violations: result.violations.map((issue) => `${issue.id}: ${issue.help}`) });
+    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa', 'best-practice']).analyze();
+    reports.push({
+      viewport: viewport.name,
+      violations: result.violations.map((issue) => ({
+        id: issue.id,
+        impact: issue.impact,
+        help: issue.help,
+        nodeCount: issue.nodes.length,
+        targets: issue.nodes.map((node) => node.target),
+      })),
+    });
   }
+  const reportDirectory = process.env.A11Y_REPORT_DIR ?? 'artifacts/w04/accessibility';
+  await mkdir(reportDirectory, { recursive: true });
+  await writeFile(`${reportDirectory}/axe-report.json`, `${JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    tool: 'axe-core via @axe-core/playwright, executed in Playwright Chromium',
+    tags: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa', 'best-practice'],
+    viewports: reports,
+    limitation: 'Automated rules and these three viewport runs do not establish complete WCAG 2.2 AA conformance; manual assistive-technology and expert review remain necessary.',
+  }, null, 2)}\n`);
   expect(reports, JSON.stringify(reports, null, 2)).toEqual([
     { viewport: 'desktop', violations: [] },
     { viewport: 'iPad portrait', violations: [] },

@@ -1,0 +1,352 @@
+{
+  "measuredAt": "2026-12-05T20:15:29.327Z",
+  "method": "Three fresh Chromium contexts each at 1440x1000 desktop and 390x844 mobile emulation against the local Vite production preview; no CPU/network throttling, external CDN or field telemetry. LCP and CLS are synthetic local-browser observations, not Lighthouse or real-user guarantees. INP is not reported: one scripted capability-selector click is recorded as a narrow synthetic Event Timing duration, not a representative field interaction sequence. Long tasks are reported when the browser exposes them.",
+  "baseURL": "http://127.0.0.1:4173",
+  "assets": [
+    {
+      "file": "index.html",
+      "bytes": 1010,
+      "gzipBytes": 469
+    },
+    {
+      "file": "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+      "bytes": 36932,
+      "gzipBytes": 36852
+    },
+    {
+      "file": "assets/index-BY_chGEF.js",
+      "bytes": 266023,
+      "gzipBytes": 80666
+    },
+    {
+      "file": "assets/index-DwpvZEBf.css",
+      "bytes": 52915,
+      "gzipBytes": 12395
+    },
+    {
+      "file": "assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+      "bytes": 24836,
+      "gzipBytes": 24864
+    }
+  ],
+  "freshContextRuns": [
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 1,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 947,
+      "navigation": {
+        "responseStartMs": 3,
+        "domContentLoadedMs": 40,
+        "loadEventMs": 40,
+        "firstContentfulPaintMs": 188
+      },
+      "observedLargestContentfulPaintMs": 188,
+      "cumulativeLayoutShiftBeforeScroll": 0.0055,
+      "longTaskCount": 0,
+      "longTaskDurationMs": 0,
+      "resourceCount": 4,
+      "transferredResourceBytes": 156029,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-BY_chGEF.js",
+          "durationMs": 15,
+          "decodedBytes": 266023,
+          "transferBytes": 80966
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-DwpvZEBf.css",
+          "durationMs": 16,
+          "decodedBytes": 52915,
+          "transferBytes": 12695
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 66,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 65,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 56
+    },
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 2,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 931,
+      "navigation": {
+        "responseStartMs": 2,
+        "domContentLoadedMs": 41,
+        "loadEventMs": 42,
+        "firstContentfulPaintMs": 168
+      },
+      "observedLargestContentfulPaintMs": 168,
+      "cumulativeLayoutShiftBeforeScroll": 0.0055,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 50,
+      "resourceCount": 4,
+      "transferredResourceBytes": 156029,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-BY_chGEF.js",
+          "durationMs": 22,
+          "decodedBytes": 266023,
+          "transferBytes": 80966
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-DwpvZEBf.css",
+          "durationMs": 23,
+          "decodedBytes": 52915,
+          "transferBytes": 12695
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 50,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 50,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 56
+    },
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 3,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 925,
+      "navigation": {
+        "responseStartMs": 3,
+        "domContentLoadedMs": 41,
+        "loadEventMs": 41,
+        "firstContentfulPaintMs": 180
+      },
+      "observedLargestContentfulPaintMs": 180,
+      "cumulativeLayoutShiftBeforeScroll": 0.0055,
+      "longTaskCount": 0,
+      "longTaskDurationMs": 0,
+      "resourceCount": 4,
+      "transferredResourceBytes": 156029,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-BY_chGEF.js",
+          "durationMs": 21,
+          "decodedBytes": 266023,
+          "transferBytes": 80966
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-DwpvZEBf.css",
+          "durationMs": 14,
+          "decodedBytes": 52915,
+          "transferBytes": 12695
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 51,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 51,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 56
+    },
+    {
+      "deviceProfile": "Mobile Chromium emulation 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "iteration": 1,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 956,
+      "navigation": {
+        "responseStartMs": 2,
+        "domContentLoadedMs": 44,
+        "loadEventMs": 44,
+        "firstContentfulPaintMs": 188
+      },
+      "observedLargestContentfulPaintMs": 188,
+      "cumulativeLayoutShiftBeforeScroll": 0,
+      "longTaskCount": 0,
+      "longTaskDurationMs": 0,
+      "resourceCount": 4,
+      "transferredResourceBytes": 156029,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-BY_chGEF.js",
+          "durationMs": 17,
+          "decodedBytes": 266023,
+          "transferBytes": 80966
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-DwpvZEBf.css",
+          "durationMs": 11,
+          "decodedBytes": 52915,
+          "transferBytes": 12695
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 59,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 60,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 32
+    },
+    {
+      "deviceProfile": "Mobile Chromium emulation 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "iteration": 2,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 933,
+      "navigation": {
+        "responseStartMs": 3,
+        "domContentLoadedMs": 39,
+        "loadEventMs": 40,
+        "firstContentfulPaintMs": 144
+      },
+      "observedLargestContentfulPaintMs": 144,
+      "cumulativeLayoutShiftBeforeScroll": 0,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 51,
+      "resourceCount": 4,
+      "transferredResourceBytes": 156029,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-BY_chGEF.js",
+          "durationMs": 14,
+          "decodedBytes": 266023,
+          "transferBytes": 80966
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-DwpvZEBf.css",
+          "durationMs": 11,
+          "decodedBytes": 52915,
+          "transferBytes": 12695
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 49,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 49,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 32
+    },
+    {
+      "deviceProfile": "Mobile Chromium emulation 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "iteration": 3,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 907,
+      "navigation": {
+        "responseStartMs": 3,
+        "domContentLoadedMs": 39,
+        "loadEventMs": 39,
+        "firstContentfulPaintMs": 152
+      },
+      "observedLargestContentfulPaintMs": 152,
+      "cumulativeLayoutShiftBeforeScroll": 0,
+      "longTaskCount": 0,
+      "longTaskDurationMs": 0,
+      "resourceCount": 4,
+      "transferredResourceBytes": 156029,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-BY_chGEF.js",
+          "durationMs": 15,
+          "decodedBytes": 266023,
+          "transferBytes": 80966
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-DwpvZEBf.css",
+          "durationMs": 15,
+          "decodedBytes": 52915,
+          "transferBytes": 12695
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 50,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 50,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 32
+    }
+  ]
+}

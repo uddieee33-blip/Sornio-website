@@ -7,18 +7,26 @@ const scatter = [
   { x: 62, y: -132, r: 5 },
 ];
 
-export function ClarityStory() {
+export function ClarityStory({ motionReduced = false }) {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
-    if (!section || !stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const compactViewport = window.matchMedia('(max-width: 720px)');
+    if (!section || !stage || motionReduced || compactViewport.matches) return undefined;
     const nodes = [...stage.querySelectorAll('[data-assembly-node]')];
     const paths = [...stage.querySelectorAll('.assembly-path')];
     let frame = 0;
     const paint = () => {
+      if (compactViewport.matches) {
+        nodes.forEach((node) => node.style.removeProperty('transform'));
+        paths.forEach((path) => path.style.removeProperty('stroke-dashoffset'));
+        stage.dataset.progress = '0';
+        frame = 0;
+        return;
+      }
       const box = section.getBoundingClientRect();
       const sticky = section.querySelector('.clarity-sticky');
       const stickyTop = Number.parseFloat(getComputedStyle(sticky).top) || 0;
@@ -37,7 +45,7 @@ export function ClarityStory() {
       frame = 0;
     };
     const requestPaint = () => {
-      if (!frame) frame = window.requestAnimationFrame(paint);
+      if (!compactViewport.matches && !frame) frame = window.requestAnimationFrame(paint);
     };
     paint();
     window.addEventListener('scroll', requestPaint, { passive: true });
@@ -46,8 +54,11 @@ export function ClarityStory() {
       window.removeEventListener('scroll', requestPaint);
       window.removeEventListener('resize', requestPaint);
       if (frame) window.cancelAnimationFrame(frame);
+      nodes.forEach((node) => node.style.removeProperty('transform'));
+      paths.forEach((path) => path.style.removeProperty('stroke-dashoffset'));
+      stage.dataset.progress = '0';
     };
-  }, []);
+  }, [motionReduced]);
 
   return (
     <section id="capabilities" className="clarity-chapter" ref={sectionRef}>

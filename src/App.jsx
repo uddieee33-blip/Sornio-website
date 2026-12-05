@@ -115,8 +115,12 @@ export default function App() {
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setMotionReduced(media.matches);
-    media.addEventListener?.('change', update);
-    return () => media.removeEventListener?.('change', update);
+    if (media.addEventListener) media.addEventListener('change', update);
+    else media.addListener(update);
+    return () => {
+      if (media.removeEventListener) media.removeEventListener('change', update);
+      else media.removeListener(update);
+    };
   }, []);
 
   useEffect(() => {
@@ -143,7 +147,7 @@ export default function App() {
       <Header />
       <main id="content">
         <Hero />
-        <ClarityStory />
+        <ClarityStory motionReduced={motionReduced} />
         <ProductExperience />
         <IndustryExperience />
         <ConfidenceStory />
