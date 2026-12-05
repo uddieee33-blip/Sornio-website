@@ -1,0 +1,42 @@
+name: Website checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, arena/2ab503ca-sornio-website]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, build, browser and accessibility checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Lint source
+        run: npm run lint
+      - name: Build production site
+        run: npm run build
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run responsive, interaction and axe checks
+        run: npm run test:browser
+      - name: Keep test output when checks fail
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-browser-test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

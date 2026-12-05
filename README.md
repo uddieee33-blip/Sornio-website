@@ -1,6 +1,6 @@
-# Sornio — Official Website
+# Sornio — Powering Possibilities
 
-A responsive, single-page brand and product experience for Sornio, an intelligent, offline-first business operating system in development. The site is built with React, JSX and Vite; it is not a Next.js or TypeScript project. DM Sans and Manrope are self-hosted from Fontsource to avoid a third-party font request at runtime.
+A responsive, single-page digital exhibition for Sornio, a business operating system **in development**. The website uses React, JSX and Vite. DM Sans and Manrope variable fonts are self-hosted from Fontsource; the running page has no third-party font or analytics request.
 
 ## Run and verify
 
@@ -9,26 +9,40 @@ npm ci
 npm run dev
 npm run lint
 npm run build
+npx playwright install --with-deps chromium
+npm run test:browser
+npm run evidence
+npm run measure:production
 ```
 
-`vercel.json` declares Vite, `npm ci`, `npm run build`, and the `dist` output directory for branch preview deployments.
+`npm run test:browser` starts the Vite production preview on port 4173 and checks responsive layouts, navigation destinations, product/industry selectors, keyboard/Escape behavior, reduced motion, the honest interest form, roadmap labels and axe-core accessibility. `npm run evidence` saves viewport and chapter screenshots under `artifacts/w03/`. `npm run measure:production` writes raw asset sizes plus repeatable local Chromium timings to `artifacts/w03/performance.json`. Optional `CHROMIUM_EXECUTABLE_PATH`, `CHROMIUM_ARGS`, and `BASE_URL` environment variables support custom browser and preview setups.
 
-## Product and brand integrity
+`.github/workflows/website-checks.yml` runs lint, production build and browser/accessibility checks on pull requests and pushes to the website branches. `vercel.json` retains the Vite static build configuration for branch previews.
 
-- The repository did not contain an approved Sornio logo. The site uses a restrained **temporary text wordmark** and a CSS-drawn placeholder mark. Replace those with founder-approved assets when available; the mark is not represented as approved identity artwork.
-- The workspace, interface figures, sample products and industry scenarios are **conceptual illustrations with fictional sample data**, not genuine application screenshots or released software.
-- Feature principles and roadmap functions are presented as in development, not as commercially available capabilities. Windows is the planned initial platform; Android, iPhone, iPad and macOS are future possibilities.
-- The interest form is a front-end interaction only. No email is transmitted or stored, and the confirmation discloses that limitation.
-- There are no installer downloads, prices, customer claims, testimonials or fabricated contact details.
+## Content and brand integrity
 
-## QA evidence
+- The Sornio logo is not approved. The site retains a clearly documented **temporary wordmark** exploration; the preview favicon is also marked temporary. See `public/brand/asset-guide.md` before replacing either with founder-approved artwork.
+- The workspace, device frames, figures, sample products, business scenes and UI are **original conceptual illustrations with fictional sample data**—not application screenshots, customers, endorsements or released software. Replacement notes live in `public/product/asset-guide.md`.
+- Windows is the first planned commercial platform. Android, iPhone, iPad and macOS are future possibilities only. No installer, price or available download is offered.
+- Product confidence principles and capabilities remain explicitly in development; there is no public support channel yet.
+- The pre-launch interest form is a local-only demonstration. Submission sends and stores nothing; its confirmation states this plainly. No analytics are installed.
 
-Screenshots captured from the production build after scrolling through the reveal animations:
+## W03 visual QA evidence
 
-- `artifacts/qa/desktop-1440.png` — 1440 × 4869
-- `artifacts/qa/tablet-768.png` — 768 × 4706
-- `artifacts/qa/mobile-390.png` — 390 × 5435
+The production preview was rendered and inspected at desktop, iPad landscape/portrait, mobile and small-mobile sizes. The screenshots below are captured from a real headless Chromium session—not mockups:
 
-Headless Chromium/Playwright checks also covered 1920, 1280, 1024, 430 and 320 px widths. All eight viewport widths had no horizontal overflow; all 15 same-page navigation targets resolve. Product tabs, industry selection, mobile menu keyboard open/Escape close, form feedback, visible keyboard focus and reduced-motion settings were exercised. axe-core reported zero WCAG 2.1 A/AA or best-practice violations at desktop, tablet and mobile sizes.
+- `artifacts/w03/desktop-1440.png`, `ipad-landscape-1180.png`, `ipad-portrait-820.png`, `mobile-390.png`, `small-mobile-320.png` — opening view at five deliberate compositions (the full page is approximately 8.2–9.0k px tall, depending on viewport).
+- `artifacts/w03/desktop-complexity-mid-motion.png` — mid-transition operational-clarity story.
+- `artifacts/w03/desktop-product.png`, `desktop-industries.png`, `desktop-confidence.png`, `desktop-platforms.png`, `desktop-closing.png` — chapter-level desktop inspection.
+- `artifacts/w03/ipad-portrait-platforms.png`, `mobile-product.png`, `mobile-platforms.png` — focused responsive composition checks.
+- `artifacts/w03/performance.json` — three fresh-context local production-preview measurements and source asset byte counts.
 
-The production bundle is approximately 86 KB gzip for JavaScript and CSS combined (240.86 KB JS / 74.35 KB gzip; 38.50 KB CSS / 11.67 KB gzip; 0.60 KB HTML / 0.35 KB gzip), plus about 127 KB of locally served WOFF2 fonts. A sandbox loopback Chromium run measured 46 ms DOMContentLoaded and 46 ms load; this is a local synthetic measurement, not a Lighthouse score or a real-user network benchmark.
+The browser suite passes **10 tests**. Layout bounds were checked at 1920, 1440, 1280, 1180, 1024, 820, 768, 430, 390 and 320 CSS-pixel widths. axe-core reported zero WCAG 2.1 A/AA and best-practice violations at desktop, iPad portrait and mobile sizes. Tests also cover keyboard-visible focus, Escape close/return focus, all same-page targets, a mid-scroll assembly state, no-download/future-platform language and a pre-launch form submission with no network request.
+
+## Bundle and local performance measurements
+
+Against the historical W02 production build, W03 is approximately **7.3 KB higher in combined JavaScript/CSS gzip size**, while the self-hosted font files are approximately **65 KB smaller** because only the Latin subsets are shipped. For the final W03 build, Vite reported JavaScript **264.90 KB / 81.05 KB gzip**, CSS **51.89 KB / 12.27 KB gzip**, HTML **1.01 KB / 0.46 KB gzip**, plus two self-hosted WOFF2 files totaling **61.77 KB**. The Vite-reported JavaScript + CSS gzip total is **93.32 KB** (W02: **86.02 KB**); JavaScript is about **6.70 KB gzip larger** and CSS about **0.60 KB gzip larger**. Raw/gzip byte details from the production `dist` output are in `performance.json`.
+
+Three fresh Chromium contexts against the local production preview reported median DOMContentLoaded **40 ms**, load **40 ms**, first contentful paint **160 ms**, and observed largest-contentful paint **160 ms**, with **0.0047 CLS** before scrolling and about **155.4 KB** of transferred JS/CSS/font resources. These are synthetic sandbox/loopback measurements—not Lighthouse scores, production-network measurements or real-user performance guarantees. The recorded W02 reference was a single local loopback measurement of 46 ms DOMContentLoaded/load, so timing comparisons are indicative only.
+
+W02 before-screenshots remain in `artifacts/qa/`; W03 screenshots are retained separately in `artifacts/w03/`.
