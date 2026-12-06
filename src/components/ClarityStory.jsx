@@ -40,7 +40,7 @@ export function ClarityStory({ motionReduced = false }) {
         node.style.transform = `translate3d(${from.x * remaining}px, ${from.y * remaining}px, 0) rotate(${from.r * remaining}deg)`;
       });
       paths.forEach((path) => {
-        path.style.strokeDashoffset = `${Math.max(0, 260 * (1 - progress))}`;
+        path.style.strokeDashoffset = `${Math.max(0, 440 * (1 - progress))}`;
       });
       frame = 0;
     };
@@ -71,9 +71,9 @@ export function ClarityStory({ motionReduced = false }) {
           </div>
           <div className="clarity-stage" ref={stageRef} data-progress="0" aria-label="A conceptual motion story: separate business operations gather into one connected system">
             <svg className="clarity-lines" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
-              <path className="assembly-path" d="M182 102Q500 230 500 230"/><path className="assembly-path" d="M818 102Q500 230 500 230"/>
-              <path className="assembly-path" d="M175 362Q500 230 500 230"/><path className="assembly-path" d="M825 362Q500 230 500 230"/>
-              <path className="assembly-path" d="M500 42V230"/>
+              <path className="assembly-path" d="M500 60Q500 150 500 230"/><path className="assembly-path" d="M870 230Q690 230 500 230"/>
+              <path className="assembly-path" d="M120 230Q310 230 500 230"/><path className="assembly-path" d="M500 410Q500 325 500 230"/>
+              <path className="assembly-path" d="M830 380Q690 320 500 230"/>
             </svg>
             <div className="assembly-core"><span className="core-ring ring-outer"/><span className="core-ring ring-inner"/><span className="core-logo"><SornioMark size={27}/></span><strong>sornio</strong><small>ONE OPERATING IDEA</small></div>
             <div className="clarity-node node-billing" data-assembly-node="0"><span className="node-icon"><Icon name="receipt" size={16}/></span><span><small>01 / EXCHANGE</small><b>Billing</b></span><i className="node-signal"/></div>
