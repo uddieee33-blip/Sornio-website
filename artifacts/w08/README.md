@@ -99,10 +99,11 @@ Bundle (gzip): JS **136 KB** + CSS **18 KB**; lazy Three.js chunk **122 KB**; fo
 ## 10. Publication
 
 - Branch: `arena/d549610d-sornio-website`
-- Starting SHA: `fd378e54c36e7fef1852fe675c65efcc6d8eb8c5`
-- Final SHA: _recorded at delivery_
-- PR: _recorded at delivery_
-- Vercel preview: _recorded at delivery_
+- Starting SHA: `fd378e54c36e7fef1852fe675c65efcc6d8eb8c5` (W05 refinement, PR #3)
+- Implementation SHA: `04b64a6cac5228f05dafe743571cd306b33ea762` (W08 commit)
+- PR: **#4** — https://github.com/uddieee33-blip/Sornio-website/pull/4
+- Vercel preview: **https://jdc-3390-git-arena-d549610d-sornio-website-uddieee-chhabra.vercel.app** — the Vercel GitHub integration reports the deployment **Ready** and the `Vercel` PR check **passed**; the URL is branch-scoped to `arena-d549610d`.
+- Verification limitation: the preview is behind **Vercel deployment protection** (SSO login), so neither the sandbox (restricted egress) nor the page fetcher could load its contents anonymously; the connected Vercel token also lacks scope to read the `jdc-3390` project (its account lists no projects). Verification therefore rests on the passing Vercel GitHub check, the bot deployment report, and the branch-scoped URL — not on an independent page load.
 - No merge to `main`, no production launch, no fabricated release content.
 
 ## 11. Remaining limitations
