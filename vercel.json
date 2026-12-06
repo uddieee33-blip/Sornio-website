@@ -1,0 +1,13 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci",
+  "rewrites": [
+    { "source": "/product", "destination": "/index.html" },
+    { "source": "/our-story", "destination": "/index.html" },
+    { "source": "/downloads", "destination": "/index.html" },
+    { "source": "/whats-new", "destination": "/index.html" },
+    { "source": "/support", "destination": "/index.html" }
+  ]
+}
