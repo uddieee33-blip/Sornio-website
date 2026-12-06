@@ -1,4 +1,5 @@
-import { Icon } from './Brand';
+import { SornioMark } from './Brand';
+import { MaskedHeading } from './MaskedHeading';
 
 const principles = [
   ['01', 'Keep the day moving', 'Offline-first operation is a design aim. Exact workflows and limits will be clear before release.'],
@@ -10,15 +11,15 @@ export function ConfidenceStory() {
   return (
     <section id="about" className="confidence-chapter" data-reveal>
       <div className="chapter-shell confidence-shell">
-        <div className="chapter-index chapter-index-light"><span>05</span><span>Confidence by design</span><span className="chapter-rule" /></div>
+        <div className="chapter-index chapter-index-light" data-chapter-index><span>05</span><span>Confidence by design</span><span className="chapter-rule" /></div>
         <div className="confidence-intro">
           <p className="micro-label">ABOUT THE WAY WE’RE BUILDING</p>
-          <h2>Let the technology<br/><em>hold the detail.</em></h2>
+          <MaskedHeading as="h2" lines={[<span key="a">Let the technology</span>, <em key="b">hold the detail.</em>]} />
           <p className="confidence-lead">So the person running the business can stay with the work, the customer and the next good decision.</p>
         </div>
 
         <div className="confidence-composition">
-          <div className="confidence-map" role="img" aria-label="Conceptual diagram showing day-to-day business work, locally considered data, and a planned recovery path">
+          <div className="confidence-map" data-parallax="0.08" role="img" aria-label="Conceptual diagram showing day-to-day business work, locally considered data, and a planned recovery path">
             <svg className="confidence-drawing" viewBox="0 0 700 520" aria-hidden="true">
               <path className="confidence-path path-a" d="M99 230C122 91 254 40 365 85s183 150 133 268c-51 119-210 144-322 80C101 384 78 314 99 230Z"/>
               <path className="confidence-path path-b" d="M166 230c17-90 108-137 190-108 75 26 123 107 91 181-34 79-128 109-211 65-54-29-80-77-70-138Z"/>
@@ -45,7 +46,7 @@ export function ConfidenceStory() {
             ))}
           </div>
         </div>
-        <div className="confidence-footnote"><Icon name="spark" size={16}/><span>Trust is earned in the details—and in saying clearly what is still being built.</span></div>
+        <div className="confidence-footnote"><SornioMark size={15}/><span>Trust is earned in the details—and in saying clearly what is still being built.</span></div>
       </div>
     </section>
   );

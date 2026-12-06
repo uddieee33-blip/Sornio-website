@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon, SornioMark, Wordmark } from './components/Brand';
+import { MaskedHeading } from './components/MaskedHeading';
 import { ClarityStory } from './components/ClarityStory';
 import { ConfidenceStory } from './components/ConfidenceStory';
 import { Hero } from './components/Hero';
@@ -10,6 +11,8 @@ import { PlatformExperience } from './components/PlatformExperience';
 import { ProductExperience } from './components/ProductExperience';
 import { usePrefersReducedMotion } from './motion/usePrefersReducedMotion';
 import { useRevealObserver } from './motion/useRevealObserver';
+import { initSmoothScroll, destroySmoothScroll } from './motion/scroll';
+import { initChoreography, refreshChoreography } from './motion/choreography';
 import { getPage } from './pages/CompanyPages';
 
 const navigation = [
@@ -90,7 +93,7 @@ function ClosingStatement() {
       <div className="closing-architecture" aria-hidden="true"><span/><span/><span/><span/><span/></div>
       <div className="chapter-shell closing-inner">
         <p className="micro-label">BUILT FOR WHAT COMES NEXT</p>
-        <h2>Your business.<br/><em>Your possibilities.</em></h2>
+        <MaskedHeading as="h2" lines={[<span key="a">Your business.</span>, <em key="b">Your possibilities.</em>]} />
         <div className="closing-bottomline">
           <p>Sornio. Powering Possibilities.<br/>A more considered operating system for business, in the making.</p>
           <div className="closing-actions">
@@ -137,6 +140,27 @@ function Footer() {
 export default function App() {
   const motionReduced = usePrefersReducedMotion();
   useRevealObserver(motionReduced);
+
+  useEffect(() => {
+    const lenis = initSmoothScroll();
+    const choreography = initChoreography({ reducedMotion: motionReduced });
+    const settle = () => {
+      choreography.refresh();
+      refreshChoreography();
+    };
+    document.fonts?.ready.then(settle);
+    window.addEventListener('load', settle);
+    window.__sornioMotion = {
+      ...(window.__sornioMotion ?? {}),
+      reducedMotion: motionReduced,
+      smoothScrollRequested: Boolean(lenis),
+    };
+    return () => {
+      window.removeEventListener('load', settle);
+      choreography.kill();
+      destroySmoothScroll();
+    };
+  }, [motionReduced]);
 
   const page = getPage(window.location.pathname.endsWith('/') && window.location.pathname !== '/' ? window.location.pathname.slice(0, -1) : window.location.pathname);
 

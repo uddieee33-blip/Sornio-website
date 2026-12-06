@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { platforms } from '../data/content';
 import { Icon, SornioMark } from './Brand';
+import { MaskedHeading } from './MaskedHeading';
 
 function DeviceWindow({ platform }) {
   return (
@@ -41,13 +42,13 @@ export function PlatformExperience() {
   return (
     <section id="platforms" className="platform-chapter chapter-space" data-reveal>
       <div className="chapter-shell">
-        <div className="chapter-index"><span>09</span><span>A connected future</span><span className="chapter-rule" /></div>
+        <div className="chapter-index" data-chapter-index><span>09</span><span>A connected future</span><span className="chapter-rule" /></div>
         <div className="platform-heading">
-          <div><p className="micro-label">ONE IDEA · MORE THAN ONE SCREEN</p><h2>Start with Windows.<br/><em>Leave room for more.</em></h2></div>
+          <div><p className="micro-label">ONE IDEA · MORE THAN ONE SCREEN</p><MaskedHeading as="h2" lines={[<span key="a">Start with Windows.</span>, <em key="b">Leave room for more.</em>]} /></div>
           <p className="section-lead">Windows is the first planned commercial platform. Android, iPhone, iPad and macOS are future possibilities—not available apps.</p>
         </div>
 
-        <div className="device-exhibit" onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
+        <div className="device-exhibit" data-parallax="0.06" onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
           <div className="device-orbit orbit-a"/><div className="device-orbit orbit-b"/><div className="device-light"/>
           {platforms.map((platform) => <DeviceWindow platform={platform} key={platform.id}/>)}
           <span className="device-exhibit-caption">CONCEPTUAL DEVICE STUDIES · NO APPLICATIONS ARE AVAILABLE</span>

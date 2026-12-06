@@ -1,5 +1,6 @@
 import { useScrollProgress } from '../motion/useScrollProgress';
 import { Icon, SornioMark } from './Brand';
+import { MaskedHeading } from './MaskedHeading';
 
 const scatter = [
   { x: -125, y: -62, r: -9 }, { x: 130, y: -68, r: 8 },
@@ -43,9 +44,9 @@ export function ClarityStory({ motionReduced = false }) {
     <section id="capabilities" className="clarity-chapter" ref={sectionRef}>
       <div className="clarity-sticky" data-sticky>
         <div className="chapter-shell clarity-shell">
-          <div className="chapter-index"><span>02</span><span>From complexity to clarity</span><span className="chapter-rule" /></div>
+          <div className="chapter-index" data-chapter-index><span>02</span><span>From complexity to clarity</span><span className="chapter-rule" /></div>
           <div className="clarity-intro">
-            <div><p className="micro-label">THE ARCHITECTURE OF POSSIBILITY</p><h2>Separate pieces.<br/><em>One clearer picture.</em></h2></div>
+            <div><p className="micro-label">THE ARCHITECTURE OF POSSIBILITY</p><MaskedHeading as="h2" lines={[<span key="a">Separate pieces.</span>, <em key="b">One clearer picture.</em>]} /></div>
             <p>Billing. Stock. Buying. Customer relationships. They are different parts of a day that still belong to one business.</p>
           </div>
           <div className="clarity-stage" data-progress="0" aria-label="A conceptual motion story: separate business operations gather into one connected system">

@@ -337,6 +337,57 @@ test('product media slots expose their presentation frame for future approved ca
   await expect(page.locator('[data-product-media="heroWorkspace"]')).toHaveAttribute('data-media-status', 'concept');
 });
 
+test('the GSAP + Lenis motion stack is active on capable desktops only', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await expect.poll(() => page.evaluate(() => window.__sornioMotion?.gsap)).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__sornioMotion?.lenis)).toBe(true);
+  await expect(page.locator('html')).toHaveAttribute('data-scroll-mode', 'lenis');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => page.evaluate(() => window.__sornioMotion?.reducedMotion)).toBe(true);
+  await expect(page.locator('html')).toHaveAttribute('data-scroll-mode', 'native');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(page.locator('html')).toHaveAttribute('data-scroll-mode', 'lenis');
+});
+
+test('Lenis keeps instant programmatic scrolling immediate rather than hijacking it', async ({ page }) => {
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1100);
+  const mode = await page.evaluate(() => document.documentElement.dataset.scrollMode);
+  expect(mode).toBe('lenis');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+});
+
+test('masked headings reveal once on scroll and settle readable', async ({ page }) => {
+  const heading = page.locator('#numbers').getByRole('heading', { level: 2 });
+  const inner = heading.locator('.reveal-line-inner').first();
+  const offset = () => inner.evaluate((el) => el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top);
+  expect(await offset()).toBeGreaterThan(20);
+  await page.locator('#numbers').scrollIntoViewIfNeeded();
+  await expect.poll(offset).toBeLessThan(2);
+  await expect(heading).toContainText('Clarity in');
+});
+
+test('the 3D scene exposes adaptive render quality and a sized canvas', async ({ page }) => {
+  const scene = page.locator('.orbit-scene');
+  await expect(scene).toHaveAttribute('data-scene-visible', 'true');
+  await expect.poll(() => scene.getAttribute('data-quality')).not.toBeNull();
+  const quality = Number(await scene.getAttribute('data-quality'));
+  expect(quality).toBeGreaterThan(0);
+  expect(quality).toBeLessThanOrEqual(1.25);
+  const canvas = await page.locator('.orbit-scene canvas').evaluate((element) => ({ width: element.width, height: element.height }));
+  expect(canvas.width).toBeGreaterThan(0);
+  expect(canvas.height).toBeGreaterThan(0);
+});
+
+test('reduced motion leaves every masked heading in its complete readable state', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#numbers').scrollIntoViewIfNeeded();
+  const offsets = await page.locator('[data-reveal-heading] .reveal-line-inner').evaluateAll((elements) => elements.map((el) => el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top));
+  expect(offsets.length).toBeGreaterThan(5);
+  expect(offsets.every((value) => Math.abs(value) < 2)).toBe(true);
+});
+
 test('editorial routes pass automated accessibility checks at phone and tablet sizes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const report = [];

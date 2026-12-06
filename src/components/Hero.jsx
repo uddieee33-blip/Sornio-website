@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Icon, SornioMark } from './Brand';
+import { MaskedHeading } from './MaskedHeading';
 import { ProductMedia } from './ProductMedia';
 
 const OrbitScene = lazy(() => import('./OrbitScene'));
@@ -23,7 +24,10 @@ export function Hero({ reducedMotion = false }) {
     <section className="hero" id="top" data-reveal>
       <div className="hero-copy">
         <p className="hero-eyebrow hero-enter hero-enter-1"><span className="eyebrow-mark"/>A BUSINESS OPERATING SYSTEM · IN THE MAKING</p>
-        <h1 className="hero-enter hero-enter-2">Small business,<br/><em>big numbers.</em></h1>
+        <MaskedHeading
+          as="h1"
+          lines={[<span key="a">Small business,</span>, <em key="b">big numbers.</em>]}
+        />
         <div className="hero-support hero-enter hero-enter-3">
           <p className="hero-promise">A clearer operating system for independent retail.</p>
           <p className="hero-detail">Sornio is being built for the everyday work behind a sale: billing, stock, supplier details and the numbers that help a business move forward.</p>
@@ -33,8 +37,8 @@ export function Hero({ reducedMotion = false }) {
       </div>
 
       <figure className="hero-stage hero-enter hero-enter-5" onPointerMove={(event) => setTilt(event, 1)} onPointerLeave={resetTilt} aria-label="Conceptual Sornio workspace illustration using fictional sample data">
-        <div className="stage-coordinate coordinate-one">GRID / 04—12<br/>SYSTEM STUDY</div>
-        <div className="stage-coordinate coordinate-two">S / 001</div>
+        <div className="stage-coordinate coordinate-one" data-hero-depth="0.18">GRID / 04—12<br/>SYSTEM STUDY</div>
+        <div className="stage-coordinate coordinate-two" data-hero-depth="0.18">S / 001</div>
         <svg className="stage-drawing" viewBox="0 0 720 680" aria-hidden="true">
           <circle cx="365" cy="337" r="269"/><circle cx="365" cy="337" r="227"/><circle cx="365" cy="337" r="177"/>
           <path d="M62 338h604M365 35v600M151 124l430 430M580 124 150 554"/>
@@ -55,8 +59,8 @@ export function Hero({ reducedMotion = false }) {
           </ProductMedia>
           <div className="laptop-base"/>
         </div>
-        <figcaption className="hero-caption"><span className="caption-pip"/>Conceptual interface · fictional sample figures · not an application screenshot</figcaption>
-        <span className="stage-index">A CLEARER OPERATIONAL PICTURE / 2026</span>
+        <figcaption className="hero-caption" data-hero-depth="0.12"><span className="caption-pip"/>Conceptual interface · fictional sample figures · not an application screenshot</figcaption>
+        <span className="stage-index" data-hero-depth="0.14">A CLEARER OPERATIONAL PICTURE / 2026</span>
       </figure>
       <a href="#capabilities" className="hero-scroll hero-enter hero-enter-6" aria-label="Scroll to explore the story"><span>SCROLL TO EXPLORE</span><Icon name="down" size={15}/></a>
     </section>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from '../motion/useInView';
 import { Icon } from './Brand';
+import { MaskedHeading } from './MaskedHeading';
 
 const DAY_TOTAL = 4280;
 
@@ -39,11 +40,11 @@ export function NumbersStory({ motionReduced = false }) {
   return (
     <section id="numbers" className="numbers-chapter chapter-space" data-reveal>
       <div className="chapter-shell">
-        <div className="chapter-index"><span>06</span><span>Clarity in every number</span><span className="chapter-rule" /></div>
+        <div className="chapter-index" data-chapter-index><span>06</span><span>Clarity in every number</span><span className="chapter-rule" /></div>
         <div className="numbers-intro">
           <div>
             <p className="micro-label">FINANCIAL VISIBILITY · IN DEVELOPMENT</p>
-            <h2>Clarity in<br/><em>every number.</em></h2>
+            <MaskedHeading as="h2" lines={[<span key="a">Clarity in</span>, <em key="b">every number.</em>]} />
           </div>
           <p className="section-lead">Sales, purchases and cash movement belong in one picture. Sornio is being designed so the end of the day explains itself.</p>
         </div>

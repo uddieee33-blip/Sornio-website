@@ -330,6 +330,8 @@ body { background: #111310; color: #eeeae1; }
 @media (prefers-reduced-motion: reduce) {
   .orbit-scene { opacity: .5; }
   .orbit-fallback span, .orbit-fallback i { transform: none; }
+  .reveal-line-inner { transform: none !important; }
+  .masked-heading .reveal-line { overflow: visible; }
 }
 
 /* W05 refinement: scroll-aware header, hero opening sequence, closing standard. */
@@ -429,3 +431,9 @@ body { background: #111310; color: #eeeae1; }
 .motion-reduced .sale-station,.motion-reduced .sale-flow-line,.motion-reduced .stock-count>span{transition-delay:0ms!important}
 .motion-reduced .sale-flow-pulse{animation:none;opacity:0}
 .motion-reduced .hero-enter{animation:none}
+.motion-reduced .reveal-line-inner{transform:none!important}
+/* W08: masked heading reveals are enhancements; reduced motion and GSAP
+   failure both resolve to the complete, readable heading. */
+.masked-heading{display:block;font-optical-sizing:auto}
+.reveal-line{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em;will-change:transform}
+.reveal-line-inner{display:block;will-change:transform;transform:none}

@@ -10,11 +10,13 @@ npm run dev
 npm run lint
 npm run build
 npm run test:browser
-npm run evidence:w05
+npm run evidence:w08
 npm run measure:production
 ```
 
-`npm run test:browser` starts the Vite production preview on port 4173 and checks responsive layouts, company routes, product/industry selectors, keyboard/Escape behavior, reduced motion, download availability, WebGL fallback, and axe-core accessibility. Tests use a pinned, bundled headless Chromium so a separate browser download is not needed. `npm run evidence:w05` captures current W05 viewport, route, scene and motion evidence under `artifacts/w05/`; `npm run evidence` remains the historic W03 capture flow. `npm run measure:production` writes bundle sizes and local Chromium observations to `artifacts/w05/performance/performance.json`. Optional `CHROMIUM_EXECUTABLE_PATH`, `CHROMIUM_ARGS`, and `BASE_URL` environment variables support custom browser and preview setups.
+`npm run test:browser` starts the Vite production preview on port 4173 and checks responsive layouts, company routes, product/industry selectors, keyboard/Escape behavior, reduced motion, download availability, WebGL fallback, the GSAP/Lenis motion stack, and axe-core accessibility. Tests use a pinned, bundled headless Chromium so a separate browser download is not needed. `npm run evidence:w08` captures current W08 viewport, route, chapter, reduced-motion, WebGL-fallback and motion evidence under `artifacts/w08/`; `npm run evidence:w05` and `npm run evidence` remain the historic capture flows. `npm run measure:production` writes bundle sizes and local Chromium observations to `artifacts/w08/performance/performance.json` when `EVIDENCE_DIR` is set accordingly. Optional `CHROMIUM_EXECUTABLE_PATH`, `CHROMIUM_ARGS`, `BASE_URL` and `EVIDENCE_DIR` environment variables support custom browser, preview and evidence setups.
+
+The motion stack is the coordinated **Lenis + GSAP ScrollTrigger + Three.js** system documented in `public/brand/motion-system.md`: Lenis smooths capable desktops and shares one GSAP ticker with ScrollTrigger, GSAP owns masked reveals/parallax/hero depth, and Three.js owns the hero's image-based-lit spatial study with adaptive resolution.
 
 `.github/workflows/website-checks.yml` runs lint, production build and browser/accessibility checks on pull requests and pushes to the website branches. `vercel.json` retains the Vite static build configuration for branch previews.
 
@@ -61,3 +63,16 @@ W05 introduces the warm graphite / bone / copper dark signature, a progressive T
 ## W05 refinement — cinematic chapters and motion system
 
 The refinement pass on `arena/7db65ad5-sornio-website` (starting from the W05 candidate head `928e953`) adds a centralized motion system (`src/motion/`, documented in `public/brand/motion-system.md`), a staggered hero opening sequence, two new storytelling chapters — “Clarity in every number.” with a transaction-flow motion graphic, and “Designed for Indian businesses.” with an honest GST concept — a scroll-aware header, “Set the standard.” as the closing line, and window/device presentation frames for future approved product captures (`src/components/ProductMedia.jsx`). The browser suite now has 23 tests; new screenshots and refreshed performance data are in `artifacts/w05/` (see the refinement section of its README and `refinement-evidence.json`). This branch supersedes draft PR #2 as the single authoritative candidate; PR #1 and PR #2 remain open on their original branches and were not rewritten.
+
+## W08 — Signature digital experience and premium art direction
+
+W08 continues the single authoritative lineage recovered from the W05 refinement candidate (`fd378e5`), fast-forwarded onto this session branch. The previously unpublished W06 candidate `00a5f7e9…` is **not present in any remote ref or local object** and could not be recovered; no W06 or W07 commits exist in the repository, so W05 refinement remains the latest recoverable implementation and W08 is built directly on it.
+
+W08 introduces the mandated coordinated motion stack and a premium spatial hero, without replacing the established dark signature or its honest in-development content:
+
+- **Lenis + GSAP ScrollTrigger** (`src/motion/scroll.js`, `src/motion/choreography.js`): Lenis smooths only capable, pointer-fine, non-touch desktops and bridges to GSAP's ticker; ScrollTrigger drives once-only masked heading reveals, layered parallax, the hero depth response and chapter markers. `revealAll()` and the reduced-motion path guarantee a complete readable page without animation.
+- **Three.js hero study** (`src/components/OrbitScene.jsx`): a stepped graphite-and-copper monolith on a reflective floor, lit by a baked PMREM room environment, with scroll-linked camera dolly, pointer parallax, software-renderer detection, frame-time adaptive resolution, offscreen/document-hidden suspension, full GPU disposal and the existing static orbital fallback.
+- **Typography** (`src/styles.css`): the editorial serif counterpoint is now the licensed, self-hosted **Fraunces Variable** (optical-sizing + weight axes, normal and italic), replacing the system-serif fallback on platforms without Iowan/Baskerville. DM Sans Variable and Manrope Variable remain the body and display voices.
+- **Craft audit**: decorative sparkle icons were removed in favour of the brand mark; masked reveals, parallax and the hero entrance are once-only and never gate content.
+
+The browser suite now has **28 tests** (5 new: motion-stack capability gating, Lenis programmatic-scroll safety, masked heading reveal, adaptive 3D quality, reduced-motion heading completeness). Production build, lint and the full browser/accessibility suite pass. See [`artifacts/w08/README.md`](artifacts/w08/README.md) for the reference-site inspection findings, design-intelligence execution, accepted/rejected recommendations, performance and accessibility evidence, and the remaining limitations.

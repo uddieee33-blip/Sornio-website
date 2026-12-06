@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { industries } from '../data/content';
 import { Icon } from './Brand';
+import { MaskedHeading } from './MaskedHeading';
 
 function ShopDetails({ id, accent }) {
   if (id === 'cycle') return <g className="scene-objects"><circle cx="218" cy="415" r="69"/><circle cx="407" cy="415" r="69"/><path d="m218 415 69-108 70 108H218l60-108 47 0m-47 0h61m-7-18 24 0m-145 18h-35m67-21 19 0"/><path d="M326 267c0-19 13-32 31-32m-168 15 28-12 17 30"/><rect x="490" y="280" width="94" height="153" rx="2"/><path d="M502 300h67m-67 21h67m-67 21h67m-67 21h67m-67 21h67m-67 21h67"/></g>;
@@ -46,9 +47,9 @@ export function IndustryExperience() {
   return (
     <section id="industries" className="industry-chapter chapter-space" data-reveal>
       <div className="chapter-shell">
-        <div className="chapter-index"><span>04</span><span>Built for ambition</span><span className="chapter-rule" /></div>
+        <div className="chapter-index" data-chapter-index><span>04</span><span>Built for ambition</span><span className="chapter-rule" /></div>
         <div className="industry-intro">
-          <h2>Every business<br/><em>begins with a possibility.</em></h2>
+          <MaskedHeading as="h2" lines={[<span key="a">Every business</span>, <em key="b">begins with a possibility.</em>]} />
           <p className="section-lead">The details change from one business to the next. The ambition behind them has a lot in common.</p>
         </div>
         <div className="industry-exhibit">
@@ -60,7 +61,7 @@ export function IndustryExperience() {
               </button>
             ))}
           </div>
-          <div className="scene-panel" key={active.id} aria-live="polite">
+          <div className="scene-panel" data-parallax="0.06" key={active.id} aria-live="polite">
             <ShopkeeperIllustration industry={active}/>
             <div className="scene-caption-row"><span>{active.label}</span><p>{active.scene}</p><span className="concept-label">ORIGINAL VECTOR CONCEPT</span></div>
           </div>

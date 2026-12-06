@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { capabilities } from '../data/content';
 import { Icon } from './Brand';
+import { MaskedHeading } from './MaskedHeading';
 import { ProductMedia } from './ProductMedia';
 
 const sectionIcons = {
@@ -30,11 +31,11 @@ export function ProductExperience() {
   return (
     <section id="product" className="product-chapter chapter-space" data-reveal>
       <div className="chapter-shell">
-        <div className="chapter-index"><span>03</span><span>Step inside the idea</span><span className="chapter-rule" /></div>
+        <div className="chapter-index" data-chapter-index><span>03</span><span>Step inside the idea</span><span className="chapter-rule" /></div>
         <div className="product-intro">
           <div>
             <p className="micro-label">A BUSINESS, IN BETTER FOCUS</p>
-            <h2>Useful details.<br/><em>One bigger picture.</em></h2>
+            <MaskedHeading as="h2" lines={[<span key="a">Useful details.</span>, <em key="b">One bigger picture.</em>]} />
           </div>
           <p className="section-lead">Choose a moment from the working day. Each view is a product concept, shaped around a different part of running a business.</p>
         </div>
@@ -60,7 +61,7 @@ export function ProductExperience() {
             <p className="selector-note">A considered system, not a stack of separate tools.</p>
           </div>
 
-          <div className="product-focus" onPointerMove={pointerTilt} onPointerLeave={resetTilt}>
+          <div className="product-focus" data-parallax="0.05" onPointerMove={pointerTilt} onPointerLeave={resetTilt}>
             <div className="focus-glint" aria-hidden="true" />
             <div className="focus-copy" key={current.id}>
               <p className="micro-label">{current.eyebrow}</p>

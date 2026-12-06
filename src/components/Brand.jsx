@@ -32,7 +32,6 @@ export function Icon({ name, size = 20, className = '' }) {
     customer: <><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.1 2.5-5 6-5s5.5 1.9 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 15c2.3.4 3.5 2 4 4"/></>,
     finance: <><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></>,
     report: <><path d="M5 3h10l4 4v14H5V3Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></>,
-    spark: <><path d="m12 3 1.8 5.4L19 10.5l-5.2 2.1L12 18l-1.8-5.4L5 10.5l5.2-2.1L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></>,
     caret: <path d="m7 10 5 5 5-5"/>,
     crosshair: <><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M22 12h-2M12 22v-2M2 12h2"/></>,
   };

@@ -1,4 +1,5 @@
-import { Icon, SornioMark } from './Brand';
+import { SornioMark } from './Brand';
+import { MaskedHeading } from './MaskedHeading';
 
 const commitments = [
   ['GST workflows', 'Tax invoices and GSTIN details are part of the intended scope. No compliance outcome is claimed before implementation and review.'],
@@ -33,11 +34,11 @@ export function IndiaStory() {
   return (
     <section id="india" className="india-chapter chapter-space" data-reveal>
       <div className="chapter-shell">
-        <div className="chapter-index"><span>07</span><span>Designed for Indian businesses</span><span className="chapter-rule" /></div>
+        <div className="chapter-index" data-chapter-index><span>07</span><span>Designed for Indian businesses</span><span className="chapter-rule" /></div>
         <div className="india-intro">
           <div>
             <p className="micro-label">BUILT FOR THE WAY INDIA TRADES</p>
-            <h2>Designed for<br/><em>Indian businesses.</em></h2>
+            <MaskedHeading as="h2" lines={[<span key="a">Designed for</span>, <em key="b">Indian businesses.</em>]} />
           </div>
           <p className="section-lead">Sornio is being shaped around the realities of Indian retail: GST paperwork, UPI payments, and credit relationships that run on trust.</p>
         </div>
@@ -45,6 +46,7 @@ export function IndiaStory() {
         <div className="india-composition">
           <figure
             className="gst-invoice"
+            data-parallax="0.05"
             onPointerMove={pointerTilt}
             onPointerLeave={resetTilt}
             aria-label="Conceptual GST tax invoice illustration with fictional sample figures"
@@ -87,7 +89,7 @@ export function IndiaStory() {
           </div>
         </div>
 
-        <p className="india-footnote"><Icon name="spark" size={16} /> Grounded in the practical rhythms of independent retail — from the counter to the close of the day.</p>
+        <p className="india-footnote"><SornioMark size={15} /> Grounded in the practical rhythms of independent retail — from the counter to the close of the day.</p>
       </div>
     </section>
   );
