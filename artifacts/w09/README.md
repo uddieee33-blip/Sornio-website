@@ -276,7 +276,11 @@ true mid-scroll render including reveals and transitions.
   sticky nav with `backdrop-filter`) are unverified.
 - **No production-network performance measurement.** No Lighthouse, no field data, no
   throttled runs.
-- **No Vercel preview inspected from this sandbox** (no egress); see §9.
+- **The Vercel preview could not be opened from here.** The deployment built successfully
+  (Vercel check: pass) but the preview sits behind Vercel SSO — requesting `/w09/a` returns
+  the "Protected Deployment" login page. So the *deployment* is verified; the *rendered
+  contents on Vercel* are not, by me. Every visual in `artifacts/w09/` was captured from the
+  same production build served locally.
 
 ---
 
@@ -288,6 +292,8 @@ true mid-scroll render including reveals and transitions.
 | Concepts | `/w09/a`, `/w09/b`, `/w09/c` |
 | Local preview | port 5173 (Vite dev, bound `0.0.0.0`) |
 | Deployment routing | `vercel.json` rewrites added for `/w09` and the three concept routes |
+| Vercel preview | ✅ Build check **passed** on PR #5. URL: `jdc-3390-git-arena-d174b6b9-sornio-website-uddieee-chhabra.vercel.app` (plus `/w09`, `/w09/a`, `/w09/b`, `/w09/c`) |
+| CI (`website-checks`) | ✅ **Passed** — lint, production build, browser and accessibility checks |
 | Evidence | `artifacts/w09/` — 3 × 9 viewports, hero + full-page screenshots, reduced-motion captures, 6 scroll films, axe report |
 
 The W08 candidate and its evidence remain untouched, so the founder can compare directly.

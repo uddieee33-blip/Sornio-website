@@ -108,3 +108,8 @@ as not implemented. `artifacts/w09/README.md` records the recommended direction,
 reference-study limitation (this sandbox permits no browser egress, so apple.com and
 softpeo.com could not be photographed), the verification results and the remaining gaps,
 including the absence of physical-device and Safari testing.
+
+The Vercel preview for this branch builds and deploys successfully, but it is protected by
+Vercel SSO: an unauthenticated request for `/w09/a` returns the Vercel login page, so the
+deployed page contents could not be inspected from the development environment. All
+screenshots and recordings were captured from the identical local production build.
