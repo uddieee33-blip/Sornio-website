@@ -1,0 +1,500 @@
+{
+  "measuredAt": "2026-12-06T13:20:35.961Z",
+  "sourceRevision": "fd378e54c36e7fef1852fe675c65efcc6d8eb8c5",
+  "browser": {
+    "name": "Chromium headless shell",
+    "version": "158.0.8127.0",
+    "softwareRendering": true,
+    "devicePixelRatio": 1
+  },
+  "method": "Three fresh Chromium contexts each at 1440x1000 desktop and 390x844 touch/mobile emulation against the local Vite production preview; no CPU/network throttling, external CDN or field telemetry. LCP and CLS are synthetic local-browser observations, not Lighthouse or real-user guarantees. INP is not reported: one scripted capability-selector click is recorded as a narrow synthetic Event Timing duration, not a representative field interaction sequence. Long tasks are reported when the browser exposes them.",
+  "baseURL": "http://127.0.0.1:4173",
+  "assets": [
+    {
+      "file": "index.html",
+      "bytes": 1060,
+      "gzipBytes": 480
+    },
+    {
+      "file": "assets/OrbitScene-DIxMc6Kk.js",
+      "bytes": 502555,
+      "gzipBytes": 125157
+    },
+    {
+      "file": "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+      "bytes": 36932,
+      "gzipBytes": 36852
+    },
+    {
+      "file": "assets/fraunces-latin-opsz-italic-lSdLDfvT.woff2",
+      "bytes": 81520,
+      "gzipBytes": 81563
+    },
+    {
+      "file": "assets/fraunces-latin-opsz-normal-DihXLNYH.woff2",
+      "bytes": 67304,
+      "gzipBytes": 67347
+    },
+    {
+      "file": "assets/index-CaM0Wh-D.css",
+      "bytes": 81786,
+      "gzipBytes": 18454
+    },
+    {
+      "file": "assets/index-Ciyg5Bbm.js",
+      "bytes": 433892,
+      "gzipBytes": 139343
+    },
+    {
+      "file": "assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+      "bytes": 24836,
+      "gzipBytes": 24864
+    }
+  ],
+  "freshContextRuns": [
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 1,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 4761,
+      "navigation": {
+        "responseStartMs": 4,
+        "domContentLoadedMs": 61,
+        "loadEventMs": 61,
+        "firstContentfulPaintMs": 428
+      },
+      "observedLargestContentfulPaintMs": 428,
+      "cumulativeLayoutShiftBeforeScroll": 0.0034,
+      "longTaskCount": 2,
+      "longTaskDurationMs": 658,
+      "resourceCount": 7,
+      "transferredResourceBytes": 495646,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-Ciyg5Bbm.js",
+          "durationMs": 25,
+          "decodedBytes": 433892,
+          "transferBytes": 139643
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-CaM0Wh-D.css",
+          "durationMs": 11,
+          "decodedBytes": 81786,
+          "transferBytes": 18754
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-DIxMc6Kk.js",
+          "durationMs": 21,
+          "decodedBytes": 502555,
+          "transferBytes": 125457
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 85,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 86,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-italic-lSdLDfvT.woff2",
+          "durationMs": 88,
+          "decodedBytes": 81520,
+          "transferBytes": 81820
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-normal-DihXLNYH.woff2",
+          "durationMs": 88,
+          "decodedBytes": 67304,
+          "transferBytes": 67604
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": null
+    },
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 2,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 5174,
+      "navigation": {
+        "responseStartMs": 2,
+        "domContentLoadedMs": 55,
+        "loadEventMs": 55,
+        "firstContentfulPaintMs": 176
+      },
+      "observedLargestContentfulPaintMs": 176,
+      "cumulativeLayoutShiftBeforeScroll": 0.0034,
+      "longTaskCount": 2,
+      "longTaskDurationMs": 464,
+      "resourceCount": 7,
+      "transferredResourceBytes": 495646,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-Ciyg5Bbm.js",
+          "durationMs": 26,
+          "decodedBytes": 433892,
+          "transferBytes": 139643
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-CaM0Wh-D.css",
+          "durationMs": 12,
+          "decodedBytes": 81786,
+          "transferBytes": 18754
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-DIxMc6Kk.js",
+          "durationMs": 16,
+          "decodedBytes": 502555,
+          "transferBytes": 125457
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 52,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 52,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-italic-lSdLDfvT.woff2",
+          "durationMs": 55,
+          "decodedBytes": 81520,
+          "transferBytes": 81820
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-normal-DihXLNYH.woff2",
+          "durationMs": 56,
+          "decodedBytes": 67304,
+          "transferBytes": 67604
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 4088
+    },
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 3,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 5017,
+      "navigation": {
+        "responseStartMs": 5,
+        "domContentLoadedMs": 54,
+        "loadEventMs": 54,
+        "firstContentfulPaintMs": 168
+      },
+      "observedLargestContentfulPaintMs": 168,
+      "cumulativeLayoutShiftBeforeScroll": 0.0034,
+      "longTaskCount": 2,
+      "longTaskDurationMs": 492,
+      "resourceCount": 7,
+      "transferredResourceBytes": 495646,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-Ciyg5Bbm.js",
+          "durationMs": 24,
+          "decodedBytes": 433892,
+          "transferBytes": 139643
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-CaM0Wh-D.css",
+          "durationMs": 12,
+          "decodedBytes": 81786,
+          "transferBytes": 18754
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-DIxMc6Kk.js",
+          "durationMs": 18,
+          "decodedBytes": 502555,
+          "transferBytes": 125457
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 54,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 55,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-italic-lSdLDfvT.woff2",
+          "durationMs": 57,
+          "decodedBytes": 81520,
+          "transferBytes": 81820
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-normal-DihXLNYH.woff2",
+          "durationMs": 57,
+          "decodedBytes": 67304,
+          "transferBytes": 67604
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 24
+    },
+    {
+      "deviceProfile": "Mobile Chromium emulation 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "iteration": 1,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 4150,
+      "navigation": {
+        "responseStartMs": 2,
+        "domContentLoadedMs": 55,
+        "loadEventMs": 55,
+        "firstContentfulPaintMs": 200
+      },
+      "observedLargestContentfulPaintMs": 200,
+      "cumulativeLayoutShiftBeforeScroll": 0,
+      "longTaskCount": 2,
+      "longTaskDurationMs": 470,
+      "resourceCount": 7,
+      "transferredResourceBytes": 495646,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-Ciyg5Bbm.js",
+          "durationMs": 26,
+          "decodedBytes": 433892,
+          "transferBytes": 139643
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-CaM0Wh-D.css",
+          "durationMs": 21,
+          "decodedBytes": 81786,
+          "transferBytes": 18754
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-DIxMc6Kk.js",
+          "durationMs": 15,
+          "decodedBytes": 502555,
+          "transferBytes": 125457
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 69,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 69,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-italic-lSdLDfvT.woff2",
+          "durationMs": 74,
+          "decodedBytes": 81520,
+          "transferBytes": 81820
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-normal-DihXLNYH.woff2",
+          "durationMs": 75,
+          "decodedBytes": 67304,
+          "transferBytes": 67604
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 3056
+    },
+    {
+      "deviceProfile": "Mobile Chromium emulation 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "iteration": 2,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 3863,
+      "navigation": {
+        "responseStartMs": 2,
+        "domContentLoadedMs": 56,
+        "loadEventMs": 56,
+        "firstContentfulPaintMs": 184
+      },
+      "observedLargestContentfulPaintMs": 184,
+      "cumulativeLayoutShiftBeforeScroll": 0,
+      "longTaskCount": 2,
+      "longTaskDurationMs": 522,
+      "resourceCount": 7,
+      "transferredResourceBytes": 495646,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-Ciyg5Bbm.js",
+          "durationMs": 26,
+          "decodedBytes": 433892,
+          "transferBytes": 139643
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-CaM0Wh-D.css",
+          "durationMs": 10,
+          "decodedBytes": 81786,
+          "transferBytes": 18754
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-DIxMc6Kk.js",
+          "durationMs": 16,
+          "decodedBytes": 502555,
+          "transferBytes": 125457
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 56,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 57,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-italic-lSdLDfvT.woff2",
+          "durationMs": 56,
+          "decodedBytes": 81520,
+          "transferBytes": 81820
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-normal-DihXLNYH.woff2",
+          "durationMs": 56,
+          "decodedBytes": 67304,
+          "transferBytes": 67604
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 32
+    },
+    {
+      "deviceProfile": "Mobile Chromium emulation 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "iteration": 3,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 3999,
+      "navigation": {
+        "responseStartMs": 2,
+        "domContentLoadedMs": 52,
+        "loadEventMs": 53,
+        "firstContentfulPaintMs": 168
+      },
+      "observedLargestContentfulPaintMs": 168,
+      "cumulativeLayoutShiftBeforeScroll": 0,
+      "longTaskCount": 2,
+      "longTaskDurationMs": 460,
+      "resourceCount": 7,
+      "transferredResourceBytes": 495646,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-Ciyg5Bbm.js",
+          "durationMs": 23,
+          "decodedBytes": 433892,
+          "transferBytes": 139643
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-CaM0Wh-D.css",
+          "durationMs": 15,
+          "decodedBytes": 81786,
+          "transferBytes": 18754
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-DIxMc6Kk.js",
+          "durationMs": 16,
+          "decodedBytes": 502555,
+          "transferBytes": 125457
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 56,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 60,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-italic-lSdLDfvT.woff2",
+          "durationMs": 62,
+          "decodedBytes": 81520,
+          "transferBytes": 81820
+        },
+        {
+          "type": "css",
+          "name": "/assets/fraunces-latin-opsz-normal-DihXLNYH.woff2",
+          "durationMs": 62,
+          "decodedBytes": 67304,
+          "transferBytes": 67604
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 2904
+    }
+  ]
+}
