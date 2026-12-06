@@ -101,15 +101,28 @@ Bundle (gzip): JS **136 KB** + CSS **18 KB**; lazy Three.js chunk **122 KB**; fo
 - Branch: `arena/d549610d-sornio-website`
 - Starting SHA: `fd378e54c36e7fef1852fe675c65efcc6d8eb8c5` (W05 refinement, PR #3)
 - Implementation SHA: `04b64a6cac5228f05dafe743571cd306b33ea762` (W08 commit)
+- Documentation SHA: `cdfe39fc8cfc3dce6d57b956009a0180beffc54c`
+- Exact-head GitHub Actions: **passed** — run [47655290106](https://github.com/uddieee33-blip/Sornio-website/actions/runs/47655290106), job 2m32s (lint + build + 28 browser/accessibility tests)
 - PR: **#4** — https://github.com/uddieee33-blip/Sornio-website/pull/4
 - Vercel preview: **https://jdc-3390-git-arena-d549610d-sornio-website-uddieee-chhabra.vercel.app** — the Vercel GitHub integration reports the deployment **Ready** and the `Vercel` PR check **passed**; the URL is branch-scoped to `arena-d549610d`.
 - Verification limitation: the preview is behind **Vercel deployment protection** (SSO login), so neither the sandbox (restricted egress) nor the page fetcher could load its contents anonymously; the connected Vercel token also lacks scope to read the `jdc-3390` project (its account lists no projects). Verification therefore rests on the passing Vercel GitHub check, the bot deployment report, and the branch-scoped URL — not on an independent page load.
 - No merge to `main`, no production launch, no fabricated release content.
 
-## 11. Remaining limitations
+## 11. Independent review (honest scope)
+
+The agent has no human visual-display capability, so this review is based on structure, computed geometry, automated checks and measured diagnostics rather than a subjective look at the rendered pixels.
+
+- **Readability**: body/heading contrast passes axe at three viewports; masked headings settle to their complete readable state under reduced motion; every capture recorded no horizontal overflow and no clipped document width.
+- **Composition**: the hero keeps one focal point (the 3D study + product frame) with the headline and a single action; chapters keep one message and one visual each; the editorial pages reuse a shared rhythm rather than a card template.
+- **Originality**: the 3D study, the vector industry scenes, the capability/flow graphics and the conceptual GST invoice are original and labelled as concepts; no reference layout, asset or code was copied.
+- **Motion quality**: reveals are once-only, parallax/hero-depth are scrubbed over short ranges, and the 3D scene is frame-time adaptive and suspends offscreen. Frame-rate smoothness on real hardware was **not** measured.
+- **Performance**: median LCP 176–184 ms and CLS ≤ 0.0034 in unthrottled loopback Chromium; no Lighthouse or field claim.
+
+## 12. Remaining limitations
 
 - Sofpeo could not be inspected (site unreachable); no observations were fabricated.
 - The UI/UX Pro Max skill and `scripts/search.py` are not installed, so the suggested search command could not be run; the design evaluation was performed directly.
 - All measurements are synthetic, software-rendered, unthrottled loopback Chromium; no Lighthouse run, field RUM, or real-device/Safari validation is claimed.
 - Product screenshots remain conceptual and labelled; no approved R25 captures were available, so none are presented as real.
-- Legal/privacy pages are not fabricated; the existing honest in-development and no-support/no-download content is preserved.
+- No privacy or terms pages were created: no approved legal copy exists for this pre-launch product, and fabricating policy text would violate the content-integrity rules. The existing honest "no analytics / no data collection / no support channel" statements are preserved; policy pages should be added only from founder-approved legal content.
+- The Vercel preview could not be loaded anonymously (deployment protection); see §10.
