@@ -1,0 +1,406 @@
+{
+  "measuredAt": "2026-12-06T01:46:45.614Z",
+  "sourceRevision": "ac9585f50d4582789ce0e1471d8b84534893f5f2",
+  "browser": {
+    "name": "Chromium headless shell",
+    "version": "158.0.8127.0",
+    "softwareRendering": true,
+    "devicePixelRatio": 1
+  },
+  "method": "Three fresh Chromium contexts each at 1440x1000 desktop and 390x844 touch/mobile emulation against the local Vite production preview; no CPU/network throttling, external CDN or field telemetry. LCP and CLS are synthetic local-browser observations, not Lighthouse or real-user guarantees. INP is not reported: one scripted capability-selector click is recorded as a narrow synthetic Event Timing duration, not a representative field interaction sequence. Long tasks are reported when the browser exposes them.",
+  "baseURL": "http://127.0.0.1:4173",
+  "assets": [
+    {
+      "file": "index.html",
+      "bytes": 1060,
+      "gzipBytes": 484
+    },
+    {
+      "file": "assets/OrbitScene-wXUsbql0.js",
+      "bytes": 491933,
+      "gzipBytes": 122247
+    },
+    {
+      "file": "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+      "bytes": 36932,
+      "gzipBytes": 36852
+    },
+    {
+      "file": "assets/index-Bg3PxU21.css",
+      "bytes": 72615,
+      "gzipBytes": 16668
+    },
+    {
+      "file": "assets/index-DTiuL9EE.js",
+      "bytes": 283488,
+      "gzipBytes": 85224
+    },
+    {
+      "file": "assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+      "bytes": 24836,
+      "gzipBytes": 24864
+    }
+  ],
+  "freshContextRuns": [
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 1,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 2411,
+      "navigation": {
+        "responseStartMs": 3,
+        "domContentLoadedMs": 34,
+        "loadEventMs": 34,
+        "firstContentfulPaintMs": 396
+      },
+      "observedLargestContentfulPaintMs": 396,
+      "cumulativeLayoutShiftBeforeScroll": 0.0027,
+      "longTaskCount": 2,
+      "longTaskDurationMs": 206,
+      "resourceCount": 5,
+      "transferredResourceBytes": 287407,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-DTiuL9EE.js",
+          "durationMs": 18,
+          "decodedBytes": 283488,
+          "transferBytes": 85524
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-Bg3PxU21.css",
+          "durationMs": 17,
+          "decodedBytes": 72615,
+          "transferBytes": 16968
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-wXUsbql0.js",
+          "durationMs": 17,
+          "decodedBytes": 491933,
+          "transferBytes": 122547
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 64,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 64,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 64
+    },
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 2,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 925,
+      "navigation": {
+        "responseStartMs": 6,
+        "domContentLoadedMs": 37,
+        "loadEventMs": 37,
+        "firstContentfulPaintMs": 124
+      },
+      "observedLargestContentfulPaintMs": 124,
+      "cumulativeLayoutShiftBeforeScroll": 0.0027,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 60,
+      "resourceCount": 5,
+      "transferredResourceBytes": 287407,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-DTiuL9EE.js",
+          "durationMs": 16,
+          "decodedBytes": 283488,
+          "transferBytes": 85524
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-Bg3PxU21.css",
+          "durationMs": 10,
+          "decodedBytes": 72615,
+          "transferBytes": 16968
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-wXUsbql0.js",
+          "durationMs": 15,
+          "decodedBytes": 491933,
+          "transferBytes": 122547
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 40,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 39,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 32
+    },
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 3,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 942,
+      "navigation": {
+        "responseStartMs": 3,
+        "domContentLoadedMs": 37,
+        "loadEventMs": 37,
+        "firstContentfulPaintMs": 132
+      },
+      "observedLargestContentfulPaintMs": 132,
+      "cumulativeLayoutShiftBeforeScroll": 0.0027,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 64,
+      "resourceCount": 5,
+      "transferredResourceBytes": 287407,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-DTiuL9EE.js",
+          "durationMs": 17,
+          "decodedBytes": 283488,
+          "transferBytes": 85524
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-Bg3PxU21.css",
+          "durationMs": 9,
+          "decodedBytes": 72615,
+          "transferBytes": 16968
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-wXUsbql0.js",
+          "durationMs": 13,
+          "decodedBytes": 491933,
+          "transferBytes": 122547
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 44,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 43,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 24
+    },
+    {
+      "deviceProfile": "Mobile Chromium emulation 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "iteration": 1,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 901,
+      "navigation": {
+        "responseStartMs": 2,
+        "domContentLoadedMs": 38,
+        "loadEventMs": 39,
+        "firstContentfulPaintMs": 144
+      },
+      "observedLargestContentfulPaintMs": 144,
+      "cumulativeLayoutShiftBeforeScroll": 0,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 72,
+      "resourceCount": 5,
+      "transferredResourceBytes": 287407,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-DTiuL9EE.js",
+          "durationMs": 15,
+          "decodedBytes": 283488,
+          "transferBytes": 85524
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-Bg3PxU21.css",
+          "durationMs": 10,
+          "decodedBytes": 72615,
+          "transferBytes": 16968
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-wXUsbql0.js",
+          "durationMs": 14,
+          "decodedBytes": 491933,
+          "transferBytes": 122547
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 41,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 42,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 40
+    },
+    {
+      "deviceProfile": "Mobile Chromium emulation 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "iteration": 2,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 892,
+      "navigation": {
+        "responseStartMs": 3,
+        "domContentLoadedMs": 34,
+        "loadEventMs": 34,
+        "firstContentfulPaintMs": 116
+      },
+      "observedLargestContentfulPaintMs": 116,
+      "cumulativeLayoutShiftBeforeScroll": 0,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 57,
+      "resourceCount": 5,
+      "transferredResourceBytes": 287407,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-DTiuL9EE.js",
+          "durationMs": 15,
+          "decodedBytes": 283488,
+          "transferBytes": 85524
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-Bg3PxU21.css",
+          "durationMs": 7,
+          "decodedBytes": 72615,
+          "transferBytes": 16968
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-wXUsbql0.js",
+          "durationMs": 11,
+          "decodedBytes": 491933,
+          "transferBytes": 122547
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 37,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 37,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 32
+    },
+    {
+      "deviceProfile": "Mobile Chromium emulation 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "iteration": 3,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 923,
+      "navigation": {
+        "responseStartMs": 2,
+        "domContentLoadedMs": 36,
+        "loadEventMs": 36,
+        "firstContentfulPaintMs": 124
+      },
+      "observedLargestContentfulPaintMs": 124,
+      "cumulativeLayoutShiftBeforeScroll": 0,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 69,
+      "resourceCount": 5,
+      "transferredResourceBytes": 287407,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index-DTiuL9EE.js",
+          "durationMs": 15,
+          "decodedBytes": 283488,
+          "transferBytes": 85524
+        },
+        {
+          "type": "link",
+          "name": "/assets/index-Bg3PxU21.css",
+          "durationMs": 11,
+          "decodedBytes": 72615,
+          "transferBytes": 16968
+        },
+        {
+          "type": "script",
+          "name": "/assets/OrbitScene-wXUsbql0.js",
+          "durationMs": 15,
+          "decodedBytes": 491933,
+          "transferBytes": 122547
+        },
+        {
+          "type": "css",
+          "name": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "durationMs": 42,
+          "decodedBytes": 36932,
+          "transferBytes": 37232
+        },
+        {
+          "type": "css",
+          "name": "/assets/manrope-latin-wght-normal-DHIcAJRg.woff2",
+          "durationMs": 42,
+          "decodedBytes": 24836,
+          "transferBytes": 25136
+        }
+      ],
+      "syntheticCapabilityClickDurationMs": 32
+    }
+  ]
+}
