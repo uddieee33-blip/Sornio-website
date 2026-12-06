@@ -10,9 +10,9 @@ export function SornioMark({ size = 28, className = '' }) {
   );
 }
 
-export function Wordmark({ inverse = false, className = '' }) {
+export function Wordmark({ inverse = false, className = '', href = '/' }) {
   return (
-    <a className={`wordmark ${inverse ? 'wordmark-inverse' : ''} ${className}`} href="#top" aria-label="Sornio home">
+    <a className={`wordmark ${inverse ? 'wordmark-inverse' : ''} ${className}`} href={href} aria-label="Sornio home">
       <SornioMark size={25} />
       <span>sornio</span>
       <span className="temporary-mark-label">TEMPORARY WORDMARK</span>

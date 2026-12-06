@@ -28,8 +28,6 @@ jobs:
         run: npm run lint
       - name: Build production site
         run: npm run build
-      - name: Install Chromium for Playwright
-        run: npx playwright install --with-deps chromium
       - name: Run responsive, interaction and axe checks
         run: npm run test:browser
       - name: Keep test output when checks fail

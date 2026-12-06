@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "pre-release",
+  "lastUpdated": null,
+  "platforms": [
+    {
+      "id": "windows",
+      "name": "Windows",
+      "status": "Planned first release",
+      "version": null,
+      "releaseDate": null,
+      "architectures": ["Architecture not yet announced"],
+      "packageType": "Installer not published",
+      "downloadUrl": null,
+      "fileSize": null,
+      "systemRequirements": null,
+      "releaseNotesUrl": null,
+      "sha256": null,
+      "publisherVerification": "Not applicable — no release published"
+    },
+    {
+      "id": "macos",
+      "name": "macOS",
+      "status": "Future possibility",
+      "version": null,
+      "releaseDate": null,
+      "architectures": ["Not announced"],
+      "packageType": "Not announced",
+      "downloadUrl": null,
+      "fileSize": null,
+      "systemRequirements": null,
+      "releaseNotesUrl": null,
+      "sha256": null,
+      "publisherVerification": "Not applicable — no release published"
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "status": "Future possibility",
+      "version": null,
+      "releaseDate": null,
+      "architectures": ["Not announced"],
+      "packageType": "Not announced",
+      "downloadUrl": null,
+      "fileSize": null,
+      "systemRequirements": null,
+      "releaseNotesUrl": null,
+      "sha256": null,
+      "publisherVerification": "Not applicable — no release published"
+    },
+    {
+      "id": "ios",
+      "name": "iOS and iPadOS",
+      "status": "Future possibility",
+      "version": null,
+      "releaseDate": null,
+      "architectures": ["Not announced"],
+      "packageType": "Not announced",
+      "downloadUrl": null,
+      "fileSize": null,
+      "systemRequirements": null,
+      "releaseNotesUrl": null,
+      "sha256": null,
+      "publisherVerification": "Not applicable — no release published"
+    }
+  ]
+}

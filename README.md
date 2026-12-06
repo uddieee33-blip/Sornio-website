@@ -1,6 +1,6 @@
 # Sornio — Powering Possibilities
 
-A responsive, single-page digital exhibition for Sornio, a business operating system **in development**. The website uses React, JSX and Vite. DM Sans and Manrope variable fonts are self-hosted from Fontsource; the running page has no third-party font or analytics request.
+A responsive company-and-product experience for Sornio, a Windows-first, offline-first retail operating system **in development**. The site uses React, JSX and Vite, with self-hosted DM Sans and Manrope variable fonts; the running page makes no third-party font or analytics request.
 
 ## Run and verify
 
@@ -9,13 +9,12 @@ npm ci
 npm run dev
 npm run lint
 npm run build
-npx playwright install --with-deps chromium
 npm run test:browser
-npm run evidence
+npm run evidence:w05
 npm run measure:production
 ```
 
-`npm run test:browser` starts the Vite production preview on port 4173 and checks responsive layouts, navigation destinations, product/industry selectors, keyboard/Escape behavior, reduced motion, the honest interest form, roadmap labels and axe-core accessibility. `npm run evidence` saves viewport and chapter screenshots under `artifacts/w03/`. `npm run measure:production` writes raw asset sizes plus repeatable local Chromium timings to `artifacts/w03/performance.json`. Optional `CHROMIUM_EXECUTABLE_PATH`, `CHROMIUM_ARGS`, and `BASE_URL` environment variables support custom browser and preview setups.
+`npm run test:browser` starts the Vite production preview on port 4173 and checks responsive layouts, company routes, product/industry selectors, keyboard/Escape behavior, reduced motion, download availability, WebGL fallback, and axe-core accessibility. Tests use a pinned, bundled headless Chromium so a separate browser download is not needed. `npm run evidence:w05` captures current W05 viewport, route, scene and motion evidence under `artifacts/w05/`; `npm run evidence` remains the historic W03 capture flow. `npm run measure:production` writes bundle sizes and local Chromium observations to `artifacts/w05/performance/performance.json`. Optional `CHROMIUM_EXECUTABLE_PATH`, `CHROMIUM_ARGS`, and `BASE_URL` environment variables support custom browser and preview setups.
 
 `.github/workflows/website-checks.yml` runs lint, production build and browser/accessibility checks on pull requests and pushes to the website branches. `vercel.json` retains the Vite static build configuration for branch previews.
 

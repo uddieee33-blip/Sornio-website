@@ -8,8 +8,9 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "eslint src eslint.config.js",
-    "test:browser": "playwright test",
+    "test:browser": "node scripts/run-browser-tests.mjs",
     "evidence": "node scripts/capture-evidence.mjs",
+    "evidence:w05": "node scripts/capture-w05.mjs",
     "measure:production": "node scripts/measure-production.mjs"
   },
   "dependencies": {
@@ -18,12 +19,14 @@
     "@vitejs/plugin-react": "6.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "three": "^0.180.0",
     "vite": "8.4.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
+    "@sparticuz/chromium": "^158.0.0",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0"

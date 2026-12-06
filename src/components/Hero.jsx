@@ -1,5 +1,8 @@
+import { lazy, Suspense } from 'react';
 import { Icon, SornioMark } from './Brand';
 import { ProductMedia } from './ProductMedia';
+
+const OrbitScene = lazy(() => import('./OrbitScene'));
 
 function setTilt(event, strength = 1) {
   if (event.pointerType !== 'mouse') return;
@@ -15,15 +18,15 @@ function resetTilt(event) {
   event.currentTarget.style.setProperty('--tilt-y', '0deg');
 }
 
-export function Hero() {
+export function Hero({ reducedMotion = false }) {
   return (
     <section className="hero" id="top" data-reveal>
       <div className="hero-copy">
         <p className="hero-eyebrow"><span className="eyebrow-mark"/>A BUSINESS OPERATING SYSTEM · IN THE MAKING</p>
-        <h1>Powering<br/><em>Possibilities.</em></h1>
+        <h1>Small business,<br/><em>big numbers.</em></h1>
         <div className="hero-support">
-          <p className="hero-promise">Small business, big numbers.</p>
-          <p className="hero-detail">An operating system in the making, designed to bring billing, inventory and purchasing into a clearer daily picture.</p>
+          <p className="hero-promise">A clearer operating system for independent retail.</p>
+          <p className="hero-detail">Sornio is being built for the everyday work behind a sale: billing, stock, supplier details and the numbers that help a business move forward.</p>
           <a className="quiet-link" href="#capabilities">See how the pieces fit <Icon name="arrow" size={17}/></a>
         </div>
         <div className="hero-edition"><span>01</span><span>HUMAN-CENTERED PRECISION</span><span>INDIA · DESIGNED FOR WHAT’S NEXT</span></div>
@@ -38,6 +41,7 @@ export function Hero() {
           <path className="stage-drawing-accent" d="M365 74a263 263 0 0 1 247 172M109 411a263 263 0 0 0 189 185"/>
           <circle cx="365" cy="337" r="7" className="stage-pin"/>
         </svg>
+        <Suspense fallback={null}><OrbitScene reducedMotion={reducedMotion}/></Suspense>
         <div className="hero-satellite satellite-top"><span className="satellite-coordinate">01 / SALE</span><b>₹ 1,280</b><span>sample total</span></div>
         <div className="hero-satellite satellite-side"><span className="satellite-glyph"><Icon name="stock" size={17}/></span><b>Stock</b><span>in the picture</span></div>
         <div className="hero-satellite satellite-bottom"><span className="satellite-glyph"><Icon name="purchase" size={17}/></span><b>Replenish</b><span>when it makes sense</span></div>

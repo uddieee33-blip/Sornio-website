@@ -6,15 +6,17 @@ import { Hero } from './components/Hero';
 import { IndustryExperience } from './components/IndustryExperience';
 import { PlatformExperience } from './components/PlatformExperience';
 import { ProductExperience } from './components/ProductExperience';
+import { getPage } from './pages/CompanyPages';
 
 const navigation = [
-  ['Product', '#product'], ['Capabilities', '#capabilities'], ['Industries', '#industries'],
-  ['Availability', '#platforms'], ['About', '#about'], ['Support', '#support'], ['Downloads', '#downloads'],
+  ['Product', '/product'], ['Our Story', '/our-story'], ['Downloads', '/downloads'],
+  ['What’s New', '/whats-new'], ['Support', '/support'],
 ];
 
 function Header() {
   const [open, setOpen] = useState(false);
   const menuButton = useRef(null);
+  const currentPath = window.location.pathname.endsWith('/') && window.location.pathname !== '/' ? window.location.pathname.slice(0, -1) : window.location.pathname;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -32,9 +34,9 @@ function Header() {
     <header className="site-header">
       <Wordmark />
       <nav className={`site-nav ${open ? 'nav-open' : ''}`} id="site-navigation" aria-label="Primary navigation">
-        {navigation.map(([label, href]) => <a href={href} key={label} onClick={() => setOpen(false)}>{label}</a>)}
+        {navigation.map(([label, href]) => <a href={href} key={label} aria-current={currentPath === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}
       </nav>
-      <a className="header-action" href="#product">Explore Sornio <Icon name="arrow" size={16}/></a>
+      <a className="header-action" href="/product">Explore Sornio <Icon name="arrow" size={16}/></a>
       <button ref={menuButton} className="nav-toggle" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen((value) => !value)}>
         <Icon name={open ? 'close' : 'menu'} size={21}/>
       </button>
@@ -70,7 +72,7 @@ function ClosingStatement() {
         <div className="closing-bottomline">
           <p>Sornio. Powering Possibilities.<br/>A more considered operating system for business, in the making.</p>
           <div className="closing-actions">
-            <a className="closing-cta" href="#product">Explore the product story <Icon name="arrow" size={17}/></a>
+            <a className="closing-cta" href="/product">Explore the product story <Icon name="arrow" size={17}/></a>
             <form className="closing-interest" onSubmit={handleSubmit}>
               {submitted ? <p className="closing-interest-status" role="status">Thanks for your interest. This preview does not send or save your email.</p> : (
                 <>
@@ -94,7 +96,7 @@ function Footer() {
       <div className="footer-top">
         <div className="footer-brand"><Wordmark/><p>Powering Possibilities.</p></div>
         <nav className="footer-nav" aria-label="Footer navigation">
-          {navigation.map(([label, href]) => <a href={href} key={label}>{label}{label === 'Downloads' ? <span className="footer-prelaunch">PRE-RELEASE</span> : null}</a>)}
+          {navigation.map(([label, href]) => <a href={href} key={label}>{label}{label === 'Downloads' ? <span className="footer-prelaunch">NO RELEASE YET</span> : null}</a>)}
         </nav>
         <div id="support" className="footer-support">
           <span className="micro-label">SUPPORT</span>
@@ -103,7 +105,7 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottomline">
-        <span>© 2026 Sornio</span><span>Conceptual product illustrations · Capabilities are in development</span><a href="#top">BACK TO THE BEGINNING ↑</a>
+        <span>© 2026 Sornio</span><span>Conceptual product illustrations · Capabilities are in development</span><a href="/#top">BACK TO THE BEGINNING ↑</a>
       </div>
     </footer>
   );
@@ -141,20 +143,26 @@ export default function App() {
     return () => observer.disconnect();
   }, [motionReduced]);
 
+  const page = getPage(window.location.pathname.endsWith('/') && window.location.pathname !== '/' ? window.location.pathname.slice(0, -1) : window.location.pathname);
+
   return (
     <div className={`site-shell ${motionReduced ? 'motion-reduced' : ''}`}>
       <a className="skip-link" href="#content">Skip to content</a>
       <Header />
-      <main id="content">
-        <Hero />
-        <ClarityStory motionReduced={motionReduced} />
-        <ProductExperience />
-        <IndustryExperience />
-        <ConfidenceStory />
-        <AboutInterlude />
-        <PlatformExperience />
-        <ClosingStatement />
-      </main>
+      {page ?? (
+        <>
+          <main id="content">
+            <Hero reducedMotion={motionReduced} />
+            <ClarityStory motionReduced={motionReduced} />
+            <ProductExperience />
+            <IndustryExperience />
+            <ConfidenceStory />
+            <AboutInterlude />
+            <PlatformExperience />
+            <ClosingStatement />
+          </main>
+        </>
+      )}
       <Footer />
     </div>
   );
