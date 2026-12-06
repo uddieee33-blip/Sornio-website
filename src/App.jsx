@@ -1,0 +1,161 @@
+import { useEffect, useRef, useState } from 'react';
+import { Icon, SornioMark, Wordmark } from './components/Brand';
+import { ClarityStory } from './components/ClarityStory';
+import { ConfidenceStory } from './components/ConfidenceStory';
+import { Hero } from './components/Hero';
+import { IndustryExperience } from './components/IndustryExperience';
+import { PlatformExperience } from './components/PlatformExperience';
+import { ProductExperience } from './components/ProductExperience';
+
+const navigation = [
+  ['Product', '#product'], ['Capabilities', '#capabilities'], ['Industries', '#industries'],
+  ['Availability', '#platforms'], ['About', '#about'], ['Support', '#support'], ['Downloads', '#downloads'],
+];
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
+  return (
+    <header className="site-header">
+      <Wordmark />
+      <nav className={`site-nav ${open ? 'nav-open' : ''}`} id="site-navigation" aria-label="Primary navigation">
+        {navigation.map(([label, href]) => <a href={href} key={label} onClick={() => setOpen(false)}>{label}</a>)}
+      </nav>
+      <a className="header-action" href="#product">Explore Sornio <Icon name="arrow" size={16}/></a>
+      <button ref={menuButton} className="nav-toggle" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen((value) => !value)}>
+        <Icon name={open ? 'close' : 'menu'} size={21}/>
+      </button>
+    </header>
+  );
+}
+
+function AboutInterlude() {
+  return (
+    <section className="human-interlude" data-reveal>
+      <div className="chapter-shell human-inner">
+        <span className="chapter-index"><span>06</span><span>Room for the people behind it</span><span className="chapter-rule"/></span>
+        <p>The people<br/>are the <em>point.</em></p>
+        <div className="human-sidenote"><SornioMark size={19}/><span>Technology should meet the work.<br/>Not make the work about technology.</span></div>
+      </div>
+    </section>
+  );
+}
+
+function ClosingStatement() {
+  const [submitted, setSubmitted] = useState(false);
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <section className="closing-chapter" data-reveal>
+      <div className="closing-architecture" aria-hidden="true"><span/><span/><span/><span/><span/></div>
+      <div className="chapter-shell closing-inner">
+        <p className="micro-label">BUILT FOR WHAT COMES NEXT</p>
+        <h2>Your business.<br/><em>Your possibilities.</em></h2>
+        <div className="closing-bottomline">
+          <p>Sornio. Powering Possibilities.<br/>A more considered operating system for business, in the making.</p>
+          <div className="closing-actions">
+            <a className="closing-cta" href="#product">Explore the product story <Icon name="arrow" size={17}/></a>
+            <form className="closing-interest" onSubmit={handleSubmit}>
+              {submitted ? <p className="closing-interest-status" role="status">Thanks for your interest. This preview does not send or save your email.</p> : (
+                <>
+                  <label htmlFor="closing-email">Follow the next chapter</label>
+                  <div className="closing-email-control"><input id="closing-email" type="email" placeholder="Your email address" autoComplete="email" required/><button type="submit" aria-label="Register interest"><Icon name="arrow" size={18}/></button></div>
+                  <p className="closing-form-note">Preview only · Nothing is sent or saved.</p>
+                </>
+              )}
+            </form>
+          </div>
+        </div>
+        <span className="closing-index">S / END — A PLACE TO BEGIN AGAIN</span>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-top">
+        <div className="footer-brand"><Wordmark/><p>Powering Possibilities.</p></div>
+        <nav className="footer-nav" aria-label="Footer navigation">
+          {navigation.map(([label, href]) => <a href={href} key={label}>{label}{label === 'Downloads' ? <span className="footer-prelaunch">PRE-RELEASE</span> : null}</a>)}
+        </nav>
+        <div id="support" className="footer-support">
+          <span className="micro-label">SUPPORT</span>
+          <h2>When Sornio is ready, support will be too.</h2>
+          <p>Help material and contact options will be published with the product. No support channel is open yet.</p>
+        </div>
+      </div>
+      <div className="footer-bottomline">
+        <span>© 2026 Sornio</span><span>Conceptual product illustrations · Capabilities are in development</span><a href="#top">BACK TO THE BEGINNING ↑</a>
+      </div>
+    </footer>
+  );
+}
+
+export default function App() {
+  const [motionReduced, setMotionReduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setMotionReduced(media.matches);
+    if (media.addEventListener) media.addEventListener('change', update);
+    else media.addListener(update);
+    return () => {
+      if (media.removeEventListener) media.removeEventListener('change', update);
+      else media.removeListener(update);
+    };
+  }, []);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll('[data-reveal]');
+    if (motionReduced || !('IntersectionObserver' in window)) {
+      targets.forEach((target) => target.classList.add('is-inview'));
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-inview');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -36px 0px' });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, [motionReduced]);
+
+  return (
+    <div className={`site-shell ${motionReduced ? 'motion-reduced' : ''}`}>
+      <a className="skip-link" href="#content">Skip to content</a>
+      <Header />
+      <main id="content">
+        <Hero />
+        <ClarityStory motionReduced={motionReduced} />
+        <ProductExperience />
+        <IndustryExperience />
+        <ConfidenceStory />
+        <AboutInterlude />
+        <PlatformExperience />
+        <ClosingStatement />
+      </main>
+      <Footer />
+    </div>
+  );
+}

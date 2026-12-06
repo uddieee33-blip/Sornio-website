@@ -1,0 +1,60 @@
+import { Icon, SornioMark } from './Brand';
+import { ProductMedia } from './ProductMedia';
+
+function setTilt(event, strength = 1) {
+  if (event.pointerType !== 'mouse') return;
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width - 0.5;
+  const y = (event.clientY - box.top) / box.height - 0.5;
+  event.currentTarget.style.setProperty('--tilt-x', `${(-y * 3.2 * strength).toFixed(2)}deg`);
+  event.currentTarget.style.setProperty('--tilt-y', `${(x * 4.5 * strength).toFixed(2)}deg`);
+}
+
+function resetTilt(event) {
+  event.currentTarget.style.setProperty('--tilt-x', '0deg');
+  event.currentTarget.style.setProperty('--tilt-y', '0deg');
+}
+
+export function Hero() {
+  return (
+    <section className="hero" id="top" data-reveal>
+      <div className="hero-copy">
+        <p className="hero-eyebrow"><span className="eyebrow-mark"/>A BUSINESS OPERATING SYSTEM · IN THE MAKING</p>
+        <h1>Powering<br/><em>Possibilities.</em></h1>
+        <div className="hero-support">
+          <p className="hero-promise">Small business, big numbers.</p>
+          <p className="hero-detail">An operating system in the making, designed to bring billing, inventory and purchasing into a clearer daily picture.</p>
+          <a className="quiet-link" href="#capabilities">See how the pieces fit <Icon name="arrow" size={17}/></a>
+        </div>
+        <div className="hero-edition"><span>01</span><span>HUMAN-CENTERED PRECISION</span><span>INDIA · DESIGNED FOR WHAT’S NEXT</span></div>
+      </div>
+
+      <figure className="hero-stage" onPointerMove={(event) => setTilt(event, 1)} onPointerLeave={resetTilt} aria-label="Conceptual Sornio workspace illustration using fictional sample data">
+        <div className="stage-coordinate coordinate-one">GRID / 04—12<br/>SYSTEM STUDY</div>
+        <div className="stage-coordinate coordinate-two">S / 001</div>
+        <svg className="stage-drawing" viewBox="0 0 720 680" aria-hidden="true">
+          <circle cx="365" cy="337" r="269"/><circle cx="365" cy="337" r="227"/><circle cx="365" cy="337" r="177"/>
+          <path d="M62 338h604M365 35v600M151 124l430 430M580 124 150 554"/>
+          <path className="stage-drawing-accent" d="M365 74a263 263 0 0 1 247 172M109 411a263 263 0 0 0 189 185"/>
+          <circle cx="365" cy="337" r="7" className="stage-pin"/>
+        </svg>
+        <div className="hero-satellite satellite-top"><span className="satellite-coordinate">01 / SALE</span><b>₹ 1,280</b><span>sample total</span></div>
+        <div className="hero-satellite satellite-side"><span className="satellite-glyph"><Icon name="stock" size={17}/></span><b>Stock</b><span>in the picture</span></div>
+        <div className="hero-satellite satellite-bottom"><span className="satellite-glyph"><Icon name="purchase" size={17}/></span><b>Replenish</b><span>when it makes sense</span></div>
+        <div className="hero-laptop" aria-hidden="true">
+          <ProductMedia slot="heroWorkspace" className="laptop-screen">
+            <div className="laptop-top"><SornioMark size={16}/><span>THE SORNIO WORKSPACE</span><i/></div>
+            <div className="laptop-welcome"><span>CONCEPT · SAMPLE STORE</span><b>Good afternoon.</b><small>Here’s the shape of today.</small></div>
+            <div className="laptop-stat"><span>SALES / SAMPLE</span><b>₹ 4,280</b><div className="laptop-bars"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div>
+            <div className="laptop-rows"><span><i/> Billing <b>in view</b></span><span><i/> Inventory <b>in view</b></span><span><i/> Purchasing <b>in view</b></span></div>
+            <div className="laptop-window-mark"><SornioMark size={25}/></div>
+          </ProductMedia>
+          <div className="laptop-base"/>
+        </div>
+        <figcaption className="hero-caption"><span className="caption-pip"/>Conceptual interface · fictional sample figures · not an application screenshot</figcaption>
+        <span className="stage-index">A CLEARER OPERATIONAL PICTURE / 2026</span>
+      </figure>
+      <a href="#capabilities" className="hero-scroll" aria-label="Scroll to explore the story"><span>SCROLL TO EXPLORE</span><Icon name="down" size={15}/></a>
+    </section>
+  );
+}
