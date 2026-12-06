@@ -1,20 +1,37 @@
-import { StrictMode } from 'react';
+import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
-import { W09Chooser, W09Concept } from './w09';
-import './styles.css';
-import './dark-signature.css';
 
 /**
- * W09 direction review lives on isolated routes so the current candidate is
- * untouched: /w09 is the chooser, /w09/a, /w09/b and /w09/c are the three
- * browser-rendered concepts.
+ * Route dispatcher:
+ * - `/w09` and `/w09/a|b|c` serve the preserved W09 creative-direction
+ *   prototypes (including historical explorations B and C) in full style isolation.
+ * - All flagship routes (`/`, `/product`, `/reliability`, `/about`, `/our-story`,
+ *   `/support`, `/whats-new`, `/downloads`, `/early-access`, `/privacy`, `/terms`)
+ *   render W10 Luminous Precision without loading legacy W08 stylesheets.
  */
 const path = window.location.pathname.replace(/\/+$/, '') || '/';
-const review = /^\/w09(?:\/(a|b|c))?$/.exec(path);
+const w09Match = /^\/w09(?:\/(a|b|c))?$/.exec(path);
+
+const LuminousApp = lazy(() => import('./w10'));
+const W09Shell = lazy(() =>
+  import('./w09').then((mod) => ({
+    default: function W09Route({ id }) {
+      return id ? <mod.W09Concept id={id} /> : <mod.W09Chooser />;
+    },
+  })),
+);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    {review ? (review[1] ? <W09Concept id={review[1]} /> : <W09Chooser />) : <App />}
+    <Suspense
+      fallback={
+        <div
+          style={{ minHeight: '100vh', background: '#07090B' }}
+          aria-hidden="true"
+        />
+      }
+    >
+      {w09Match ? <W09Shell id={w09Match[1]} /> : <LuminousApp />}
+    </Suspense>
   </StrictMode>,
 );
