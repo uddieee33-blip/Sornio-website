@@ -1,5 +1,24 @@
 import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
+import {
+  ACESFilmicToneMapping,
+  AmbientLight,
+  BoxGeometry,
+  CylinderGeometry,
+  DirectionalLight,
+  EdgesGeometry,
+  Group,
+  LineBasicMaterial,
+  LineSegments,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  PerspectiveCamera,
+  PointLight,
+  Scene,
+  SRGBColorSpace,
+  TorusGeometry,
+  WebGLRenderer,
+} from 'three';
 
 /** A deliberately small, decorative real-time scene. Core page content never depends on WebGL. */
 export default function OrbitScene({ reducedMotion = false }) {
@@ -17,16 +36,16 @@ export default function OrbitScene({ reducedMotion = false }) {
     let pointerY = 0;
     let currentX = 0;
     let currentY = 0;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+    const scene = new Scene();
+    const camera = new PerspectiveCamera(32, 1, 0.1, 50);
     camera.position.set(0, 0, 8.5);
 
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'low-power' });
+      renderer = new WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'low-power' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.4));
       renderer.setSize(host.clientWidth, host.clientHeight, false);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.outputColorSpace = SRGBColorSpace;
+      renderer.toneMapping = ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
       renderer.domElement.setAttribute('aria-hidden', 'true');
       host.appendChild(renderer.domElement);
@@ -34,26 +53,26 @@ export default function OrbitScene({ reducedMotion = false }) {
       return undefined;
     }
 
-    const assembly = new THREE.Group();
+    const assembly = new Group();
     scene.add(assembly);
-    scene.add(new THREE.AmbientLight(0xd9cfb9, 1.7));
-    const keyLight = new THREE.DirectionalLight(0xffead0, 4.2);
+    scene.add(new AmbientLight(0xd9cfb9, 1.7));
+    const keyLight = new DirectionalLight(0xffead0, 4.2);
     keyLight.position.set(-3, 5, 6);
     scene.add(keyLight);
-    const rimLight = new THREE.PointLight(0xc66a49, 30, 12);
+    const rimLight = new PointLight(0xc66a49, 30, 12);
     rimLight.position.set(3, -1, 3);
     scene.add(rimLight);
 
-    const graphite = new THREE.MeshStandardMaterial({ color: 0x3c4037, metalness: 0.72, roughness: 0.28 });
-    const softMetal = new THREE.MeshStandardMaterial({ color: 0xc8bda6, metalness: 0.82, roughness: 0.24 });
-    const copper = new THREE.MeshStandardMaterial({ color: 0xc66a49, metalness: 0.62, roughness: 0.32 });
-    const darkMetal = new THREE.MeshStandardMaterial({ color: 0x252920, metalness: 0.65, roughness: 0.34 });
+    const graphite = new MeshStandardMaterial({ color: 0x3c4037, metalness: 0.72, roughness: 0.28 });
+    const softMetal = new MeshStandardMaterial({ color: 0xc8bda6, metalness: 0.82, roughness: 0.24 });
+    const copper = new MeshStandardMaterial({ color: 0xc66a49, metalness: 0.62, roughness: 0.32 });
+    const darkMetal = new MeshStandardMaterial({ color: 0x252920, metalness: 0.65, roughness: 0.34 });
 
     const plate = (width, height, depth, y, material, z = 0) => {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
+      const mesh = new Mesh(new BoxGeometry(width, height, depth), material);
       mesh.position.set(0, y, z);
       assembly.add(mesh);
-      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: 0xe1d4be, transparent: true, opacity: 0.34 }));
+      const edges = new LineSegments(new EdgesGeometry(mesh.geometry), new LineBasicMaterial({ color: 0xe1d4be, transparent: true, opacity: 0.34 }));
       edges.position.copy(mesh.position);
       assembly.add(edges);
       return mesh;
@@ -63,10 +82,10 @@ export default function OrbitScene({ reducedMotion = false }) {
     plate(3.05, 0.14, 1.48, -0.88, darkMetal);
     plate(2.52, 0.12, 1.18, -0.49, graphite, 0.04);
     plate(1.8, 0.12, 0.88, -0.1, softMetal, 0.08);
-    const core = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.54, 0.76), graphite);
+    const core = new Mesh(new BoxGeometry(0.76, 0.54, 0.76), graphite);
     core.position.set(0, 0.4, 0.12);
     assembly.add(core);
-    const coreEdges = new THREE.LineSegments(new THREE.EdgesGeometry(core.geometry), new THREE.LineBasicMaterial({ color: 0xe6d8be, transparent: true, opacity: 0.8 }));
+    const coreEdges = new LineSegments(new EdgesGeometry(core.geometry), new LineBasicMaterial({ color: 0xe6d8be, transparent: true, opacity: 0.8 }));
     coreEdges.position.copy(core.position);
     assembly.add(coreEdges);
 
@@ -76,21 +95,21 @@ export default function OrbitScene({ reducedMotion = false }) {
     ];
     satellites.forEach(([x, y, z], index) => {
       const size = index % 2 ? 0.24 : 0.31;
-      const block = new THREE.Mesh(new THREE.BoxGeometry(size, size, size), index === 1 ? copper : softMetal);
+      const block = new Mesh(new BoxGeometry(size, size, size), index === 1 ? copper : softMetal);
       block.position.set(x, y, z);
       assembly.add(block);
-      const connector = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, Math.hypot(x, y) * 0.55, 6), copper);
+      const connector = new Mesh(new CylinderGeometry(0.012, 0.012, Math.hypot(x, y) * 0.55, 6), copper);
       connector.position.set(x * 0.48, y * 0.48, z * 0.5 + 0.04);
       connector.rotation.z = Math.atan2(y, x) + Math.PI / 2;
       assembly.add(connector);
     });
 
-    const ringGeometry = new THREE.TorusGeometry(2.13, 0.008, 4, 120);
-    const orbit = new THREE.Mesh(ringGeometry, new THREE.MeshBasicMaterial({ color: 0xc2b69e, transparent: true, opacity: 0.37 }));
+    const ringGeometry = new TorusGeometry(2.13, 0.008, 4, 120);
+    const orbit = new Mesh(ringGeometry, new MeshBasicMaterial({ color: 0xc2b69e, transparent: true, opacity: 0.37 }));
     orbit.rotation.x = Math.PI / 2.3;
     orbit.position.z = -0.56;
     assembly.add(orbit);
-    const arc = new THREE.Mesh(new THREE.TorusGeometry(2.14, 0.018, 4, 56, 1.18), copper);
+    const arc = new Mesh(new TorusGeometry(2.14, 0.018, 4, 56, 1.18), copper);
     arc.rotation.set(Math.PI / 2.3, 0, 0.28);
     arc.position.z = -0.52;
     assembly.add(arc);

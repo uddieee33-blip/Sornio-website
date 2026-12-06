@@ -3,9 +3,13 @@ import { Icon, SornioMark, Wordmark } from './components/Brand';
 import { ClarityStory } from './components/ClarityStory';
 import { ConfidenceStory } from './components/ConfidenceStory';
 import { Hero } from './components/Hero';
+import { IndiaStory } from './components/IndiaStory';
 import { IndustryExperience } from './components/IndustryExperience';
+import { NumbersStory } from './components/NumbersStory';
 import { PlatformExperience } from './components/PlatformExperience';
 import { ProductExperience } from './components/ProductExperience';
+import { usePrefersReducedMotion } from './motion/usePrefersReducedMotion';
+import { useRevealObserver } from './motion/useRevealObserver';
 import { getPage } from './pages/CompanyPages';
 
 const navigation = [
@@ -15,6 +19,7 @@ const navigation = [
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef(null);
   const currentPath = window.location.pathname.endsWith('/') && window.location.pathname !== '/' ? window.location.pathname.slice(0, -1) : window.location.pathname;
 
@@ -30,8 +35,25 @@ function Header() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 8);
+    };
+    const requestUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', requestUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <Wordmark />
       <nav className={`site-nav ${open ? 'nav-open' : ''}`} id="site-navigation" aria-label="Primary navigation">
         {navigation.map(([label, href]) => <a href={href} key={label} aria-current={currentPath === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}
@@ -48,7 +70,7 @@ function AboutInterlude() {
   return (
     <section className="human-interlude" data-reveal>
       <div className="chapter-shell human-inner">
-        <span className="chapter-index"><span>06</span><span>Room for the people behind it</span><span className="chapter-rule"/></span>
+        <span className="chapter-index"><span>08</span><span>Room for the people behind it</span><span className="chapter-rule"/></span>
         <p>The people<br/>are the <em>point.</em></p>
         <div className="human-sidenote"><SornioMark size={19}/><span>Technology should meet the work.<br/>Not make the work about technology.</span></div>
       </div>
@@ -84,6 +106,7 @@ function ClosingStatement() {
             </form>
           </div>
         </div>
+        <span className="closing-standard">Set the standard.</span>
         <span className="closing-index">S / END — A PLACE TO BEGIN AGAIN</span>
       </div>
     </section>
@@ -112,36 +135,8 @@ function Footer() {
 }
 
 export default function App() {
-  const [motionReduced, setMotionReduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setMotionReduced(media.matches);
-    if (media.addEventListener) media.addEventListener('change', update);
-    else media.addListener(update);
-    return () => {
-      if (media.removeEventListener) media.removeEventListener('change', update);
-      else media.removeListener(update);
-    };
-  }, []);
-
-  useEffect(() => {
-    const targets = document.querySelectorAll('[data-reveal]');
-    if (motionReduced || !('IntersectionObserver' in window)) {
-      targets.forEach((target) => target.classList.add('is-inview'));
-      return undefined;
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-inview');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06, rootMargin: '0px 0px -36px 0px' });
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
-  }, [motionReduced]);
+  const motionReduced = usePrefersReducedMotion();
+  useRevealObserver(motionReduced);
 
   const page = getPage(window.location.pathname.endsWith('/') && window.location.pathname !== '/' ? window.location.pathname.slice(0, -1) : window.location.pathname);
 
@@ -157,6 +152,8 @@ export default function App() {
             <ProductExperience />
             <IndustryExperience />
             <ConfidenceStory />
+            <NumbersStory motionReduced={motionReduced} />
+            <IndiaStory motionReduced={motionReduced} />
             <AboutInterlude />
             <PlatformExperience />
             <ClosingStatement />

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useScrollProgress } from '../motion/useScrollProgress';
 import { Icon, SornioMark } from './Brand';
 
 const scatter = [
@@ -7,69 +7,48 @@ const scatter = [
   { x: 62, y: -132, r: 5 },
 ];
 
-export function ClarityStory({ motionReduced = false }) {
-  const sectionRef = useRef(null);
-  const stageRef = useRef(null);
+function clearScene(section) {
+  const stage = section.querySelector('.clarity-stage');
+  if (!stage) return;
+  stage.dataset.progress = '0';
+  stage.querySelectorAll('[data-assembly-node]').forEach((node) => node.style.removeProperty('transform'));
+  stage.querySelectorAll('.assembly-path').forEach((path) => path.style.removeProperty('stroke-dashoffset'));
+}
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    const compactViewport = window.matchMedia('(max-width: 720px)');
-    if (!section || !stage || motionReduced || compactViewport.matches) return undefined;
+export function ClarityStory({ motionReduced = false }) {
+  const sectionRef = useScrollProgress((progress, section) => {
+    // The compact composition is a static grid; the scroll assembly only
+    // runs on wider viewports (checked live so resizing stays coherent).
+    if (window.matchMedia('(max-width: 720px)').matches) {
+      clearScene(section);
+      return;
+    }
+    const stage = section.querySelector('.clarity-stage');
+    if (!stage) return;
+    stage.dataset.progress = progress.toFixed(2);
     const nodes = [...stage.querySelectorAll('[data-assembly-node]')];
     const paths = [...stage.querySelectorAll('.assembly-path')];
-    let frame = 0;
-    const paint = () => {
-      if (compactViewport.matches) {
-        nodes.forEach((node) => node.style.removeProperty('transform'));
-        paths.forEach((path) => path.style.removeProperty('stroke-dashoffset'));
-        stage.dataset.progress = '0';
-        frame = 0;
-        return;
-      }
-      const box = section.getBoundingClientRect();
-      const sticky = section.querySelector('.clarity-sticky');
-      const stickyTop = Number.parseFloat(getComputedStyle(sticky).top) || 0;
-      const travel = Math.max(1, section.offsetHeight - sticky.offsetHeight);
-      const progress = Math.max(0, Math.min(1, (stickyTop - box.top) / travel));
-      stage.dataset.progress = progress.toFixed(2);
-      nodes.forEach((node) => {
-        const i = Number(node.dataset.assemblyNode);
-        const from = scatter[i];
-        const remaining = 1 - progress;
-        node.style.transform = `translate3d(${from.x * remaining}px, ${from.y * remaining}px, 0) rotate(${from.r * remaining}deg)`;
-      });
-      paths.forEach((path) => {
-        path.style.strokeDashoffset = `${Math.max(0, 440 * (1 - progress))}`;
-      });
-      frame = 0;
-    };
-    const requestPaint = () => {
-      if (!compactViewport.matches && !frame) frame = window.requestAnimationFrame(paint);
-    };
-    paint();
-    window.addEventListener('scroll', requestPaint, { passive: true });
-    window.addEventListener('resize', requestPaint, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', requestPaint);
-      window.removeEventListener('resize', requestPaint);
-      if (frame) window.cancelAnimationFrame(frame);
-      nodes.forEach((node) => node.style.removeProperty('transform'));
-      paths.forEach((path) => path.style.removeProperty('stroke-dashoffset'));
-      stage.dataset.progress = '0';
-    };
-  }, [motionReduced]);
+    nodes.forEach((node) => {
+      const i = Number(node.dataset.assemblyNode);
+      const from = scatter[i];
+      const remaining = 1 - progress;
+      node.style.transform = `translate3d(${from.x * remaining}px, ${from.y * remaining}px, 0) rotate(${from.r * remaining}deg)`;
+    });
+    paths.forEach((path) => {
+      path.style.strokeDashoffset = `${Math.max(0, 440 * (1 - progress))}`;
+    });
+  }, { enabled: !motionReduced, onReset: clearScene });
 
   return (
     <section id="capabilities" className="clarity-chapter" ref={sectionRef}>
-      <div className="clarity-sticky">
+      <div className="clarity-sticky" data-sticky>
         <div className="chapter-shell clarity-shell">
           <div className="chapter-index"><span>02</span><span>From complexity to clarity</span><span className="chapter-rule" /></div>
           <div className="clarity-intro">
             <div><p className="micro-label">THE ARCHITECTURE OF POSSIBILITY</p><h2>Separate pieces.<br/><em>One clearer picture.</em></h2></div>
             <p>Billing. Stock. Buying. Customer relationships. They are different parts of a day that still belong to one business.</p>
           </div>
-          <div className="clarity-stage" ref={stageRef} data-progress="0" aria-label="A conceptual motion story: separate business operations gather into one connected system">
+          <div className="clarity-stage" data-progress="0" aria-label="A conceptual motion story: separate business operations gather into one connected system">
             <svg className="clarity-lines" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
               <path className="assembly-path" d="M500 60Q500 150 500 230"/><path className="assembly-path" d="M870 230Q690 230 500 230"/>
               <path className="assembly-path" d="M120 230Q310 230 500 230"/><path className="assembly-path" d="M500 410Q500 325 500 230"/>

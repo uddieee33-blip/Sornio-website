@@ -331,3 +331,101 @@ body { background: #111310; color: #eeeae1; }
   .orbit-scene { opacity: .5; }
   .orbit-fallback span, .orbit-fallback i { transform: none; }
 }
+
+/* W05 refinement: scroll-aware header, hero opening sequence, closing standard. */
+.site-header{transition:background var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
+.site-header.is-scrolled{background:rgba(13,15,13,.96);border-bottom-color:rgba(232,226,211,.16);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.closing-standard{display:block;margin-top:34px;color:#f2ece1;font:400 clamp(22px,3vw,34px)/1.1 var(--serif);letter-spacing:-.02em}
+.hero-enter{animation:hero-enter var(--dur-scene) var(--ease-out) both}
+.hero-enter-1{animation-delay:40ms}.hero-enter-2{animation-delay:140ms}.hero-enter-3{animation-delay:260ms}.hero-enter-4{animation-delay:380ms}.hero-enter-5{animation-delay:500ms}.hero-enter-6{animation-delay:620ms}
+@keyframes hero-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Chapter 06 — Clarity in every number: one sample sale, end to end. */
+.numbers-chapter{background:#1c1f1a}
+.numbers-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:29px}
+.numbers-intro h2{font-family:var(--display);font-size:clamp(52px,6.2vw,87px);font-weight:500;letter-spacing:-.084em;line-height:.98;margin:14px 0 0;color:#f0ede5}
+.numbers-intro h2 em{font-family:var(--serif);font-weight:400;letter-spacing:-.075em;color:#d7a489}
+.numbers-intro .section-lead{color:#c1beb4}
+.sale-flow{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sale-flow-track{position:absolute;left:7%;right:7%;top:58px;height:1px;pointer-events:none}
+.sale-flow-line{position:absolute;inset:0;background:rgba(202,195,177,.4);transform:scaleX(0);transform-origin:left center;transition:transform 2.4s var(--ease-in-out)}
+.sale-flow-pulse{position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#e3a183;opacity:0;box-shadow:0 0 10px rgba(227,161,131,.65)}
+.is-playing .sale-flow-line{transform:scaleX(1)}
+.is-playing .sale-flow-pulse{animation:sale-pulse 2.6s var(--ease-in-out) .2s both}
+@keyframes sale-pulse{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+.sale-station{position:relative;padding:20px 18px 18px;background:#242721;border:1px solid rgba(231,221,201,.14);opacity:0;transform:translateY(16px);transition:opacity var(--dur-slow) var(--ease-out) var(--station-delay,0ms),transform var(--dur-slow) var(--ease-out) var(--station-delay,0ms)}
+.is-playing .sale-station{opacity:1;transform:none}
+.station-index{display:block;color:#c6c2b8;font-size:6px;letter-spacing:1.1px}
+.station-icon{width:32px;height:32px;margin-top:14px;display:grid;place-items:center;border-radius:50%;background:#363931;color:#e2a181}
+.sale-station>strong{display:block;margin-top:14px;color:#f0ede5;font:600 24px/1 var(--display);letter-spacing:-.8px}
+.sale-station>small{display:block;margin-top:7px;color:#c4c0b6;font-size:9px;line-height:1.5}
+.stock-count{position:relative;height:24px;overflow:hidden}
+.stock-count>span{display:block;transition:transform var(--dur-base) var(--ease-out)}
+.stock-after{position:absolute;inset:0;transform:translateY(115%)}
+.is-playing .stock-before{transform:translateY(-115%);transition-delay:var(--station-delay,0ms)}
+.is-playing .stock-after{transform:none;transition-delay:var(--station-delay,0ms)}
+.sale-flow-note{grid-column:1/-1;margin:4px 0 0;color:#c4c0b6;font-size:9px;line-height:1.7}
+
+/* Chapter 07 — Designed for Indian businesses. */
+.india-chapter{background:#141613}
+.india-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:29px}
+.india-intro h2{font-family:var(--display);font-size:clamp(52px,6.2vw,87px);font-weight:500;letter-spacing:-.084em;line-height:.98;margin:14px 0 0;color:#f0ede5}
+.india-intro h2 em{font-family:var(--serif);font-weight:400;letter-spacing:-.075em;color:#d7a489}
+.india-intro .section-lead{color:#c1beb4}
+.india-composition{display:grid;grid-template-columns:minmax(320px,460px) minmax(0,1fr);gap:clamp(30px,6vw,90px);margin-top:54px;align-items:start}
+.gst-invoice{--tilt-x:0deg;--tilt-y:0deg;margin:0;padding:22px 22px 16px;background:#f4f2eb;color:#252820;border:1px solid rgba(255,255,255,.6);box-shadow:0 26px 60px rgba(0,0,0,.35);transform:perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:transform .35s var(--ease-out)}
+.invoice-head{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid #dedbd1}
+.invoice-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#cf6547;color:#fff}
+.invoice-head strong{display:block;font:600 15px var(--display);letter-spacing:-.4px}
+.invoice-head small{display:block;margin-top:2px;color:#62645b;font-size:6px;letter-spacing:.8px}
+.invoice-status{margin-left:auto;padding:5px 7px;border:1px solid #d9d6cc;color:#5e6058;font-size:5px;letter-spacing:.7px;white-space:nowrap}
+.invoice-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.invoice-meta dt,.invoice-tax dt{color:#62645b;font-size:6px;letter-spacing:.7px}
+.invoice-meta dd,.invoice-tax dd{margin:4px 0 0;color:#252820;font-size:9px;font-weight:550;white-space:nowrap}
+.invoice-lines{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #e2dfd6}
+.invoice-lines li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e2dfd6;font-size:9px}
+.invoice-lines b{font-weight:550;white-space:nowrap}
+.invoice-tax{margin:12px 0 0}
+.invoice-tax>div{display:flex;justify-content:space-between;padding:5px 0;font-size:9px}
+.invoice-total{margin-top:6px;padding-top:10px!important;border-top:1px solid #dedbd1}
+.invoice-total dt{color:#252820;font-weight:600;font-size:10px}
+.invoice-total dd{font:600 15px var(--display);letter-spacing:-.5px}
+.invoice-caption{margin-top:12px;color:#62645b;font-size:6px;line-height:1.6;letter-spacing:.4px}
+.india-commitments{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px);border-top:1px solid #3c3e36}
+.india-commitment{padding:20px 0 22px;border-bottom:1px solid #3c3e36}
+.commitment-index{color:#d99775;font-size:8px}
+.india-commitment h3{margin:9px 0 7px;color:#f0ede5;font:400 21px var(--serif)}
+.india-commitment p{max-width:360px;margin:0;color:#c4c0b6;font-size:10px;line-height:1.75}
+.india-commitment .building-label{color:#cbc7bd}
+.india-footnote{display:flex;align-items:center;gap:9px;margin-top:30px;color:#c3c5bb;font:13px var(--serif)}
+.india-footnote svg{color:#e2a181;flex:none}
+
+@media (max-width:920px){
+  .numbers-intro,.india-intro{flex-direction:column;align-items:flex-start;gap:20px}
+  .india-composition{grid-template-columns:1fr;gap:34px}
+  .gst-invoice{max-width:480px}
+}
+@media (max-width:720px){
+  .sale-flow{grid-template-columns:1fr;gap:12px;margin-top:34px}
+  .sale-flow-track{left:26px;right:auto;top:5%;bottom:5%;width:1px;height:auto}
+  .sale-flow-line{transform:scaleY(0);transform-origin:top center;transition:transform 2.4s var(--ease-in-out)}
+  .is-playing .sale-flow-line{transform:scaleY(1)}
+  .sale-flow-pulse{top:0;left:-3px}
+  .is-playing .sale-flow-pulse{animation:sale-pulse-vertical 2.6s var(--ease-in-out) .2s both}
+  @keyframes sale-pulse-vertical{0%{top:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:calc(100% - 7px);opacity:0}}
+  .sale-station{padding:16px 16px 15px 52px}
+  .station-icon{position:absolute;left:14px;top:16px;margin-top:0}
+  .sale-station>strong{margin-top:10px;font-size:21px}
+  .india-commitments{grid-template-columns:1fr}
+  .gst-invoice{padding:18px 16px 14px}
+  .invoice-meta dd{font-size:8px}
+  .india-footnote{font-size:11px;line-height:1.5}
+}
+@media (prefers-reduced-motion: reduce){
+  .sale-station,.sale-flow-line,.stock-count>span{transition-delay:0ms!important}
+  .sale-flow-pulse{animation:none;opacity:0}
+  .hero-enter{animation:none}
+}
+.motion-reduced .sale-station,.motion-reduced .sale-flow-line,.motion-reduced .stock-count>span{transition-delay:0ms!important}
+.motion-reduced .sale-flow-pulse{animation:none;opacity:0}
+.motion-reduced .hero-enter{animation:none}

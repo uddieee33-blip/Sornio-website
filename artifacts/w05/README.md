@@ -48,3 +48,25 @@ At source revision `ac9585f50d4582789ce0e1471d8b84534893f5f2`, the three fresh s
 - Performance measurements use software-rendered headless Chromium on an unthrottled loopback preview. They are not Lighthouse, field data, iOS/iPadOS Safari measurements or physical-device frame-rate/battery results. See the raw report and limitations.
 - No physical Apple-device Safari or WebKit browser was available; viewport/device emulation is not Safari verification.
 - No production deployment, data collection, analytics, payment or software distribution was initiated.
+
+## W05 refinement — cinematic chapters, motion system, presentation frames
+
+A refinement pass on top of the W05 candidate, developed on `arena/7db65ad5-sornio-website` (starting SHA `928e9535af74745c96c43dbdd111df5c1c512f1e`, the W05 candidate head, merged without rewriting history). The W05 candidate on `arena/21e99ab4-sornio-website` (draft PR #2) and PR #1 remain untouched; this branch supersedes PR #2 as the single authoritative candidate.
+
+### Implemented
+
+- **Centralized motion system** (`src/motion/`): easing/duration tokens mirrored as CSS custom properties, `usePrefersReducedMotion`, `useRevealObserver`, `useInView` and `useScrollProgress` hooks. `App.jsx` and `ClarityStory` now run on these hooks; scroll-linked work stays rAF-throttled, direct-DOM and fully cleaned up. Documented in `public/brand/motion-system.md`.
+- **Hero opening sequence**: a staggered, sub-second entrance for the eyebrow, headline, supporting copy, edition line, stage and scroll cue. Reduced motion skips it entirely; content is never gated behind the animation.
+- **Chapter 06 — “Clarity in every number.”** (`NumbersStory`): a cinematic transaction-flow motion graphic — one sample sale moves through bill, stock update, customer account and day close, with a travelling pulse, a stock-count crossfade and a counted day total. All figures are labelled fictional sample data; reduced motion shows the complete end state.
+- **Chapter 07 — “Designed for Indian businesses.”** (`IndiaStory`): a conceptual GST tax-invoice card with GSTIN, CGST/SGST split and sample total, plus honest in-development commitments for GST workflows, UPI payments, credit/udhaar and Indian languages. No compliance outcome is claimed.
+- **Closing**: now ends on the brand philosophy, “Set the standard.”
+- **Navigation**: the sticky header gains a deeper scrolled state after 8 px of scroll (rAF-throttled); keyboard/Escape/focus behavior is unchanged.
+- **Product presentation system**: `ProductMedia` slots now declare a `frame` (`window`, `device`, `plain`) so future approved R25 captures render inside window/device chrome without rebuilding chapters. Registry and guide updated (`src/data/productMedia.js`, `public/product/asset-guide.md`).
+- **Performance**: `OrbitScene` now uses named Three.js imports (cleaner tree-shaking surface; the r180 single-module bundle size is unchanged at 491,933 raw / 122,247 gzip bytes and remains lazy-loaded on the homepage only).
+
+### Evidence and verification
+
+- New captures in this folder: `desktop/hero-opening.png`, `desktop/numbers-story.png`, `desktop/india-story.png`, `desktop/closing-standard.png`, `desktop/numbers-story-reduced-motion.png`, `mobile/hero-opening.png`, `mobile/numbers-story.png`, `mobile/india-story.png`, `ipad/numbers-story.png`; manifest in `refinement-evidence.json`.
+- Browser suite: **23 Playwright tests pass** (18 carried over + 5 new: transaction-flow playback and reduced-motion end state, India/GST honesty language, header scroll state + hero sequence, product-media frame registry). Responsive checks still cover 1920, 1440, 1280, 1180, 1024, 820, 768, 430, 390 and 320 px.
+- Performance (`performance/performance.json`, refreshed): three fresh software-rendered Chromium contexts each at 1440×1000 and 390×844 reported median observed LCP **180 ms desktop / 168 ms mobile**, median CLS **0.0005 / 0**, FCP ~170 ms, and ~291 KB transferred including the lazy 3D chunk. These remain unthrottled loopback observations — not Lighthouse, field, Safari or real-device results. A synthetic capability-selector click measured 32 ms (not INP); 60 fps, battery and physical-device behavior remain unverified.
+- Axe reports remain violation-free for the tested pages and sizes; this is not a claim of complete WCAG conformance.

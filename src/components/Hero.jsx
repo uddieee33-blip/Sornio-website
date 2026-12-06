@@ -22,17 +22,17 @@ export function Hero({ reducedMotion = false }) {
   return (
     <section className="hero" id="top" data-reveal>
       <div className="hero-copy">
-        <p className="hero-eyebrow"><span className="eyebrow-mark"/>A BUSINESS OPERATING SYSTEM · IN THE MAKING</p>
-        <h1>Small business,<br/><em>big numbers.</em></h1>
-        <div className="hero-support">
+        <p className="hero-eyebrow hero-enter hero-enter-1"><span className="eyebrow-mark"/>A BUSINESS OPERATING SYSTEM · IN THE MAKING</p>
+        <h1 className="hero-enter hero-enter-2">Small business,<br/><em>big numbers.</em></h1>
+        <div className="hero-support hero-enter hero-enter-3">
           <p className="hero-promise">A clearer operating system for independent retail.</p>
           <p className="hero-detail">Sornio is being built for the everyday work behind a sale: billing, stock, supplier details and the numbers that help a business move forward.</p>
           <a className="quiet-link" href="#capabilities">See how the pieces fit <Icon name="arrow" size={17}/></a>
         </div>
-        <div className="hero-edition"><span>01</span><span>HUMAN-CENTERED PRECISION</span><span>INDIA · DESIGNED FOR WHAT’S NEXT</span></div>
+        <div className="hero-edition hero-enter hero-enter-4"><span>01</span><span>HUMAN-CENTERED PRECISION</span><span>INDIA · DESIGNED FOR WHAT’S NEXT</span></div>
       </div>
 
-      <figure className="hero-stage" onPointerMove={(event) => setTilt(event, 1)} onPointerLeave={resetTilt} aria-label="Conceptual Sornio workspace illustration using fictional sample data">
+      <figure className="hero-stage hero-enter hero-enter-5" onPointerMove={(event) => setTilt(event, 1)} onPointerLeave={resetTilt} aria-label="Conceptual Sornio workspace illustration using fictional sample data">
         <div className="stage-coordinate coordinate-one">GRID / 04—12<br/>SYSTEM STUDY</div>
         <div className="stage-coordinate coordinate-two">S / 001</div>
         <svg className="stage-drawing" viewBox="0 0 720 680" aria-hidden="true">
@@ -58,7 +58,7 @@ export function Hero({ reducedMotion = false }) {
         <figcaption className="hero-caption"><span className="caption-pip"/>Conceptual interface · fictional sample figures · not an application screenshot</figcaption>
         <span className="stage-index">A CLEARER OPERATIONAL PICTURE / 2026</span>
       </figure>
-      <a href="#capabilities" className="hero-scroll" aria-label="Scroll to explore the story"><span>SCROLL TO EXPLORE</span><Icon name="down" size={15}/></a>
+      <a href="#capabilities" className="hero-scroll hero-enter hero-enter-6" aria-label="Scroll to explore the story"><span>SCROLL TO EXPLORE</span><Icon name="down" size={15}/></a>
     </section>
   );
 }

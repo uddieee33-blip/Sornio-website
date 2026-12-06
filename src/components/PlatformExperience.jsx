@@ -41,7 +41,7 @@ export function PlatformExperience() {
   return (
     <section id="platforms" className="platform-chapter chapter-space" data-reveal>
       <div className="chapter-shell">
-        <div className="chapter-index"><span>07</span><span>A connected future</span><span className="chapter-rule" /></div>
+        <div className="chapter-index"><span>09</span><span>A connected future</span><span className="chapter-rule" /></div>
         <div className="platform-heading">
           <div><p className="micro-label">ONE IDEA · MORE THAN ONE SCREEN</p><h2>Start with Windows.<br/><em>Leave room for more.</em></h2></div>
           <p className="section-lead">Windows is the first planned commercial platform. Android, iPhone, iPad and macOS are future possibilities—not available apps.</p>

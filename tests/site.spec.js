@@ -282,6 +282,61 @@ test('WebGL failure keeps the static orbital artwork and essential hero text usa
   await context.close();
 });
 
+test('clarity-in-every-number chapter tells one sample sale end to end with honest labels', async ({ page }) => {
+  await page.locator('#numbers').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('heading', { name: /Clarity in every number/i })).toBeVisible();
+  const flow = page.getByTestId('sale-flow');
+  await expect(flow).toHaveClass(/is-playing/);
+  await expect(flow).toContainText('₹ 1,280');
+  await expect(flow).toContainText('₹ 4,280');
+  await expect(flow).toContainText('not customer results');
+  await expect(page.locator('.sale-station')).toHaveCount(4);
+});
+
+test('transaction-flow graphic settles into its complete end state under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#numbers').scrollIntoViewIfNeeded();
+  const flow = page.getByTestId('sale-flow');
+  await expect(flow).toHaveClass(/is-playing/);
+  const stations = await flow.locator('.sale-station').evaluateAll((items) => items.map((item) => ({
+    opacity: getComputedStyle(item).opacity,
+    transform: getComputedStyle(item).transform,
+  })));
+  expect(stations.every((station) => station.opacity === '1' && station.transform === 'none')).toBe(true);
+  await expect(flow).toContainText('₹ 4,280');
+  await expect(page.locator('.stock-after')).toBeVisible();
+});
+
+test('designed-for-Indian-businesses chapter keeps GST and payment language honest', async ({ page }) => {
+  await page.locator('#india').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('heading', { name: /Designed for Indian businesses/i })).toBeVisible();
+  await expect(page.locator('.gst-invoice')).toContainText('CONCEPT · SAMPLE STORE');
+  await expect(page.locator('.gst-invoice')).toContainText('intended scope, not released software');
+  await expect(page.locator('#india')).toContainText('No compliance outcome is claimed');
+  await expect(page.locator('#india')).toContainText('UPI payments');
+  await expect(page.locator('#india')).toContainText('IN DEVELOPMENT');
+});
+
+test('header gains its scrolled state after scrolling and the hero opens with a staggered sequence', async ({ page }) => {
+  const header = page.locator('.site-header');
+  await expect(header).not.toHaveClass(/is-scrolled/);
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+  await page.waitForTimeout(150);
+  await expect(header).toHaveClass(/is-scrolled/);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(150);
+  await expect(header).not.toHaveClass(/is-scrolled/);
+  await expect(page.locator('.hero-eyebrow')).toHaveClass(/hero-enter/);
+  await expect(page.locator('.hero-stage')).toHaveClass(/hero-enter/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+test('product media slots expose their presentation frame for future approved captures', async ({ page }) => {
+  await expect(page.locator('[data-product-media="heroWorkspace"]')).toHaveAttribute('data-media-frame', 'window');
+  await expect(page.locator('[data-product-media="workflowWorkspace"]')).toHaveAttribute('data-media-frame', 'window');
+  await expect(page.locator('[data-product-media="heroWorkspace"]')).toHaveAttribute('data-media-status', 'concept');
+});
+
 test('editorial routes pass automated accessibility checks at phone and tablet sizes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const report = [];
