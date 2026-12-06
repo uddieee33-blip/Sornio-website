@@ -1,0 +1,741 @@
+import { useEffect, useState } from 'react';
+import {
+  CAPABILITY_REGISTRY,
+  ENGINEERING_MILESTONES,
+  PRODUCT_LINEAGE,
+  STATUS_TIERS,
+  W09_CORRECTIONS,
+} from '../data/productCapabilities';
+import {
+  MEDIA_PROVENANCE,
+  PRODUCT_SCREENS,
+  REQUIRED_PRODUCTION_CAPTURES,
+  SECONDARY_SCREENS,
+} from '../data/productMedia';
+import { AppLink, ArrowIcon } from './chrome';
+import fallbackReleases from '../data/releases.json';
+
+function PageHero({ eyebrow, title, softTitle, lede, meta }) {
+  return (
+    <section className="lp-page-hero">
+      <div className="lp-wrap">
+        <span className="lp-eyebrow" data-lp-hero>{eyebrow}</span>
+        <h1 className="lp-page-hero__title" data-lp-hero>
+          {title}
+          {softTitle ? <span className="lp-h2__soft"> {softTitle}</span> : null}
+        </h1>
+        <p className="lp-page-hero__lede" data-lp-hero>{lede}</p>
+        {meta ? <div className="lp-page-hero__meta" data-lp-hero>{meta}</div> : null}
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================================
+   /product — Product deep-dive (all 8 real desktop work areas)
+   ============================================================================ */
+const ALL_WORK_AREAS = [
+  ...PRODUCT_SCREENS,
+  SECONDARY_SCREENS.customers,
+  SECONDARY_SCREENS.settings,
+];
+
+const SHORTCUTS = [
+  ['F2', 'Jump straight to item search or barcode input'],
+  ['F3', 'Edit quantity on the active cart line'],
+  ['Enter', 'Add an exact barcode or SKU match to the bill'],
+  ['F4', 'Review quote, tax snapshot and payment split'],
+  ['Alt + Enter', 'Confirm and post the reviewed sale'],
+  ['F8', 'Recover a pending sale after interruption'],
+];
+
+export function ProductPage({ onNavigate }) {
+  const [selectedId, setSelectedId] = useState(ALL_WORK_AREAS[0].id);
+  const current = ALL_WORK_AREAS.find((item) => item.id === selectedId) ?? ALL_WORK_AREAS[0];
+
+  return (
+    <main id="content">
+      <PageHero
+        eyebrow="Product"
+        title="Eight work areas."
+        softTitle="One encrypted workspace."
+        lede="Sornio brings billing, stock, customer credit, suppliers, closing and financial journals into a single offline-first Windows desktop application."
+        meta={
+          <span className="lp-status">
+            <i aria-hidden="true" />
+            {PRODUCT_LINEAGE.appVersion} · Schema v{PRODUCT_LINEAGE.schemaVersion}
+          </span>
+        }
+      />
+
+      <section className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-dir-layout">
+            <aside className="lp-dir-rail" aria-label="Workspace directory">
+              <span className="lp-mono lp-dir-rail__head">DESKTOP SCREENS ({ALL_WORK_AREAS.length})</span>
+              {ALL_WORK_AREAS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`lp-dir-btn ${selectedId === item.id ? 'is-active' : ''}`}
+                  aria-pressed={selectedId === item.id}
+                  onClick={() => setSelectedId(item.id)}
+                >
+                  <strong>{item.label}</strong>
+                  <span>{item.windowTitle.replace('Sornio · ', '')}</span>
+                </button>
+              ))}
+            </aside>
+
+            <div className="lp-dir-viewer">
+              <div
+                className="lp-stage-frame"
+                data-product-media={current.slot}
+                data-media-status={current.mode}
+                data-media-frame={current.frame}
+              >
+                <div className="lp-win-bar">
+                  <span className="lp-win-dots" aria-hidden="true"><i /><i /><i /></span>
+                  <span className="lp-mono lp-win-title">{current.windowTitle}</span>
+                </div>
+                <div className={`lp-win-viewport ${current.frame === 'paper' ? 'is-paper-inset' : ''}`}>
+                  <img
+                    src={current.src}
+                    width={current.width}
+                    height={current.height}
+                    alt={current.alt}
+                    className="lp-win-img"
+                  />
+                </div>
+                <div className="lp-win-meta">
+                  <div className="lp-win-meta__copy">
+                    <h2 className="lp-win-meta__title">{current.label}</h2>
+                    <p className="lp-win-meta__desc">{current.summary}</p>
+                  </div>
+                </div>
+              </div>
+              <p className="lp-provenance">
+                <span className="lp-mono lp-provenance__tag">PROVENANCE</span>
+                <span>{MEDIA_PROVENANCE.shortDisclosure}. Replacement target: {current.replaceWith}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-section lp-section--tinted">
+        <div className="lp-wrap lp-two-col">
+          <div data-lp-reveal>
+            <span className="lp-eyebrow">Counter speed</span>
+            <h2 className="lp-h2">Built for hands on the keyboard.</h2>
+            <p className="lp-lede">
+              When six customers are waiting, reaching for a mouse slows everything down. Every
+              checkout action maps to consistent keyboard shortcuts alongside USB barcode scanning.
+            </p>
+          </div>
+          <dl className="lp-kv-list" data-lp-reveal>
+            {SHORTCUTS.map(([key, desc]) => (
+              <div key={key}>
+                <dt><kbd className="lp-kbd">{key}</kbd></dt>
+                <dd>{desc}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="lp-section">
+        <div className="lp-wrap lp-two-col">
+          <div data-lp-reveal>
+            <span className="lp-eyebrow">Centralized media plan</span>
+            <h2 className="lp-h2">Captures queued before launch.</h2>
+            <p className="lp-lede">
+              Because Sornio’s desktop UI is still evolving, the preview captures shown above are
+              loaded from a single swap-in registry (<code>src/data/productMedia.js</code>). Before
+              public launch, they will be replaced with approved native Windows captures.
+            </p>
+            <div className="lp-inline-link">
+              <AppLink className="lp-text-link" href="/reliability" onNavigate={onNavigate}>
+                Inspect verified capabilities <ArrowIcon size={15} />
+              </AppLink>
+            </div>
+          </div>
+          <ul className="lp-plain-list" data-lp-reveal>
+            {REQUIRED_PRODUCTION_CAPTURES.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* ============================================================================
+   /reliability — Evidence-backed product capability registry & W09 correction
+   ============================================================================ */
+const TIER_FILTERS = [
+  { id: 'all', label: 'All entries' },
+  { id: 'installed_windows_verified', label: 'Windows CI verified' },
+  { id: 'technically_verified', label: 'Technically verified' },
+  { id: 'implemented', label: 'Implemented' },
+  { id: 'pending_qualification', label: 'Pending qualification' },
+  { id: 'planned', label: 'Planned' },
+  { id: 'publicly_released', label: 'Publicly released' },
+];
+
+export function ReliabilityPage() {
+  const [filter, setFilter] = useState('all');
+  const visibleRows =
+    filter === 'all'
+      ? CAPABILITY_REGISTRY
+      : CAPABILITY_REGISTRY.filter((entry) => entry.tier === filter);
+
+  return (
+    <main id="content">
+      <PageHero
+        eyebrow="Reliability & Verification"
+        title="Plain facts about what works"
+        softTitle="and what is still pending."
+        lede="Every statement below is traced directly to the Sornio product repository. Engineering verification is never presented as physical bench approval, statutory tax certification, or commercial launch."
+        meta={
+          <span className="lp-mono lp-page-hero__code">
+            Audited {PRODUCT_LINEAGE.auditedOn} · main {PRODUCT_LINEAGE.main.shortSha} ·{' '}
+            {PRODUCT_LINEAGE.sqlcipherVersion}
+          </span>
+        }
+      />
+
+      {/* Filterable 6-tier Capability Registry */}
+      <section className="lp-section" id="registry" aria-labelledby="lp-reg-heading">
+        <div className="lp-wrap">
+          <div className="lp-head lp-head--tight">
+            <span className="lp-eyebrow">Capability registry</span>
+            <h2 id="lp-reg-heading" className="lp-h2">Six verification tiers.</h2>
+          </div>
+
+          <div className="lp-filter-bar" role="group" aria-label="Filter capabilities by verification tier">
+            {TIER_FILTERS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={filter === item.id}
+                className={`lp-filter-btn ${filter === item.id ? 'is-active' : ''}`}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="lp-registry-list">
+            {visibleRows.map((entry) => {
+              const tier = STATUS_TIERS[entry.tier];
+              return (
+                <article
+                  key={entry.id}
+                  className={`lp-reg-item ${entry.noneYet ? 'is-empty-tier' : ''}`}
+                  data-tier={entry.tier}
+                >
+                  <div className="lp-reg-item__top">
+                    <h3>{entry.area}</h3>
+                    <span className={`lp-mono lp-tier-pill is-${entry.tier}`}>
+                      {entry.noneYet ? 'None publicly released' : tier.shortLabel}
+                    </span>
+                  </div>
+                  <p className="lp-reg-item__summary">{entry.summary}</p>
+                  <p className="lp-reg-item__boundary">
+                    <strong>Boundary:</strong> {entry.boundary}
+                  </p>
+                  <div className="lp-reg-item__meta">
+                    <span className="lp-mono">{entry.sources.join(' · ')}</span>
+                    <span className="lp-mono lp-reg-item__ev">{entry.evidence}</span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Transparent W09 -> W10 Correction Record */}
+      <section className="lp-section lp-section--tinted" aria-labelledby="lp-corr-heading">
+        <div className="lp-wrap">
+          <div className="lp-head lp-head--tight">
+            <span className="lp-eyebrow">Accuracy correction</span>
+            <h2 id="lp-corr-heading" className="lp-h2">
+              Updated from live native code,
+              <span className="lp-h2__soft"> not legacy web docs.</span>
+            </h2>
+            <p className="lp-lede">
+              Earlier W09 prototypes cited legacy documentation for the older hosted preview and
+              mistakenly listed three implemented native features as absent. Auditing the active
+              Rust and Tauri source corrected the record below.
+            </p>
+          </div>
+
+          <div className="lp-corr-list">
+            {W09_CORRECTIONS.map((row) => (
+              <div key={row.topic} className="lp-corr-row">
+                <h3>{row.topic}</h3>
+                <div>
+                  <span className="lp-mono lp-corr-tag">Previous W09 note</span>
+                  <p>{row.w09Claim}</p>
+                </div>
+                <div>
+                  <span className="lp-mono lp-corr-tag is-verified">Live repository evidence</span>
+                  <p>{row.verifiedTruth}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Authoritative Lineage SHAs */}
+      <section className="lp-section" aria-labelledby="lp-lin-heading">
+        <div className="lp-wrap">
+          <div className="lp-head lp-head--tight">
+            <span className="lp-eyebrow">Inspected commits</span>
+            <h2 id="lp-lin-heading" className="lp-h2">Repository lineage.</h2>
+          </div>
+          <dl className="lp-lineage-list">
+            <div>
+              <dt>
+                <strong>{PRODUCT_LINEAGE.main.label}</strong>
+                <span className="lp-mono">{PRODUCT_LINEAGE.main.shortSha} · Merged {PRODUCT_LINEAGE.main.mergedAt}</span>
+              </dt>
+              <dd>
+                Windows installed-app workflow run <code>{PRODUCT_LINEAGE.main.windowsRunId}</code>{' '}
+                (commit <code>{PRODUCT_LINEAGE.main.windowsRunSha.slice(0, 8)}</code>) passed all
+                three jobs: offline app & recovery, 0.3.0→0.4.0 upgrade & 10k/50k scale, and
+                installed nonzero GST audit.
+              </dd>
+            </div>
+            {PRODUCT_LINEAGE.references.map((ref) => (
+              <div key={ref.sha}>
+                <dt>
+                  <strong>{ref.label}</strong>
+                  <span className="lp-mono">{ref.shortSha} · {ref.state}</span>
+                </dt>
+                <dd>{ref.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* ============================================================================
+   /about (and /our-story) — About Sornio
+   ============================================================================ */
+const PRINCIPLES = [
+  {
+    title: 'Your shop records belong on your counter',
+    body: 'A local store should never stop selling because a broadband cable snapped outside. Sornio puts the encrypted database inside your own Windows PC first.',
+  },
+  {
+    title: 'Plain arithmetic over glossy estimates',
+    body: 'Rounding errors of ten paise multiply across thousands of bills. Every line item, tax split and ledger balance stays in exact integer paise inside native code.',
+  },
+  {
+    title: 'Honesty about digital settlement',
+    body: 'Recording a UPI screenshot is not the same as money landing in your bank account. Sornio keeps unverified digital tenders visibly separate until you check your statement.',
+  },
+  {
+    title: 'Calm screens for long workdays',
+    body: 'Shopkeepers stare at their counter monitor for ten hours a day. We avoid clutter, pop-ups and flashing banners so totals and stock counts remain unmistakable.',
+  },
+];
+
+export function AboutPage({ onNavigate }) {
+  return (
+    <main id="content">
+      <PageHero
+        eyebrow="About Sornio"
+        title="Software that respects"
+        softTitle="the work behind the counter."
+        lede="Small businesses run on real cash, real stock, and real customer relationships. Sornio is being built to give independent Indian retailers software with the precision usually reserved for large enterprises — without the noise."
+      />
+
+      <section className="lp-section">
+        <div className="lp-wrap lp-essay">
+          <p className="lp-essay__lead">
+            Most retail tools force a frustrating choice: stay on paper notebooks where closing the
+            day takes an hour, or adopt bloated cloud software that slows down the counter and
+            breaks when the connection drops.
+          </p>
+          <p>
+            Sornio started with a narrower goal. Make one dependable Windows application that does
+            the core work properly: ringing up a bill fast, splitting cash, UPI, card and udhaar on
+            one invoice, updating stock in the exact same save, keeping historical tax snapshots
+            untouched, and closing the drawer honestly every night.
+          </p>
+          <p>
+            We are deliberately still in pre-release. Before offering a public installer, every
+            piece of accounting, encryption, upgrade and hardware behaviour is being tested in the
+            open and reviewed against real shop workflows.
+          </p>
+        </div>
+      </section>
+
+      <section className="lp-section lp-section--tinted">
+        <div className="lp-wrap">
+          <div className="lp-head lp-head--tight">
+            <span className="lp-eyebrow">Principles</span>
+            <h2 className="lp-h2">Four rules we build by.</h2>
+          </div>
+          <div className="lp-principles">
+            {PRINCIPLES.map((item) => (
+              <div key={item.title} className="lp-principle">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-section">
+        <div className="lp-wrap lp-callout-row">
+          <div>
+            <span className="lp-mono lp-provenance__tag">PENDING FOUNDER APPROVAL</span>
+            <p>
+              The triple-bar mark and wordmark used across this site are temporary explorations
+              while final brand artwork is under founder review.
+            </p>
+          </div>
+          <AppLink className="lp-btn lp-btn--light" href="/downloads" onNavigate={onNavigate}>
+            Request an introduction <ArrowIcon size={15} />
+          </AppLink>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* ============================================================================
+   /support — Honest pre-release support & hardware guidance
+   ============================================================================ */
+const HARDWARE_ROWS = [
+  ['Computer', 'Windows 10 (64-bit, 21H2+) or Windows 11 (64-bit), 4 GB+ RAM (8 GB recommended), 2 GB free disk space. No admin elevation required for per-user install.'],
+  ['Receipt printer', 'Any Windows 10/11 printer with an installed Windows spooler driver (58 mm roll, 80 mm roll, or A4). Direct raw ESC/POS port bypass is not used.'],
+  ['Barcode scanner', 'USB HID keyboard-wedge 1D/2D scanner set to Enter, Tab or CR+LF suffix.'],
+  ['Cash drawer', 'RJ11 drawer triggered through a thermal printer driver, or manual key-opened / no-drawer mode.'],
+  ['Backup drive', 'Standard FAT32, exFAT or NTFS removable USB flash drive assigned a Windows drive letter.'],
+];
+
+export function SupportPage({ onNavigate }) {
+  return (
+    <main id="content">
+      <PageHero
+        eyebrow="Support"
+        title="When Sornio launches,"
+        softTitle="support launches with it."
+        lede="Sornio is still in development and no public installer has shipped yet. Dedicated support channels, phone numbers and onboarding guides will be published alongside our supervised pilot."
+        meta={
+          <span className="lp-status">
+            <i aria-hidden="true" />
+            No public support queue open yet
+          </span>
+        }
+      />
+
+      <section className="lp-section">
+        <div className="lp-wrap lp-two-col">
+          <div>
+            <span className="lp-eyebrow">Planned target setup</span>
+            <h2 className="lp-h2">Expected counter hardware.</h2>
+            <p className="lp-lede">
+              Taken directly from Sornio’s Windows physical acceptance checklist. Physical bench
+              verification on real shop peripherals has not yet been signed off.
+            </p>
+          </div>
+          <dl className="lp-kv-list">
+            {HARDWARE_ROWS.map(([name, detail]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="lp-section lp-section--tinted">
+        <div className="lp-wrap lp-callout-row">
+          <div>
+            <span className="lp-mono lp-provenance__tag">CONTACT DETAILS PENDING</span>
+            <p>
+              An official support email address, phone line and operating hours are awaiting
+              founder publication before launch. No placeholder address is invented as active
+              support.
+            </p>
+          </div>
+          <AppLink className="lp-text-link" href="/downloads" onNavigate={onNavigate}>
+            Go to early access status <ArrowIcon size={15} />
+          </AppLink>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* ============================================================================
+   /whats-new — Verified engineering timeline (merged vs open draft PRs)
+   ============================================================================ */
+export function WhatsNewPage() {
+  return (
+    <main id="content">
+      <PageHero
+        eyebrow="What’s New"
+        title="Steady progress,"
+        softTitle="recorded without spin."
+        lede="Key engineering milestones from the Sornio product repository, separated cleanly between code already merged to main and active review candidates."
+      />
+
+      <section className="lp-section">
+        <div className="lp-wrap">
+          <ol className="lp-timeline">
+            {ENGINEERING_MILESTONES.map((item) => (
+              <li key={item.id} className="lp-timeline__item">
+                <div className="lp-timeline__date">
+                  <span>{item.date}</span>
+                  <span className={`lp-mono lp-tier-pill ${item.merged ? 'is-installed_windows_verified' : 'is-implemented'}`}>
+                    {item.merged ? 'Merged to main' : 'In review'}
+                  </span>
+                </div>
+                <div className="lp-timeline__body">
+                  <span className="lp-mono lp-timeline__tag">
+                    {item.tag} · {item.commit}
+                  </span>
+                  <h2>{item.title}</h2>
+                  <p>{item.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* ============================================================================
+   /downloads (and /early-access) — Pre-release status & honest introduction form
+   ============================================================================ */
+export function DownloadsPage() {
+  const [releases, setReleases] = useState(fallbackReleases);
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/releases.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.platforms) setReleases(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <main id="content">
+      <PageHero
+        eyebrow="Early Access & Downloads"
+        title="No installer is published yet."
+        softTitle="Windows comes first."
+        lede="Sornio builds unsigned engineering review packages in CI for internal verification, not public download. A signed Windows installer and SHA-256 checksum will appear here only after physical bench and founder sign-off."
+        meta={
+          <span className="lp-status">
+            <i aria-hidden="true" />
+            Release status: {releases.status} · 0 public downloads
+          </span>
+        }
+      />
+
+      <section className="lp-section">
+        <div className="lp-wrap lp-two-col">
+          <div>
+            <span className="lp-eyebrow">Platform status</span>
+            <h2 className="lp-h2">Where each platform stands.</h2>
+            <ul className="lp-platform-list">
+              {releases.platforms.map((platform) => {
+                const isWin = platform.id === 'windows';
+                return (
+                  <li key={platform.id} data-platform={platform.id} className={isWin ? 'is-primary' : undefined}>
+                    <div className="lp-platform-list__top">
+                      <h3>{platform.name}</h3>
+                      <span className={`lp-mono lp-tier-pill ${isWin ? 'is-installed_windows_verified' : 'is-planned'}`}>
+                        {platform.status}
+                      </span>
+                    </div>
+                    <p>
+                      {isWin
+                        ? 'Windows 10/11 (64-bit) offline NSIS setup planned first. No public download link or price has been announced.'
+                        : 'Future possibility only. No release date or installer is promised.'}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="lp-access-card">
+            <span className="lp-mono lp-provenance__tag">PREVIEW FORM · LOCAL ONLY</span>
+            <h2 className="lp-access-card__title">Request an introduction</h2>
+            <p className="lp-access-card__desc">
+              We are speaking with a small number of independent Indian shopkeepers and accountants
+              ahead of our supervised pilot.
+            </p>
+
+            {submitted ? (
+              <div className="lp-form-status" role="status">
+                <strong>Recorded nowhere — preview only.</strong>
+                <p>
+                  This development preview does not transmit, email or store what you typed. An
+                  approved founder introduction address will be connected before launch.
+                </p>
+              </div>
+            ) : (
+              <form className="lp-form" onSubmit={handleSubmit}>
+                <div className="lp-field-group">
+                  <label htmlFor="ea-name">Your name</label>
+                  <input id="ea-name" name="name" type="text" autoComplete="name" placeholder="e.g. Rajesh Sharma" required />
+                </div>
+                <div className="lp-field-group">
+                  <label htmlFor="ea-email">Email address</label>
+                  <input id="ea-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+                </div>
+                <div className="lp-field-group">
+                  <label htmlFor="ea-shop">Type of shop (optional)</label>
+                  <input id="ea-shop" name="shop" type="text" placeholder="e.g. Kirana, hardware, pharmacy" />
+                </div>
+                <button type="submit" className="lp-btn lp-btn--teal lp-btn--full">
+                  Preview request
+                  <ArrowIcon size={16} />
+                </button>
+                <p className="lp-form__note">
+                  Nothing is sent or saved by this preview. Official contact endpoint awaiting
+                  founder approval.
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* ============================================================================
+   /privacy & /terms — Honest "Awaiting legal review" (zero fabricated clauses)
+   ============================================================================ */
+export function PrivacyPage() {
+  return (
+    <main id="content">
+      <PageHero
+        eyebrow="Legal · Pending review"
+        title="Privacy Policy"
+        lede="No official Privacy Policy has been published yet. Rather than printing placeholder or AI-generated legal clauses, this page states exactly what is true today."
+        meta={
+          <span className="lp-mono lp-tier-pill is-pending_qualification">
+            Awaiting legal counsel & founder approval
+          </span>
+        }
+      />
+
+      <section className="lp-section">
+        <div className="lp-wrap lp-essay">
+          <h2>What this preview website does</h2>
+          <p>
+            This static development preview sets no advertising cookies, loads no third-party
+            analytics or tracking scripts, and uses self-hosted fonts bundled with the site. The
+            early-access form on the Downloads page does not send or store any submission.
+          </p>
+          <h2>What the desktop software does (engineering design)</h2>
+          <p>
+            The in-development Sornio Windows application stores shop records locally inside a
+            SQLCipher-encrypted database on the user’s computer and works offline without sending
+            invoices to a remote server.
+          </p>
+          <h2>Required before commercial launch</h2>
+          <ul className="lp-plain-list">
+            <li>Legal entity name, registered Indian business address and grievance officer details</li>
+            <li>Review under the Digital Personal Data Protection Act (India) before collecting emails or support inquiries</li>
+            <li>Explicit policy covering any future optional cloud backup or multi-device sync features</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function TermsPage() {
+  return (
+    <main id="content">
+      <PageHero
+        eyebrow="Legal · Pending review"
+        title="Terms of Use"
+        lede="Official Terms of Use and desktop software licensing terms are not yet published. They will be reviewed by qualified legal counsel and approved by the founder before public release."
+        meta={
+          <span className="lp-mono lp-tier-pill is-pending_qualification">
+            Awaiting legal counsel & founder approval
+          </span>
+        }
+      />
+
+      <section className="lp-section">
+        <div className="lp-wrap lp-essay">
+          <h2>Current website status</h2>
+          <p>
+            This website is a pre-release development preview of Sornio. Nothing on this site
+            constitutes a commercial offer, pricing commitment, download release, warranty, or
+            statutory tax-compliance certification.
+          </p>
+          <h2>Illustrative content notice</h2>
+          <p>
+            Sample bill figures (such as ₹1,129.80), shop names and customer accounts are
+            illustrative. Desktop captures reflect running development software backed by synthetic
+            test data.
+          </p>
+          <h2>Required before commercial launch</h2>
+          <ul className="lp-plain-list">
+            <li>Approved desktop software license agreement and support terms</li>
+            <li>Statutory GST invoice liability and accounting responsibility disclosures</li>
+            <li>Refund, billing and subscription terms if commercial pricing is introduced</li>
+            <li>Governing law and jurisdiction approved by legal counsel</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function NotFoundPage({ onNavigate }) {
+  return (
+    <main id="content">
+      <PageHero
+        eyebrow="404"
+        title="Page not found."
+        lede="The address you opened does not match a page in this preview."
+      />
+      <section className="lp-section">
+        <div className="lp-wrap">
+          <AppLink className="lp-btn lp-btn--teal" href="/" onNavigate={onNavigate}>
+            Return to Sornio home <ArrowIcon size={16} />
+          </AppLink>
+        </div>
+      </section>
+    </main>
+  );
+}
