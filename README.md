@@ -76,3 +76,35 @@ W08 introduces the mandated coordinated motion stack and a premium spatial hero,
 - **Craft audit**: decorative sparkle icons were removed in favour of the brand mark; masked reveals, parallax and the hero entrance are once-only and never gate content.
 
 The browser suite now has **28 tests** (5 new: motion-stack capability gating, Lenis programmatic-scroll safety, masked heading reveal, adaptive 3D quality, reduced-motion heading completeness). Production build, lint and the full browser/accessibility suite pass. See [`artifacts/w08/README.md`](artifacts/w08/README.md) for the reference-site inspection findings, design-intelligence execution, accepted/rejected recommendations, performance and accessibility evidence, and the remaining limitations.
+
+## W09 — Creative direction reset (review candidate)
+
+W09 responds to the founder's rejection of the W08 art direction on a physical device. It does
+**not** replace the homepage. Instead it delivers three genuinely distinct, browser-rendered
+homepage directions on isolated routes — `/w09`, `/w09/a`, `/w09/b`, `/w09/c` — each with a
+desktop hero, a mobile hero, working navigation, a substantial product presentation, a
+section transition, a typography system, a palette and a stated motion direction.
+
+The lineage is continued rather than restarted: this branch was fast-forwarded onto the W08
+candidate `04e621a1` (PR #4) after verifying that the branch point `7f06983` is its ancestor.
+The W08 branch and PR are preserved unchanged.
+
+Shared groundwork in `src/w09/`:
+
+- `product.js` — the verified product surface, transcribed from the real Sornio application
+  (`lib/models/billing.ts`, `components/billing/invoice-composer.tsx`,
+  `packages/local-store/src/billing.rs`, `app/(console)/dashboard/page.tsx`) with the source
+  file named beside each block, including the money arithmetic. Every concept renders from
+  this one model, so the comparison is art direction, not content.
+- `foundations.css` — the type system. Schibsted Grotesk (display), Instrument Sans (text),
+  Archivo (numerals), IBM Plex Mono (labels), Newsreader (editorial, Concept C only). No
+  Inter, Geist or Space Grotesk anywhere. Nothing below 12.5px is permitted.
+- `chrome.jsx` — one navigation, footer and reveal behaviour shared by all three, so the
+  comparison is about design and not about which prototype happens to work.
+
+Claims that the product cannot support were removed after reading its own engineering docs:
+full offline operation, GST tax invoicing and cash-plus-credit split payments are all stated
+as not implemented. `artifacts/w09/README.md` records the recommended direction, the
+reference-study limitation (this sandbox permits no browser egress, so apple.com and
+softpeo.com could not be photographed), the verification results and the remaining gaps,
+including the absence of physical-device and Safari testing.

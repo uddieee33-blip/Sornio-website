@@ -8,6 +8,10 @@
     { "source": "/our-story", "destination": "/index.html" },
     { "source": "/downloads", "destination": "/index.html" },
     { "source": "/whats-new", "destination": "/index.html" },
-    { "source": "/support", "destination": "/index.html" }
+    { "source": "/support", "destination": "/index.html" },
+    { "source": "/w09", "destination": "/index.html" },
+    { "source": "/w09/a", "destination": "/index.html" },
+    { "source": "/w09/b", "destination": "/index.html" },
+    { "source": "/w09/c", "destination": "/index.html" }
   ]
 }
