@@ -550,3 +550,67 @@ No matches. This is not a match with an empty value -- the query did not hit the
 - **Status:** active
 - **Verified At:** 2026-09-26
 
+
+## W11.1 follow-up queries
+## UI Pro Max Search Results
+**Domain:** gsap | **Query:** focus frame product imagery
+**Source:** motion.csv | **Found:** 1 results
+
+### Result 1
+- **Category:** Carousel / Auto-Rotation
+- **Intensity Tier:** Standard
+- **Trigger:** timer / focus / hover / visibility
+- **Duration:** user-controlled or stopped
+- **Easing:** none
+- **GSAP Snippet:** const reduced = matchMedia('(prefers-reduced-motion: reduce)'); let timer; let onscreen = true; const stop = () => { clearInterval(timer); timer = undefined; }; const start = () => { stop(); if (!reduced.matches && !document.hidden && onscreen) timer = setInterval(nextSlide, 5000); }; const sync = () => reduced.matches ? (stop(), showSlide(activeIndex)) : start(); const observer = new IntersectionObserver(([entry]) => { onscreen = entry.isIntersecting; onscreen ? sync() : stop(); }); const onVisibility = () => document.hidden ? stop() : sync(); observer.observe(root); root.addEventListener('focusin', stop); root.addEventListener('pointerenter', stop); document.addEventListener('visibilitychange', onVisibility); reduced.addEventListener('change', sync); sync(); return () => { stop(); observer.disconnect(); root.removeEventListener('focusin', stop); root.removeEventListener('pointerenter', stop); document.removeEventListener('visibilitychange', onVisibility); reduced.removeEventListener('change', sync); };
+- **Framework Notes:** Use one cancellable timer; pause on focus, hover, offscreen, or hidden visibility; remove every listener and clear the timer on unmount; reduced motion stops rotation and renders the active slide as the final state
+- **Do:** Provide previous/next and play/pause controls; announce the current slide without moving focus
+- **Don't:** Don't auto-advance without a visible stop control or continue while focus is inside
+- **Performance Notes:** IntersectionObserver stops animation offscreen; visibilitychange stops hidden-tab work; cleanup disconnects the observer and clears the timer and listeners
+
+## UI Pro Max Stack Guidelines
+**Stack:** threejs | **Query:** geometry disposal render performance
+**Source:** stacks/threejs.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Geometry
+- **Guideline:** Never Create Geometry Per Frame
+- **Description:** Creating a new geometry inside animate() allocates a fresh GPU buffer every frame and exhausts VRAM within seconds. Create all geometry exactly once before the loop starts. Use attribute mutation if positions must change per frame.
+- **Do:** Create all geometry before the animation loop; mutate BufferAttribute arrays in-place if needed
+- **Don't:** Call any new XxxGeometry() constructor inside the animation loop
+- **Code Good:** const geo = new THREE.SphereGeometry(1, 32, 32); // created once const mesh = new THREE.Mesh(geo, mat); scene.add(mesh); const timer = new THREE.Timer(); function animate(timestamp) { requestAnimationFrame(animate); timer.update(timestamp); mesh.rotation.y += timer.getDelta() * 0.8; // delta time renderer.render(scene, camera); }
+- **Code Bad:** function animate() { requestAnimationFrame(animate); const geo = new THREE.BoxGeometry(1, 1, 1); // NEW GPU buffer every frame — VRAM exhaustion }
+- **Severity:** Critical
+- **Docs URL:** https://threejs.org/docs/#api/en/core/BufferGeometry
+- **Applies To:** threejs 0.185.1
+- **Status:** active
+- **Verified At:** 2026-09-26
+
+### Result 2
+- **Category:** Performance
+- **Guideline:** InstancedMesh for Repeated Objects
+- **Description:** Use THREE.InstancedMesh when rendering 50 or more identical objects. It submits all N transforms in one draw call instead of N draw calls and reduces CPU-GPU communication overhead dramatically.
+- **Do:** Use InstancedMesh for any group of 50+ meshes sharing the same geometry and material
+- **Don't:** Create 50+ separate Mesh objects with the same geometry and material
+- **Code Good:** const COUNT = 500; const iMesh = new THREE.InstancedMesh(geo, mat, COUNT); const matrix = new THREE.Matrix4(); for (let i = 0; i < COUNT; i++) { matrix.setPosition(Math.random()*10, Math.random()*10, Math.random()*10); iMesh.setMatrixAt(i, matrix); } iMesh.instanceMatrix.needsUpdate = true; scene.add(iMesh);
+- **Code Bad:** for (let i = 0; i < 500; i++) { scene.add(new THREE.Mesh(geo, mat)); } // 500 separate draw calls per frame
+- **Severity:** High
+- **Docs URL:** https://threejs.org/docs/#api/en/objects/InstancedMesh
+- **Applies To:** threejs 0.185.1
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 3
+- **Category:** Production
+- **Guideline:** LOD for Distance-Based Detail
+- **Description:** Use THREE.LOD to automatically swap high-detail and low-detail geometry as objects move closer or farther from the camera. This maintains frame rate in scenes with many objects spread across a large depth range.
+- **Do:** Use THREE.LOD to reduce triangle count on distant objects automatically
+- **Don't:** Render the same high-polygon geometry for every object regardless of its distance from the camera
+- **Code Good:** const lod = new THREE.LOD(); lod.addLevel(highDetailMesh, 0); // used when < 15 units away lod.addLevel(medDetailMesh, 15); // 15–50 units lod.addLevel(lowDetailMesh, 50); // 50+ units scene.add(lod);
+- **Code Bad:** scene.add(highDetailMesh); // 64k-triangle mesh rendered at full cost whether 1 unit or 100 units from camera
+- **Severity:** Medium
+- **Docs URL:** https://threejs.org/docs/#api/en/objects/LOD
+- **Applies To:** threejs 0.185.1
+- **Status:** active
+- **Verified At:** 2026-08-13
+

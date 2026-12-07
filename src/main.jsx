@@ -13,6 +13,8 @@ const path = window.location.pathname.replace(/\/+$/, '') || '/';
 const w09Match = /^\/w09(?:\/(a|b|c))?$/.exec(path);
 
 const LuminousApp = lazy(() => import('./w10'));
+const Studies = lazy(() => import('./w11/Studies'));
+const studyMatch = /^\/w11\/study\/(a|b|c)$/.exec(path);
 const W09Shell = lazy(() =>
   import('./w09').then((mod) => ({
     default: function W09Route({ id }) {
@@ -31,7 +33,7 @@ createRoot(document.getElementById('root')).render(
         />
       }
     >
-      {w09Match ? <W09Shell id={w09Match[1]} /> : <LuminousApp />}
+      {studyMatch ? <Studies id={studyMatch[1]} /> : w09Match ? <W09Shell id={w09Match[1]} /> : <LuminousApp />}
     </Suspense>
   </StrictMode>,
 );

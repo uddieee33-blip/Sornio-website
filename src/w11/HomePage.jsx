@@ -3,11 +3,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ProductShowcase } from '../w10/ProductShowcase';
 import { TransactionFlow } from '../w10/TransactionFlow';
+import FocusFrame from './FocusFrame';
 import { AppLink } from '../w10/chrome';
 import './home.css';
 
 gsap.registerPlugin(ScrollTrigger);
-const OrbitScene = lazy(() => import('../components/OrbitScene'));
+const OperationsModel = lazy(() => import('./OperationsModel'));
 const sectors = [
   { name: 'Retail', line: 'A clearer view of the day.', note: 'The first product workflows are being built around Indian retail.' },
   { name: 'Hardware', line: 'For the details that add up.', note: 'A future direction. Sector-specific workflows are not yet announced.' },
@@ -52,7 +53,7 @@ function Model({ reducedMotion }) {
   }, []);
   return <div ref={ref} className="w11-model" role="img" aria-label="An abstract study of connected business records">
     <div className="w11-model__fallback" aria-hidden="true"><span/><span/><span/></div>
-    {visible && !reducedMotion && <Suspense fallback={null}><OrbitScene reducedMotion={reducedMotion} /></Suspense>}
+    {visible && !reducedMotion && <Suspense fallback={null}><OperationsModel /></Suspense>}
   </div>;
 }
 
@@ -85,6 +86,7 @@ export function HomePage({ reducedMotion = false, onNavigate }) {
     <section className="w11-editorial w11-wrap" aria-labelledby="w11-world"><div className="w11-editorial__heading"><p className="w11-kicker">The world of business</p><h2 id="w11-world">A lot happens<br/>in a day.</h2></div><div className="w11-editorial__story"><p className="w11-lines"><span className="w11-line-mask"><span>Every sale has a story.</span></span><span className="w11-line-mask"><span>Every detail has a place.</span></span><span className="w11-line-mask"><span>Every day should add up.</span></span></p><p>Stock moves. Payments arrive in different ways. Customers return. Sornio is being built to bring those everyday moments into a clearer view.</p></div></section>
     <section className="w11-connected" aria-labelledby="w11-connected-title"><div className="w11-wrap w11-connected__inner"><div className="w11-connected__copy"><p className="w11-kicker">Connected by design</p><h2 id="w11-connected-title">Many moving parts.<br/><em>One picture.</em></h2><p>Think of a business as a series of connections. A sale touches inventory, payments and records. Sornio is designed around that continuity.</p><span className="w11-note">An abstract study of connected operations</span></div><Model reducedMotion={reducedMotion}/></div></section>
     <section className="w11-product-intro w11-wrap" id="experience"><div className="w11-section-heading"><p className="w11-kicker">Experience Sornio</p><h2>Closer to the<br/><em>work itself.</em></h2><p>Thoughtful tools for the moments that make up a working day. Explore the current desktop interface below.</p></div><div className="w11-product-image"><img loading="lazy" src="/product/captures/counter-dark.png" width="1365" height="1000" alt="Sornio counter interface with illustrative test data" /></div><p className="w11-note">R27 interface capture · synthetic test data · not a native Windows screenshot</p></section>
+    <FocusFrame reducedMotion={reducedMotion}/>
     <ProductShowcase reducedMotion={reducedMotion} onNavigate={onNavigate}/>
     <TransactionFlow reducedMotion={reducedMotion}/>
     <section className="w11-industry" aria-labelledby="w11-industry-title"><div className="w11-wrap"><p className="w11-kicker">Built around business</p><h2 id="w11-industry-title">Different businesses.<br/><em>Shared ambition.</em></h2><p className="w11-industry__intro">Our first workflows focus on retail. The wider vision is a business operating system that can grow across industries.</p></div><div className="w11-industry__overflow" aria-hidden="true"><div className="w11-industry__track">Retail <i> / </i> Hardware <i> / </i> Apparel <i> / </i> Electronics</div></div><ArcCarousel /></section>
