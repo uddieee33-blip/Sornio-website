@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const ROUTES = [
-  { path: '/', titlePart: 'Small business, big numbers', h1: /Small business,\s*big numbers\./i },
+  { path: '/', titlePart: 'Powering possibilities', h1: /Powering\s*possibilities\./i },
   { path: '/product', titlePart: 'Product', h1: /Eight work areas/i },
   { path: '/reliability', titlePart: 'Reliability', h1: /Plain facts about what works/i },
   { path: '/about', titlePart: 'About Sornio', h1: /Software that respects/i },
@@ -55,9 +55,11 @@ test.describe('W11 flagship and preserved product routes', () => {
     const errors = attachErrorCollector(page);
     await skipRedundantSoftwareWebGL(page);
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.locator('h1')).toContainText('Small business,');
-    await expect(page.locator('h1')).toContainText('big numbers.');
-    await expect(page.getByRole('heading', { name: 'Set the standard.' })).toBeVisible();
+    await expect(page.locator('h1')).toContainText('Powering');
+    await expect(page.locator('h1')).toContainText('possibilities.');
+    await expect(page.getByRole('heading', { level: 2, name: /Powering\s*possibilities\./i })).toBeVisible();
+    await expect(page.locator('body')).not.toContainText(/Set the\s*standard\./i);
+    await expect(page.locator('body')).not.toContainText(/Small business,\s*big numbers\./i);
     await expect(page.locator('.w11-availability')).toBeVisible();
     await expect(page.getByText(/synthetic test data/).first()).toBeVisible();
     expect(await page.locator('h1').evaluate(el => Number(getComputedStyle(el).opacity))).toBe(1);

@@ -36,3 +36,7 @@ git log --oneline -3
 ```
 
 Push only to an isolated branch using an already authenticated Git client; open a draft pull request and verify the preview commit. Never merge or deploy to production as part of recovery.
+
+## Regression execution
+
+The first full browser run on this branch had 55 passing and 8 failing of 63. All eight failed against old public-tagline assertions inherited from W12. The run also revealed the internal motto still split across the W11 homepage markup; it was corrected. Assertions were updated to check the new tagline, retain the previous visibility/reduced-motion checks, and explicitly reject the retired phrases on the homepage. The 10 affected and new tests were rerun: 7 passed, while three tests initially matched both an H1 and H2; narrowing those three locators to the original H2 made their subsequent rerun pass 3/3. A second complete 63-test run was not performed. Build and lint passed after the branding changes. No tests were removed.

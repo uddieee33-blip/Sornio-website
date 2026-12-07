@@ -23,8 +23,8 @@ for (const id of CONCEPTS) {
     test('renders the brand promise and a primary action', async ({ page }) => {
       await page.goto(`/w09/${id}`);
       const h1 = page.locator('h1');
-      await expect(h1).toContainText('Small business');
-      await expect(h1).toContainText('big numbers');
+      await expect(h1).toContainText('Powering');
+      await expect(h1).toContainText('possibilities');
       // One dominant call to action in the first viewport.
       await expect(page.getByRole('link', { name: /see the product|open the specimen/i }).first()).toBeVisible();
       // Honest release status is always present, not buried.
@@ -48,7 +48,7 @@ for (const id of CONCEPTS) {
         return hidden;
       });
       expect(gated).toEqual([]);
-      await expect(page.getByRole('heading', { name: 'Set the standard.' })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 2, name: 'Powering possibilities.' })).toBeVisible();
       await context.close();
     });
 
