@@ -10,7 +10,7 @@ Starting commit `369e88528d8a314872ce4a2487603d2c2cbdfc0b`; continued on the exi
 
 `artifacts/w11-qualification/` contains local 1440, 768 and 390 screenshots at arrival, editorial, model, zoom, focus, demo, industry, stack and close, plus mid-scroll samples and six workflow scroll positions. The original W11.1 concept studies and W10/W11 comparisons remain in `artifacts/w11-1/`. The evidence is a set of sampled frames, not a continuous recording; ffmpeg/video encoding was unavailable. More manual inspection on real devices remains advisable.
 
-Effect evidence: parallax `parallax-transition.png`; pinned editorial `editorial-1440.png`; product zoom `zoom-1440.png`; line reveal `line-reveal-transition.png`; sideways industry `sideways-transition.png`; arc `industry-1440.png`; model `model-1440.png`; stack `stack-transition.png`; focus `focus-1440.png`; scroll demo `flow-scroll-1.png` through `flow-scroll-6.png`. These are screenshots, not proof of full continuous motion quality. Automated tests exercise each effect at a basic level, with a dedicated sticky-position behavior check.
+Effect evidence: parallax `parallax-transition.png`; pinned editorial `editorial-1440.png`; product zoom `zoom-1440.png`; line reveal `line-reveal-transition.png`; sideways industry `sideways-transition.png`; arc `industry-1440.png`; model `model-1440.png`; stack `stack-transition-transition.png`; focus `focus-1440.png`; scroll demo `flow-scroll-1.png` through `flow-scroll-6.png`. These are screenshots, not proof of full continuous motion quality. Automated tests exercise each effect at a basic level, with a dedicated sticky-position behavior check.
 
 ## Tests and measurements
 
