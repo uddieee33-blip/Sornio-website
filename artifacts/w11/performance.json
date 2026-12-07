@@ -1,0 +1,35 @@
+{
+  "conditions": "Local production Vite preview, headless Chromium, unthrottled, software rendering, 3 fresh contexts; initial load only, no INP measurement",
+  "results": [
+    {
+      "width": 390,
+      "lcp": 492,
+      "cls": 0.009478672985781991
+    },
+    {
+      "width": 390,
+      "lcp": 420,
+      "cls": 0
+    },
+    {
+      "width": 390,
+      "lcp": 424,
+      "cls": 0
+    },
+    {
+      "width": 1440,
+      "lcp": 444,
+      "cls": 0.0004099874614197531
+    },
+    {
+      "width": 1440,
+      "lcp": 428,
+      "cls": 0.0059655430169753085
+    },
+    {
+      "width": 1440,
+      "lcp": 420,
+      "cls": 0.0004099874614197531
+    }
+  ]
+}

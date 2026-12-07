@@ -4,7 +4,7 @@ import { initSmoothScroll, destroySmoothScroll } from '../motion/scroll';
 import { usePrefersReducedMotion } from '../motion/usePrefersReducedMotion';
 import { initLuminousChoreography } from './motion';
 import { SiteFooter, SiteHeader } from './chrome';
-import { HomePage } from './HomePage';
+import { HomePage } from '../w11/HomePage';
 import {
   AboutPage,
   DownloadsPage,
