@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-06T01:45:33.012Z",
+  "tool": "axe-core via @axe-core/playwright, executed in Playwright Chromium",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "viewports": [
+    {
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "viewport": "iPad portrait",
+      "violations": []
+    },
+    {
+      "viewport": "mobile",
+      "violations": []
+    }
+  ],
+  "limitation": "Automated rules and these three viewport runs do not establish complete WCAG 2.2 AA conformance; manual assistive-technology and expert review remain necessary."
+}

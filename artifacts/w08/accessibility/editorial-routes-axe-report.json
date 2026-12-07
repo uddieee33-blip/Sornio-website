@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-06T13:26:50.683Z",
+  "tool": "axe-core via @axe-core/playwright, executed in bundled Chromium",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "best-practice"
+  ],
+  "routes": [
+    {
+      "route": "/our-story",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "violations": []
+    },
+    {
+      "route": "/product",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "violations": []
+    },
+    {
+      "route": "/downloads",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": []
+    },
+    {
+      "route": "/whats-new",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "violations": []
+    },
+    {
+      "route": "/support",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "violations": []
+    }
+  ],
+  "limitation": "Automated checks do not establish complete WCAG conformance; manual assistive-technology and expert review remain necessary."
+}

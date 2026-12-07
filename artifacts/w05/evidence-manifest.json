@@ -1,0 +1,303 @@
+{
+  "generatedAt": "2026-12-06T01:46:34.304Z",
+  "environment": {
+    "browser": "Bundled Chromium, headless software-rendered SwiftShader",
+    "baseURL": "http://127.0.0.1:4173",
+    "sourceRevision": "ac9585f50d4582789ce0e1471d8b84534893f5f2",
+    "workingTreeDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "viewportUnit": "CSS px",
+    "deviceScaleFactor": 1
+  },
+  "captures": [
+    {
+      "file": "desktop/homepage.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        9117
+      ],
+      "scene": {
+        "canvasCount": 1,
+        "canvasSize": [
+          555,
+          554
+        ],
+        "visible": "true"
+      }
+    },
+    {
+      "file": "ipad/homepage.png",
+      "route": "/",
+      "viewport": [
+        820,
+        1180
+      ],
+      "document": [
+        820,
+        8504
+      ],
+      "scene": {
+        "canvasCount": 1,
+        "canvasSize": [
+          330,
+          380
+        ],
+        "visible": "true"
+      }
+    },
+    {
+      "file": "mobile/homepage.png",
+      "route": "/",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        8400
+      ],
+      "scene": {
+        "canvasCount": 1,
+        "canvasSize": [
+          334,
+          298
+        ],
+        "visible": "true"
+      }
+    },
+    {
+      "file": "desktop/3d-static-fallback.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        9117
+      ],
+      "scene": {
+        "canvasCount": 0,
+        "canvasSize": null,
+        "visible": null
+      }
+    },
+    {
+      "file": "desktop/homepage-full.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        9117
+      ],
+      "scene": {
+        "canvasCount": 1,
+        "canvasSize": [
+          555,
+          554
+        ],
+        "visible": "true"
+      }
+    },
+    {
+      "file": "desktop/motion-graphics-gathering.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        9117
+      ],
+      "scene": {
+        "canvasCount": 1,
+        "canvasSize": [
+          555,
+          554
+        ],
+        "visible": "false"
+      }
+    },
+    {
+      "file": "desktop/motion-graphics-assembled.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        9117
+      ],
+      "scene": {
+        "canvasCount": 1,
+        "canvasSize": [
+          555,
+          554
+        ],
+        "visible": "false"
+      }
+    },
+    {
+      "file": "desktop/product-concept.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        9117
+      ],
+      "scene": {
+        "canvasCount": 1,
+        "canvasSize": [
+          555,
+          554
+        ],
+        "visible": "false"
+      }
+    },
+    {
+      "file": "desktop/founder-story.png",
+      "route": "/our-story",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        2752
+      ],
+      "scene": null
+    },
+    {
+      "file": "desktop/product-experience.png",
+      "route": "/product",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        3022
+      ],
+      "scene": null
+    },
+    {
+      "file": "desktop/download-center.png",
+      "route": "/downloads",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        2283
+      ],
+      "scene": null
+    },
+    {
+      "file": "desktop/whats-new.png",
+      "route": "/whats-new",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        1649
+      ],
+      "scene": null
+    },
+    {
+      "file": "desktop/support.png",
+      "route": "/support",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        2246
+      ],
+      "scene": null
+    },
+    {
+      "file": "mobile/navigation-open.png",
+      "route": "/",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        8400
+      ],
+      "scene": {
+        "canvasCount": 1,
+        "canvasSize": [
+          334,
+          298
+        ],
+        "visible": "true"
+      }
+    },
+    {
+      "file": "desktop/reduced-motion-homepage.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        9117
+      ],
+      "scene": {
+        "canvasCount": 1,
+        "canvasSize": [
+          555,
+          554
+        ],
+        "visible": "true"
+      }
+    },
+    {
+      "file": "mobile/download-center.png",
+      "route": "/downloads",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        2567
+      ],
+      "scene": null
+    }
+  ],
+  "motionRecording": {
+    "file": "video/motion-demonstration.webm",
+    "viewport": [
+      1280,
+      800
+    ],
+    "sourceRevision": "ac9585f50d4582789ce0e1471d8b84534893f5f2",
+    "workingTreeDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "note": "Recorded from the actual local production build; scroll assembly and interactive product selector. Not a staged concept animation."
+  },
+  "limitations": [
+    "Chromium viewport/device emulation only; no physical iPadOS or iPhone Safari validation was available.",
+    "Software-rendered Chromium cannot establish real-device frame rate or battery use.",
+    "The local build is not a production deployment."
+  ]
+}
