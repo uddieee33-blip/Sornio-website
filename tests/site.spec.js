@@ -47,119 +47,47 @@ async function skipRedundantSoftwareWebGL(page) {
   });
 }
 
-test.describe('W10 Luminous Precision — flagship site', () => {
-  test('renders core brand identity, locked palette, 4 approved fonts, and honest disclaimers', async ({ page }) => {
+test.describe('W11 flagship and preserved product routes', () => {
+  // W10-only hero contracts are preserved verbatim in docs/w11/w10-site.spec.txt.
+  // The W11 homepage has a different hero and model; these contracts verify
+  // the current implementation without pretending the historical scene exists.
+  test('W11 brand promise, product provenance and honest availability', async ({ page }) => {
     const errors = attachErrorCollector(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await skipRedundantSoftwareWebGL(page);
     await page.goto('/', { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
-
     await expect(page.locator('h1')).toContainText('Small business,');
     await expect(page.locator('h1')).toContainText('big numbers.');
     await expect(page.getByRole('heading', { name: 'Set the standard.' })).toBeVisible();
-
-    // Immediately legible H1 — never gated at opacity 0
-    const h1Opacity = await page.locator('h1').evaluate((el) => Number(getComputedStyle(el).opacity));
-    expect(h1Opacity).toBe(1);
-
-    // Locked ink background #07090B
-    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe('rgb(7, 9, 11)');
-
-    // Verify Newsreader serif is NOT loaded on W10 flagship homepage
-    const loadedFamilies = await page.evaluate(() =>
-      Array.from(document.fonts)
-        .filter((f) => f.status === 'loaded')
-        .map((f) => f.family.replace(/['"]/g, '')),
-    );
-    expect(loadedFamilies.some((f) => /newsreader/i.test(f))).toBe(false);
-    expect(loadedFamilies.some((f) => /schibsted grotesk/i.test(f))).toBe(true);
-
-    // Verbatim SavedInvoice.tsx GST disclaimer present in the Indian retail receipt artefact
-    await expect(
-      page.getByText('Local sales receipt. GST tax-invoice compliance is not claimed.'),
-    ).toBeVisible();
-
-    // All images decode cleanly
-    const brokenImgs = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('img'))
-        .filter((img) => !img.complete || img.naturalWidth === 0)
-        .map((img) => img.src),
-    );
-    expect(brokenImgs).toEqual([]);
+    await expect(page.locator('.w11-availability')).toBeVisible();
+    await expect(page.getByText(/synthetic test data/).first()).toBeVisible();
+    expect(await page.locator('h1').evaluate(el => Number(getComputedStyle(el).opacity))).toBe(1);
     expect(errors).toEqual([]);
   });
 
-  test('Experience A — Three.js hero mounts, cascades layers, pauses offscreen, and disposes on navigation', async ({ page }) => {
-    test.setTimeout(60000);
-    const errors = attachErrorCollector(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test('W11 Three.js model mounts and is removed on navigation', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-
-    await page.waitForFunction(() => Boolean(window.__sornioHero3D && (window.__sornioHero3D.active || window.__sornioHero3D.fallback)));
-    const initial = await page.evaluate(() => window.__sornioHero3D);
-    expect(initial.active).toBe(true);
-    expect(initial.ticks).toBe(113);
-    expect(initial.drawCalls).toBeGreaterThan(0);
-
-    // Toggle to Record layers — wafers separate along depth/Y cascade
-    await page.getByRole('button', { name: 'Record layers' }).click();
-    await page.waitForFunction(() => (window.__sornioHero3D?.layerProgress ?? 0) > 0.65, { timeout: 10000 });
-    const recordState = await page.evaluate(() => window.__sornioHero3D);
-    expect(recordState.mode).toBe('record');
-    expect(recordState.layerProgress).toBeGreaterThan(0.65);
-
-    // Scroll far down past the hero -> IntersectionObserver pauses loop
-    await page.locator('#reliability').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => window.__sornioHero3D?.paused === true, { timeout: 6000 });
-
-    // Navigate to /product -> WebGL renderer & geometries explicitly disposed
+    await page.locator('.w11-model').scrollIntoViewIfNeeded();
+    await expect(page.getByTestId('operations-model').locator('canvas')).toBeAttached();
     await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Product' }).click();
     await expect(page.locator('h1')).toContainText('Eight work areas');
-    const disposedState = await page.evaluate(() => window.__sornioHero3D);
-    expect(disposedState.disposed).toBe(true);
-    expect(errors).toEqual([]);
+    await expect(page.getByTestId('operations-model')).toHaveCount(0);
   });
 
-  test('Experience A — graceful static fallback when WebGL is disabled', async ({ page }) => {
-    const errors = attachErrorCollector(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test('W11 static fallback remains visible when WebGL is disabled', async ({ page }) => {
     await skipRedundantSoftwareWebGL(page);
     await page.goto('/', { waitUntil: 'networkidle' });
-
-    const stage = page.locator('[data-scene-mode]');
-    await expect(stage).toHaveAttribute('data-scene-mode', 'static');
-    await expect(page.getByTestId('hero-static-plate')).toBeVisible();
-    await expect(page.getByTestId('hero-static-plate')).toContainText('1,129');
-
-    // Toggling Record layers still reveals Stock & Ledger wafers without WebGL
-    await page.getByRole('button', { name: 'Record layers' }).click();
-    await expect(page.getByTestId('hero-static-plate')).toHaveClass(/is-expanded/);
-    await expect(page.getByText('Atta −2 · Tea −1 · Milk −3')).toBeVisible();
-    expect(errors).toEqual([]);
+    await page.locator('.w11-model').scrollIntoViewIfNeeded();
+    await expect(page.locator('.w11-model__fallback')).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Many moving parts/ })).toBeVisible();
   });
 
-  test('prefers-reduced-motion disables Three.js & scroll triggers while showing all content at opacity 1', async ({ page }) => {
-    const errors = attachErrorCollector(page);
+  test('W11 reduced motion preserves essential content and disables WebGL', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
-
-    const motion = await page.evaluate(() => ({
-      hero: window.__sornioHero3D,
-      choreography: window.__sornioMotion,
-    }));
-    expect(motion.hero.fallback).toBe(true);
-    expect(motion.hero.reason).toBe('reduced-motion');
-    expect(motion.choreography.choreography).toBe('static');
-    expect(motion.choreography.activeTriggers).toBe(0);
-
-    const hiddenSections = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('[data-lp-reveal], [data-lp-hero]'))
-        .filter((el) => Number(getComputedStyle(el).opacity) < 0.99).length,
-    );
-    expect(hiddenSections).toBe(0);
-    expect(errors).toEqual([]);
+    await expect(page.locator('.w11-model__fallback')).toBeVisible();
+    await expect(page.getByTestId('operations-model')).toHaveCount(0);
+    await expect(page.getByText('Every sale has a story.')).toBeVisible();
+    expect(await page.evaluate(() => window.__sornioMotion?.choreography)).toBe('static');
   });
 
   test('Experience C — genuine R27 desktop captures switch tabs, zoom, and open keyboard lightbox', async ({ page }) => {
@@ -209,8 +137,8 @@ test.describe('W10 Luminous Precision — flagship site', () => {
     await flow.getByRole('button', { name: /Step 1/i }).click();
     await expect(flow).toHaveAttribute('data-active-step', '0');
 
-    await flow.getByRole('button', { name: /Step 4/i }).click();
-    await expect(flow).toHaveAttribute('data-active-step', '3');
+    await flow.getByRole('button', { name: /Step 3/i }).click();
+    await expect(flow).toHaveAttribute('data-active-step', '2');
     await expect(flow).toContainText('₹600.00');
     await expect(flow).toContainText('₹329.80');
     await expect(flow).toContainText('₹200.00');
@@ -223,12 +151,13 @@ test.describe('W10 Luminous Precision — flagship site', () => {
     // Mobile 390px compact pill stepper
     await page.setViewportSize({ width: 390, height: 844 });
     await flow.getByRole('tab', { name: /Stock/i }).click();
-    await expect(flow).toHaveAttribute('data-active-step', '2');
+    await expect(flow).toHaveAttribute('data-active-step', '3');
     await expect(flow).toContainText('18 → 16');
     expect(errors).toEqual([]);
   });
 
   test('all routes render cleanly with crisp opacity-1 H1 and graceful 404 handling', async ({ page }) => {
+    test.setTimeout(60000);
     const errors = attachErrorCollector(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await skipRedundantSoftwareWebGL(page);

@@ -46,7 +46,7 @@ test.describe('W11 scroll effect contracts', () => {
   test('07 signature model loads after its chapter enters view', async ({ page }) => { await page.goto('/'); await page.locator('.w11-model').scrollIntoViewIfNeeded(); await expect(page.getByTestId('operations-model').locator('canvas')).toBeAttached(); });
   test('08 workflow cards form a sticky stack', async ({ page }) => { await page.goto('/'); await expect(page.locator('.w11-stack__card')).toHaveCount(5); await expect(page.locator('.w11-stack__card').first()).toHaveCSS('position', 'sticky'); });
   test('09 focus frame changes authentic workspace on selection', async ({ page }) => { await page.goto('/'); const focus = page.locator('.w11-focus'); await focus.getByRole('button', {name:/See stock/}).click(); await expect(focus.locator('img:not([aria-hidden="true"])')).toHaveAttribute('src', /stock-dark/); });
-  test('10 illustrative transaction allows step selection', async ({ page }) => { await page.goto('/'); const flow = page.locator('.lp-flow'); await expect(flow).toContainText(/illustrative/i); await flow.getByRole('button', { name: /Step 4/i }).click(); await expect(flow).toHaveAttribute('data-active-step', '3'); await expect(flow).toContainText('₹329.80'); });
+  test('10 illustrative transaction allows step selection', async ({ page }) => { await page.goto('/'); const flow = page.locator('.lp-flow'); await expect(flow).toContainText(/illustrative/i); await flow.getByRole('button', { name: /Step 3/i }).click(); await expect(flow).toHaveAttribute('data-active-step', '2'); await expect(flow).toContainText('₹329.80'); });
   test('rapid and reverse scrolling keeps page usable', async ({ page }) => { const errors=[]; page.on('pageerror', e => errors.push(e.message)); await page.goto('/'); await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await page.evaluate(() => scrollTo(0, 0)); await expect(page.locator('#w11-title')).toBeVisible(); expect(errors).toEqual([]); });
 });
 
@@ -56,4 +56,16 @@ test('W11 remains readable if WebGL context creation fails without reduced motio
   await page.locator('.w11-model').scrollIntoViewIfNeeded();
   await expect(page.locator('.w11-model__fallback')).toBeVisible();
   await expect(page.getByRole('heading', { name: /Many moving parts/ })).toBeVisible();
+});
+
+test('workflow stage stays visible while desktop story scrolls', async ({ page }) => {
+  await page.goto('/');
+  const stage = page.locator('.lp-flow__stage-col');
+  const step = page.locator('.lp-flow__step').nth(3);
+  await step.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(700);
+  const box = await stage.boundingBox();
+  expect(box.y).toBeGreaterThanOrEqual(70);
+  expect(box.y).toBeLessThan(180);
+  await expect(page.locator('.lp-flow')).toHaveAttribute('data-active-step', '3');
 });

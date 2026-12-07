@@ -13,8 +13,8 @@ gsap.registerPlugin(ScrollTrigger);
  * worked illustrative sale (₹1,129.80) across six real Sornio steps:
  *   1. Customer purchases items
  *   2. Bill and tax snapshot created
- *   3. Inventory updated atomically
- *   4. Split payment or customer credit recorded
+ *   3. Payment allocation prepared
+ *   4. Sale saved and inventory updated atomically
  *   5. Financial records reflect the transaction
  *   6. Owner sees the updated business position
  *
@@ -37,29 +37,29 @@ const STEPS = [
   {
     id: 'bill',
     short: 'Bill',
-    label: 'Bill created',
-    title: 'The bill and tax split lock together.',
+    label: 'Bill prepared',
+    title: 'The bill and tax split are prepared.',
     body: 'Subtotal, CGST and SGST are computed in whole paise inside the native engine. A review digest binds the exact prices and rates before you save.',
     note: 'Historical bills keep their own tax snapshot even if a rate changes next month.',
     signal: `Invoice ${WORKED_BILL.number} · ${formatPaise(WORKED_BILL.totalPaise)}`,
   },
   {
-    id: 'stock',
-    short: 'Stock',
-    label: 'Stock updated',
-    title: 'Shelf counts drop in the very same save.',
-    body: 'The moment the sale posts, atta drops from 18 to 16, tea from 14 to 13, and milk from 24 to 21. You never deduct stock in a second notebook.',
-    note: 'If a save stops mid-way during a power cut, neither the bill nor the stock drifts.',
-    signal: 'Atta −2 · Tea −1 · Milk −3',
-  },
-  {
     id: 'payment',
     short: 'Payment',
     label: 'Split & credit',
-    title: 'Cash, UPI and udhaar fit on one bill.',
-    body: 'The customer pays ₹600.00 in cash, ₹329.80 by UPI, and leaves ₹200.00 on their account. Cash enters the drawer now; UPI stays marked unverified until matched.',
+    title: 'Choose how the bill will be paid.',
+    body: 'The customer pays ₹600.00 in cash, ₹329.80 by UPI, and leaves ₹200.00 on their account. On saving, cash is recorded in the drawer; UPI stays unverified until matched.',
     note: 'All parts must add up to ₹1,129.80 down to the last paise.',
     signal: 'Cash ₹600 · UPI ₹329.80 · Credit ₹200',
+  },
+  {
+    id: 'stock',
+    short: 'Stock',
+    label: 'Stock updated',
+    title: 'The sale and stock commit together.',
+    body: 'The moment the sale posts, atta drops from 18 to 16, tea from 14 to 13, and milk from 24 to 21. You never deduct stock in a second notebook.',
+    note: 'If a save stops mid-way during a power cut, neither the bill nor the stock drifts.',
+    signal: 'Atta −2 · Tea −1 · Milk −3',
   },
   {
     id: 'ledger',
@@ -226,7 +226,7 @@ function StageVisual({ activeStep }) {
     );
   }
 
-  if (activeStep === 2) {
+  if (activeStep === 3) {
     return (
       <div className="lp-fv">
         <div className="lp-fv__head">
@@ -261,7 +261,7 @@ function StageVisual({ activeStep }) {
     );
   }
 
-  if (activeStep === 3) {
+  if (activeStep === 2) {
     return (
       <div className="lp-fv">
         <div className="lp-fv__head">
@@ -544,7 +544,7 @@ export function TransactionFlow({ reducedMotion = false }) {
                   <ArrowIcon size={14} direction="left" />
                   Previous
                 </button>
-                <span className="lp-flow__disc">Illustrative amounts · Real integer-paise math</span>
+                <span className="lp-flow__disc">Illustrative simulation · No live payment processing</span>
                 <button
                   type="button"
                   className="lp-btn-quiet"

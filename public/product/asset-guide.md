@@ -51,3 +51,7 @@ Because Sornio's desktop interface continues to evolve:
 - Clean 80 mm / 58 mm saved receipt preview (without sticky header overlap) carrying the statutory disclaimer
 - Encrypted backup export and preview-before-restore confirmation dialog on Windows
 - Short 10–15 second real counter recording on physical Windows hardware
+
+### W11 review optimization
+
+`overview-dark.webp` is a lossy WebP encoding of the same `overview-dark.png` R27 capture, used only as a responsive browser format for the opening image. It does not represent a newer product capture and carries the identical fixture-data and production-approval limitations above. The original PNG remains the fallback and provenance source.
