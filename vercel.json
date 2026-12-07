@@ -4,19 +4,77 @@
   "outputDirectory": "dist",
   "installCommand": "npm ci",
   "rewrites": [
-    { "source": "/product", "destination": "/index.html" },
-    { "source": "/reliability", "destination": "/index.html" },
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/our-story", "destination": "/index.html" },
-    { "source": "/support", "destination": "/index.html" },
-    { "source": "/whats-new", "destination": "/index.html" },
-    { "source": "/downloads", "destination": "/index.html" },
-    { "source": "/early-access", "destination": "/index.html" },
-    { "source": "/privacy", "destination": "/index.html" },
-    { "source": "/terms", "destination": "/index.html" },
-    { "source": "/w09", "destination": "/index.html" },
-    { "source": "/w09/a", "destination": "/index.html" },
-    { "source": "/w09/b", "destination": "/index.html" },
-    { "source": "/w09/c", "destination": "/index.html" }
+    {
+      "source": "/product",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/reliability",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/our-story",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/support",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/whats-new",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/downloads",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/early-access",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/w09",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/w09/a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/w09/b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/w09/c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/w12",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/w12/a",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/w12/b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/w12/c",
+      "destination": "/index.html"
+    }
   ]
 }

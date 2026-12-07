@@ -148,8 +148,8 @@ export function HomePage({ reducedMotion = false, onNavigate }) {
             </p>
 
             <h1 id="lp-hero-title" className="lp-hero__title" data-lp-hero>
-              Small business,
-              <span>big numbers.</span>
+              Powering
+              <span>possibilities.</span>
             </h1>
 
             <p className="lp-hero__lede" data-lp-hero>
@@ -299,7 +299,7 @@ export function HomePage({ reducedMotion = false, onNavigate }) {
         <div className="lp-wrap lp-closing__inner" data-lp-reveal>
           <div>
             <h2 id="lp-closing-heading" className="lp-closing__title">
-              Set the standard.
+              Powering possibilities.
             </h2>
             <p className="lp-closing__lede">
               We are walking a small number of shopkeepers and accountants through Sornio before

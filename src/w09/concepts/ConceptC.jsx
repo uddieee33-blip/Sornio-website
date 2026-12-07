@@ -89,8 +89,8 @@ export default function ConceptC() {
             <div className="c-hero__copy">
               <span className="w09-status c-hero__status"><i />In development · Windows first</span>
               <h1 id="c-hero-title" className="c-hero__title">
-                Small business,
-                <span>big numbers.</span>
+                Powering
+                <span>possibilities.</span>
               </h1>
               <p className="c-hero__lede">
                 The counter closes at nine. Somewhere between the last bill and
@@ -218,7 +218,7 @@ export default function ConceptC() {
         {/* EARLY ACCESS */}
         <section className="c-access" id="early-access" aria-labelledby="c-access-title">
           <div className="w09-wrap c-access__inner" data-reveal>
-            <h2 id="c-access-title" className="c-access__title">Set the standard.</h2>
+            <h2 id="c-access-title" className="c-access__title">Powering possibilities.</h2>
             <div className="c-access__side">
               <p>
                 Before release, Sornio is being shown to a small number of

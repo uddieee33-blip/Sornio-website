@@ -24,7 +24,7 @@ const normalizePath = (raw) => {
 };
 
 const ROUTE_TITLES = {
-  '/': 'Sornio — Small business, big numbers.',
+  '/': 'Sornio — Powering possibilities.',
   '/product': 'Product — Sornio',
   '/reliability': 'Reliability & Verification — Sornio',
   '/about': 'About Sornio — Sornio',

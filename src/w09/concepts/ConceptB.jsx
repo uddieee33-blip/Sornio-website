@@ -85,8 +85,8 @@ export default function ConceptB() {
             </div>
 
             <h1 id="b-hero-title" className="b-hero__title">
-              <span className="b-hero__line">Small business,</span>
-              <span className="b-hero__line">big numbers.</span>
+              <span className="b-hero__line">Powering</span>
+              <span className="b-hero__line">possibilities.</span>
             </h1>
 
             <div className="b-hero__body">
@@ -270,7 +270,7 @@ export default function ConceptB() {
         {/* EARLY ACCESS */}
         <section className="b-access" id="early-access" aria-labelledby="b-access-title">
           <div className="w09-wrap b-access__inner" data-reveal>
-            <h2 id="b-access-title" className="b-access__title">Set the standard.</h2>
+            <h2 id="b-access-title" className="b-access__title">Powering possibilities.</h2>
             <div className="b-access__side">
               <p>
                 We are putting Sornio in front of a small number of shopkeepers and

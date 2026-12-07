@@ -20,9 +20,9 @@ export const CONCEPTS = {
 };
 
 const TITLES = {
-  a: 'Sornio — Small business, big numbers.',
-  b: 'Sornio — Small business, big numbers.',
-  c: 'Sornio — Small business, big numbers.',
+  a: 'Sornio — Powering possibilities.',
+  b: 'Sornio — Powering possibilities.',
+  c: 'Sornio — Powering possibilities.',
   index: 'Sornio — W09 direction review',
 };
 

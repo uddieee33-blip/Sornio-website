@@ -296,7 +296,7 @@ export function SiteFooter({ onNavigate }) {
             <span>sornio</span>
           </AppLink>
           <p className="lp-footer__tag">
-            Small business, big numbers. Offline-first desktop retail software for Indian shops, in development.
+            Powering possibilities. Offline-first desktop retail software for Indian shops, in development.
           </p>
           <p className="lp-footer__mark-note">
             Temporary brand mark shown while final identity artwork awaits approval.

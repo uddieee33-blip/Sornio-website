@@ -173,8 +173,8 @@ export default function ConceptA() {
               </p>
 
               <h1 id="a-hero-title" className="a-hero__title">
-                Small business,
-                <span className="a-hero__title-line">big numbers.</span>
+                Powering
+                <span className="a-hero__title-line">possibilities.</span>
               </h1>
 
               <p className="a-hero__lede">
@@ -311,7 +311,7 @@ export default function ConceptA() {
           <div className="w09-wrap a-access__inner" data-reveal>
             <div>
               <h2 id="a-access-title" className="a-access__title">
-                Set the standard.
+                Powering possibilities.
               </h2>
               <p className="a-access__lede">
                 We are showing Sornio to a small number of shopkeepers and
