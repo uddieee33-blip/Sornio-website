@@ -15,18 +15,42 @@ import {
 import { AppLink, ArrowIcon } from './chrome';
 import fallbackReleases from '../data/releases.json';
 
-function PageHero({ eyebrow, title, softTitle, lede, meta }) {
+/**
+ * PageHero — the opening frame of every inner route.
+ *
+ * W12.5 replaced one shared template with three registers, because a legal
+ * notice, a product index and a company essay should not open the same way:
+ *
+ *   'spread'  — title in the left measure, the argument set as a second
+ *               column on the same baseline. Used where the page makes a
+ *               case (About, Reliability).
+ *   'index'   — title in the left measure, a numbered contents list on the
+ *               right that doubles as the page's navigation. Used where the
+ *               page is a directory of real product areas (Product).
+ *   'compact' — a shorter frame for utility pages (Support, Downloads,
+ *               Legal, 404) so the content itself starts higher.
+ *
+ * Everything else keeps the default stacked frame.
+ */
+function PageHero({ eyebrow, title, softTitle, lede, meta, variant = 'default', aside, spoors }) {
+  const cls = `lp-page-hero lp-page-hero--${variant}`;
   return (
-    <section className="lp-page-hero">
-      <div className="lp-wrap">
-        <span className="lp-eyebrow" data-lp-hero>{eyebrow}</span>
-        <h1 className="lp-page-hero__title" data-lp-hero>
-          {title}
-          {softTitle ? <span className="lp-h2__soft"> {softTitle}</span> : null}
-        </h1>
-        <p className="lp-page-hero__lede" data-lp-hero>{lede}</p>
-        {meta ? <div className="lp-page-hero__meta" data-lp-hero>{meta}</div> : null}
+    <section className={cls}>
+      <div className="lp-wrap lp-page-hero__grid">
+        <div className="lp-page-hero__main">
+          <span className="lp-eyebrow" data-lp-hero>{eyebrow}</span>
+          <h1 className="lp-page-hero__title" data-lp-hero>
+            {title}
+            {softTitle ? <span className="lp-h2__soft"> {softTitle}</span> : null}
+          </h1>
+        </div>
+        <div className="lp-page-hero__side">
+          <p className="lp-page-hero__lede" data-lp-hero>{lede}</p>
+          {aside}
+          {meta ? <div className="lp-page-hero__meta" data-lp-hero>{meta}</div> : null}
+        </div>
       </div>
+      {spoors ? <div className="lp-wrap lp-page-hero__spoors" data-lp-hero>{spoors}</div> : null}
     </section>
   );
 }
@@ -60,11 +84,31 @@ export function ProductPage({ onNavigate }) {
         title="Eight work areas."
         softTitle="One encrypted workspace."
         lede="Sornio brings billing, stock, customer credit, suppliers, closing and financial journals into a single offline-first Windows desktop application."
+        variant="index"
+        aside={
+          <ol className="lp-hero-index">
+            {ALL_WORK_AREAS.map((item, i) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className={`lp-hero-index__row ${selectedId === item.id ? 'is-active' : ''}`}
+                  onClick={() => setSelectedId(item.id)}
+                >
+                  <span className="lp-mono lp-hero-index__num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="lp-hero-index__name">{item.label}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        }
         meta={
-          <span className="lp-status">
-            <i aria-hidden="true" />
-            {PRODUCT_LINEAGE.appVersion} · Schema v{PRODUCT_LINEAGE.schemaVersion}
-          </span>
+          <>
+            <span className="lp-status">
+              <i aria-hidden="true" />
+              {PRODUCT_LINEAGE.appVersion} · Schema v{PRODUCT_LINEAGE.schemaVersion}
+            </span>
+            <span className="lp-page-hero__hint">Select an area to open its capture below.</span>
+          </>
         }
       />
 
@@ -357,7 +401,14 @@ export function AboutPage({ onNavigate }) {
         eyebrow="About Sornio"
         title="Software that respects"
         softTitle="the work behind the counter."
-        lede="Small businesses run on real cash, real stock, and real customer relationships. Sornio is being built to give independent Indian retailers software with the precision usually reserved for large enterprises — without the noise."
+        variant="spread"
+        lede="Small businesses run on real cash, real stock, and real customer relationships. Sornio is being built to give independent Indian retailers software with the precision usually reserved for large enterprises, without the noise."
+        aside={
+          <p className="lp-pull">
+            A shopkeeper should be able to close the drawer at nine at night and trust every figure
+            in front of them.
+          </p>
+        }
       />
 
       <section className="lp-section">
@@ -432,6 +483,7 @@ export function SupportPage({ onNavigate }) {
     <main id="content">
       <PageHero
         eyebrow="Support"
+        variant="compact"
         title="When Sornio launches,"
         softTitle="support launches with it."
         lede="Sornio is still in development and no public installer has shipped yet. Dedicated support channels, phone numbers and onboarding guides will be published alongside our supervised pilot."
@@ -551,6 +603,7 @@ export function DownloadsPage() {
   return (
     <main id="content">
       <PageHero
+        variant="compact"
         eyebrow="Early Access & Downloads"
         title="No installer is published yet."
         softTitle="Windows comes first."
@@ -644,6 +697,7 @@ export function PrivacyPage() {
   return (
     <main id="content">
       <PageHero
+        variant="compact"
         eyebrow="Legal · Pending review"
         title="Privacy Policy"
         lede="No official Privacy Policy has been published yet. Rather than printing placeholder or AI-generated legal clauses, this page states exactly what is true today."
@@ -684,6 +738,7 @@ export function TermsPage() {
   return (
     <main id="content">
       <PageHero
+        variant="compact"
         eyebrow="Legal · Pending review"
         title="Terms of Use"
         lede="Official Terms of Use and desktop software licensing terms are not yet published. They will be reviewed by qualified legal counsel and approved by the founder before public release."

@@ -6,26 +6,18 @@
 .w11-focus{padding-top:150px;padding-bottom:70px}.w11-focus__heading{display:flex;justify-content:space-between;align-items:end;gap:40px}.w11-focus h2{font-size:clamp(48px,5.8vw,90px);margin-top:25px}.w11-focus__heading>p{max-width:330px;color:var(--w11-muted);font-size:16px}.w11-focus__layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:7%;margin-top:80px}.w11-focus__controls{display:flex;flex-direction:column}.w11-focus__controls button{text-align:left;color:var(--lp-text);background:none;border:0;border-top:1px solid rgba(236, 232, 224, 0.14);padding:23px 0;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:8px}.w11-focus__controls button[aria-pressed=true]{color:#fff}.w11-focus__controls span{font-size:12px;color:var(--lp-text-mute)}.w11-focus__controls strong{font-size:19px;font-weight:500}.w11-focus__controls small{grid-column:2;color:var(--lp-text-mute);font-size:14px;line-height:1.5}.w11-focus__frame{min-width:0}.w11-focus__viewport{position:relative;aspect-ratio:1.5;overflow:hidden;background:#1a1816;border:1px solid rgba(236, 232, 224, 0.16)}.w11-focus__viewport img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s ease,opacity .65s ease,object-position .8s ease}.w11-focus__caption{display:flex;justify-content:space-between;color:var(--lp-text-mute);font-size:12px;padding-top:16px}@media(max-width:768px){.w11-focus{padding-top:100px}.w11-focus__heading{display:block}.w11-focus__heading>p{margin-top:30px}.w11-focus__layout{display:flex;flex-direction:column-reverse;gap:40px;margin-top:45px}.w11-focus__viewport{aspect-ratio:1.2}.w11-focus__controls button{min-height:70px}}@media(prefers-reduced-motion:reduce){.w11-focus__viewport img{transition:none}}
 @media(max-width:768px){.w11-industry__overflow{display:none}.w11-arc{margin-top:55px}.w11-arc__card[aria-hidden=true]{visibility:hidden}.w11-arc__stage{height:370px}.w11-arc__card{width:calc(100vw - 56px);max-width:390px}}
 
-/* W12.5 · One editorial voice across the flagship.
-   The serif takes every headline (hero, section, card title); the grotesk
-   keeps navigation, kickers, captions, notes and figures. The hero's italic
-   second line is the same device used on /product and /about, so the site
-   reads as one publication rather than five templates. */
-.w11-home h1,
-.w11-home h2 {
-  font-family: var(--lp-serif);
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 1.01;
-}
-.w11-hero h1 { font-size: clamp(54px, 6.4vw, 108px); }
+/* W12.5 · Headline scale for the flagship. The serif family itself is set by
+   the token sheet (`.lp-shell .w11-home h1/h2`), so non-shell renders — the
+   W11 study viewer — keep their original display face. These rules size and
+   letter-space the serif for this composition only. */
+.w11-hero h1 { font-size: clamp(54px, 6.4vw, 108px); letter-spacing: -0.032em; }
 .w11-editorial h2,
 .w11-connected h2,
 .w11-section-heading h2,
-.w11-workflows h2 { font-size: clamp(44px, 5.4vw, 86px); }
-.w11-home em { font-family: var(--lp-serif); font-weight: 300; letter-spacing: -0.022em; }
-.w11-stack__card h3 { font-family: var(--lp-serif); font-weight: 340; font-size: 32px; letter-spacing: -0.022em; }
-.w11-finale h2 { font-size: clamp(64px, 10.5vw, 168px); }
+.w11-workflows h2 { font-size: clamp(44px, 5.4vw, 86px); letter-spacing: -0.03em; }
+.w11-home em { font-weight: 300; letter-spacing: -0.022em; }
+.w11-stack__card h3 { font-family: var(--lp-serif); font-weight: 340; font-size: 32px; letter-spacing: -0.022em; line-height: 1.06; }
+.w11-finale h2 { font-size: clamp(64px, 10.5vw, 168px); letter-spacing: -0.035em; }
 .w11-kicker,
 .w11-note,
 .w11-availability,

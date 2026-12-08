@@ -54,7 +54,10 @@ export async function initActMotion(root, { reducedMotion = false } = {}) {
   const onSceneReady = () => broadcast(progress);
   window.addEventListener('sornio:sculpture-ready', onSceneReady);
 
-  // The header only gains a surface once the artwork passes behind it.
+  // The header only gains a surface once the artwork passes behind it, and
+  // keeps it for the rest of the page: from Discovery onward the page content
+  // is bright enough (product captures, cream panels) that white nav links
+  // over it would be unreadable without a ground.
   const header = root.querySelector('.sp-header');
   const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > window.innerHeight * 0.6);
   onScroll();

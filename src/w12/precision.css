@@ -157,8 +157,11 @@ body:has(.sp) {
 }
 
 .sp-header.is-scrolled {
-  /* A gradient, not a blurred bar: no visible seam where the panel ends. */
-  background: linear-gradient(180deg, rgb(12 11 10 / 0.94), rgb(12 11 10 / 0));
+  /* A gradient, not a blurred bar: no visible seam where the panel ends.
+     Opaque through the lockup and nav, fading out below them. */
+  background: linear-gradient(180deg, rgb(9 8 8 / 0.97) 0%, rgb(9 8 8 / 0.92) 62%, rgb(9 8 8 / 0) 100%);
+  padding-bottom: 18px;
+  height: calc(var(--header) + 18px);
 }
 
 @keyframes sp-header-in {
