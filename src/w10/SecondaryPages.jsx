@@ -228,6 +228,52 @@ const TIER_FILTERS = [
   { id: 'publicly_released', label: 'Publicly released' },
 ];
 
+/**
+ * TierLedger — the hero's aside on /reliability.
+ *
+ * The page's argument is arithmetic, so the argument is shown as arithmetic:
+ * how many capabilities sit in each verification tier, before the filterable
+ * registry below repeats it in detail. Pure CSS bars, no chart library.
+ */
+function TierLedger() {
+  const counts = CAPABILITY_REGISTRY.reduce((acc, entry) => {
+    acc[entry.tier] = (acc[entry.tier] ?? 0) + 1;
+    return acc;
+  }, {});
+  const total = CAPABILITY_REGISTRY.length;
+  const LEDGER_LABEL = {
+    installed_windows_verified: 'Windows CI verified',
+    technically_verified: 'Technically verified',
+    implemented: 'Implemented',
+    pending_qualification: 'Pending bench QA',
+    planned: 'Planned',
+    publicly_released: 'Public release',
+  };
+  const rows = TIER_FILTERS.filter((item) => item.id !== 'all' && counts[item.id]);
+  return (
+    <div className="lp-tier-ledger">
+      <p className="lp-mono lp-tier-ledger__head">
+        {total} capabilities · six tiers · audited {PRODUCT_LINEAGE.auditedOn}
+      </p>
+      <ul>
+        {rows.map((item) => (
+          <li key={item.id}>
+            <span className="lp-tier-ledger__label">{LEDGER_LABEL[item.id] ?? item.label}</span>
+            <span className="lp-tier-ledger__bar" aria-hidden="true">
+              <i style={{ width: `${(counts[item.id] / total) * 100}%` }} data-tier={item.id} />
+            </span>
+            <span className="lp-tier-ledger__count">{counts[item.id]}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="lp-tier-ledger__note">
+        Counts are computed from the same registry rendered below. A tier is a statement about
+        evidence, not about readiness to sell.
+      </p>
+    </div>
+  );
+}
+
 export function ReliabilityPage() {
   const [filter, setFilter] = useState('all');
   const visibleRows =
@@ -241,7 +287,9 @@ export function ReliabilityPage() {
         eyebrow="Reliability & Verification"
         title="Plain facts about what works"
         softTitle="and what is still pending."
+        variant="spread"
         lede="Every statement below is traced directly to the Sornio product repository. Engineering verification is never presented as physical bench approval, statutory tax certification, or commercial launch."
+        aside={<TierLedger />}
         meta={
           <span className="lp-mono lp-page-hero__code">
             Audited {PRODUCT_LINEAGE.auditedOn} · main {PRODUCT_LINEAGE.main.shortSha} ·{' '}
