@@ -180,7 +180,7 @@ All figures below are from `npm run build` + `vite preview` in headless Chromium
 **software WebGL (SwiftShader)** on this machine. They are lab numbers, not field
 data, and nothing here should be read as a claim about real-device GPU performance.
 
-**Tests — 106 passing, 0 failing** (87 inherited, unchanged in intent; 19 added):
+**Tests — 106 passing, 0 failing** (and one assertion rebuilt after CI caught it, §10) (87 inherited, unchanged in intent; 19 added):
 
 | File | Count | Covers |
 |---|---|---|
@@ -246,24 +246,39 @@ Ordered by how much they bother me.
    not from the public navigation, and its sticky act is a deliberate exception the
    audit records. Promoting it would need founder approval and a fresh round of
    mobile work.
-7. **Deployment correspondence is unverified.** See §10.
+7. **Deployment correspondence is not fully verified.** Vercel reports the branch
+   deployed and CI is green, but the preview is behind authentication and the
+   connected Vercel token cannot read the project, so I could not compare the served
+   bytes with this commit. See §10.
 
 ## 10. Deployment verification — what I could and could not confirm
 
-- The working branch is pushed; PR **#8 remains a draft**, open, unchanged in base.
-- **I did not merge, publish, or change the production domain**, and did not touch
+- The working branch is pushed; PR **#9** is open as a draft against `main`.
+  **I did not merge, publish, or change the production domain**, and did not touch
   Vercel preview protection.
-- I attempted to verify deployment ↔ commit correspondence directly. The connected
-  Vercel tools responded: `list_projects` returned an empty project list for the
-  authenticated scope, and `list_teams` was refused with an access/permission error.
-  `gh api …/commits/<sha>/check-runs` returns *"No commit found"* for a SHA that exists
-  on the remote branch, which indicates the branch is outside the configured
-  repository scope in this session.
-- **Conclusion: I could not establish deployment ↔ commit correspondence from inside
-  this sandbox, and I am not going to assert it.** This needs either a Vercel
-  connection scoped to the Sornio project/team, or a check run on the PR head from
-  the GitHub side. Until then the claim "the preview matches this commit" is
-  unproven.
+- **CI is green on the PR head.** Run `48158235201` (attempt 2) and the push run
+  `48158166609` both pass *Lint, build, browser and accessibility checks* on GitHub
+  Actions' own runner. The first attempt failed legitimately: `tests/w12-4.spec.js:65`
+  measured a single camera sample 900 ms after a scripted scroll and got 0.1020
+  against a `< 0.1` tolerance. That assertion was timing the runner, not testing the
+  behaviour; it now polls for convergence with the same tolerance.
+- **A preview deployment exists for this branch.** Vercel's bot comment on PR #9
+  (project `jdc-3390`, team `uddieee-chhabra`, `rootDirectory: null`) reports
+  `nextCommitStatus: DEPLOYED` with the branch alias
+  `jdc-3390-git-arena-5dc5cac9-sornio-website-uddieee-chhabra.vercel.app`, and the
+  `Vercel Preview Comments` check passes on the PR head.
+- **But I could not verify the deployed bytes against this commit.** The preview is
+  behind Vercel authentication — an unauthenticated request returns Vercel's
+  *Protected Deployment* login page — and the connected Vercel tool reports no
+  projects for the authenticated scope (`list_projects` → `[]`) while `list_teams`
+  is refused with "Access denied … token may not have the required permissions".
+  So I cannot read the deployment's recorded commit SHA or its file listing.
+- **Conclusion:** deployment ↔ commit correspondence for `9e974df` is reported as
+  *deployed* by Vercel's own check, and CI is green on `72b8acb`. I have **not**
+  independently confirmed that the served preview contains the W12.5 changes, and I
+  am not going to assert it. To close this, either connect Vercel with a token scoped
+  to the `jdc-3390` project / `uddieee-chhabra` team, or turn off preview protection
+  for one verification request.
 
 ## 11. Files that matter
 
