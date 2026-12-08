@@ -24,7 +24,7 @@
    the W12 atmosphere); the previous values remain in Git history.
 
    Locked typography (4 faces only — zero extras):
-     Display: Schibsted Grotesk Variable
+     Display: Newsreader Variable (see --lp-serif)
      Body:    Instrument Sans Variable
      Figures: Archivo Variable
      Mono:    IBM Plex Mono (meaningful technical info only)
@@ -146,7 +146,12 @@
   --lp-teal-ink: #14100a;
   --lp-focus: #e8d9b8;
 
-  --lp-display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  /* W12.5: the display slot used to be Schibsted Grotesk, a third sans mixed
+     with Instrument Sans on the same page — two humanist grotesks fighting for
+     the same job. The voice is Newsreader, the worker is Instrument Sans; the
+     small-heading and wordmark slot now uses the worker. The face declaration
+     is kept below only so the archived W09 prototypes can still resolve it. */
+  --lp-display: 'Instrument Sans Variable', 'Instrument Sans Fallback', 'Helvetica Neue', Arial, sans-serif;
   /* Editorial serif: headlines that carry the brand's voice. */
   --lp-serif: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
   --lp-body: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;

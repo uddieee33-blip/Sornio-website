@@ -48,6 +48,31 @@ test.describe('W12.5 editorial system', () => {
     expect(kicker).not.toMatch(/Newsreader/i);
   });
 
+  test('the site is set in exactly two voices: a serif and one sans', async ({ page }) => {
+    // W12.5 shipped with a third family still in the display slot: small
+    // headings on /about, /reliability and /downloads resolved to Schibsted
+    // Grotesk while the body was Instrument Sans — two humanist grotesks on
+    // one page. Both were declared, so the loaded-family contract passed.
+    const allowed = [/^Newsreader/, /^Instrument Sans/, /^Archivo/, /^IBM Plex Mono/, /^Newsreader Fallback/];
+    for (const path of ['/', '/product', '/reliability', '/about', '/downloads']) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const families = await page.evaluate(() => {
+        const seen = new Set();
+        document.querySelectorAll('body *').forEach((el) => {
+          if (!el.textContent || !el.textContent.trim()) return;
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) return;
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') return;
+          seen.add(cs.fontFamily.split(',')[0].replace(/["']/g, ''));
+        });
+        return [...seen];
+      });
+      expect(families.filter((f) => !allowed.some((re) => re.test(f))), `unexpected families on ${path}`).toEqual([]);
+    }
+  });
+
   test('no interface text is set in a family that never loads', async ({ page }) => {
     // Schibsted Grotesk is declared but its woff2 is not in the built bundle,
     // so any label pointing at it silently fell back. Every face the page

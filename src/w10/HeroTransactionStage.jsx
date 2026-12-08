@@ -136,7 +136,7 @@ function paintBillFaceCanvas(canvas) {
   ctx.textAlign = 'left';
 
   ctx.fillStyle = '#b3aea4';
-  ctx.font = '400 102px "Schibsted Grotesk Variable", "Helvetica Neue", Arial, sans-serif';
+  ctx.font = '400 102px "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif';
   const curW = ctx.measureText('₹').width;
   ctx.fillText('₹', padX, baseLineY - 26);
 
