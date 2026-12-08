@@ -205,6 +205,15 @@ test.describe('W12.5 responsive integrity', () => {
     expect(field.width).toBeLessThanOrEqual(320);
   });
 
+  test('the phone directory is a compact index, not a second full listing', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/product');
+    // The rail's secondary line (window title) is dropped so the eight areas
+    // are not listed twice at full size before the first capture appears.
+    const detail = await page.locator('.lp-dir-btn span').first().evaluate((el) => getComputedStyle(el).display);
+    expect(detail).toBe('none');
+  });
+
   test('product plates are shown whole on phones instead of cropped', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/product');

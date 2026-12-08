@@ -2833,3 +2833,42 @@ code {
     font-size: 12.5px;
   }
 }
+
+/* W12.5 · Phone-scale directory.
+   On a phone the hero's numbered contents list and the sticky rail below show
+   the same eight work areas twice before the first capture even appears. The
+   rail becomes a compact scrolling index of short names — still the control
+   that changes the plate, but no longer a second full listing. */
+@media (max-width: 760px) {
+  .lp-dir-rail {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: 4px;
+    padding-bottom: 8px;
+    position: static;
+  }
+
+  .lp-dir-btn {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 9px 13px;
+    gap: 0;
+    border-radius: 999px;
+    border: 1px solid var(--lp-line);
+  }
+
+  .lp-dir-btn span {
+    display: none;
+  }
+
+  .lp-dir-btn strong {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .lp-dir-btn.is-active {
+    border-color: rgba(63, 214, 196, 0.45);
+  }
+}
