@@ -2,11 +2,10 @@
   "baseURL": "http://127.0.0.1:4173",
   "browser": "158.0.8127.0",
   "method": "Headless Chromium with software WebGL (SwiftShader) against a production `vite preview` build. Every PNG is a real browser frame. Motion frames are fixed scroll positions, not frame-rate evidence. Perf figures are local lab measurements.",
-  "generatedAt": "2026-12-08T22:25:58.217Z",
+  "generatedAt": "2026-12-08T23:32:39.872Z",
   "build": "1.0.0",
   "typography": {
     "declared": [
-      "Schibsted Grotesk Variable · 400 800 · normal",
       "Instrument Sans Variable · 400 700 · normal",
       "Archivo Variable · 400 700 · normal",
       "Newsreader Variable · 200 800 · normal",
@@ -18,19 +17,15 @@
     "checks": [
       {
         "spec": "300 64px \"Newsreader Variable\"",
-        "ok": false
+        "ok": true
       },
       {
         "spec": "italic 300 64px \"Newsreader Variable\"",
-        "ok": false
+        "ok": true
       },
       {
         "spec": "400 17px \"Instrument Sans Variable\"",
         "ok": true
-      },
-      {
-        "spec": "500 15px \"Schibsted Grotesk Variable\"",
-        "ok": false
       }
     ],
     "headingFamilies": [
@@ -567,13 +562,13 @@
     {
       "label": "home-desktop",
       "route": "/",
-      "lcp": 464,
+      "lcp": 448,
       "cls": 0.0059,
       "longTasks": [
-        58
+        54
       ],
-      "domContentLoaded": 35,
-      "transferredBytes": 888384,
+      "domContentLoaded": 30,
+      "transferredBytes": 888342,
       "heapMB": 9.5,
       "scrollLongTasks": [],
       "topState": {
@@ -584,15 +579,13 @@
     {
       "label": "home-mobile",
       "route": "/",
-      "lcp": 440,
-      "cls": 0.0095,
+      "lcp": 436,
+      "cls": 0,
       "longTasks": [],
-      "domContentLoaded": 30,
-      "transferredBytes": 1152160,
+      "domContentLoaded": 33,
+      "transferredBytes": 1152118,
       "heapMB": 9.5,
-      "scrollLongTasks": [
-        57
-      ],
+      "scrollLongTasks": [],
       "topState": {
         "y": 0,
         "act": null
@@ -601,31 +594,31 @@
     {
       "label": "act-desktop",
       "route": "/w12/a",
-      "lcp": 5752,
+      "lcp": 452,
       "cls": 0.0086,
       "longTasks": [
-        920
+        1019
       ],
-      "domContentLoaded": 32,
-      "transferredBytes": 592998,
-      "heapMB": 9.5,
+      "domContentLoaded": 47,
+      "transferredBytes": 593001,
+      "heapMB": 11.3,
       "scrollLongTasks": [],
       "topState": {
         "y": 0,
-        "act": "0.0000"
+        "act": "0.4565"
       }
     },
     {
       "label": "act-mobile",
       "route": "/w12/a",
-      "lcp": 432,
+      "lcp": 460,
       "cls": 0.0095,
       "longTasks": [
-        816
+        781
       ],
-      "domContentLoaded": 35,
-      "transferredBytes": 581816,
-      "heapMB": 10.1,
+      "domContentLoaded": 45,
+      "transferredBytes": 581819,
+      "heapMB": 9.5,
       "scrollLongTasks": [],
       "topState": {
         "y": 0,

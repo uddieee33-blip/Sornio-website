@@ -180,7 +180,7 @@ All figures below are from `npm run build` + `vite preview` in headless Chromium
 **software WebGL (SwiftShader)** on this machine. They are lab numbers, not field
 data, and nothing here should be read as a claim about real-device GPU performance.
 
-**Tests — 106 passing, 0 failing** (and one assertion rebuilt after CI caught it, §10) (87 inherited, unchanged in intent; 19 added):
+**Tests — 109 passing, 0 failing** (87 inherited, unchanged in intent; 22 added):
 
 | File | Count | Covers |
 |---|---|---|
@@ -188,9 +188,9 @@ data, and nothing here should be read as a claim about real-device GPU performan
 | `tests/w09-concepts.spec.js` | 9 | preserved W09 prototypes |
 | `tests/w11.spec.js` | 16 | flagship contracts |
 | `tests/w12-1…w12-4` | 51 | concept-route lineage |
-| **`tests/w12-5.spec.js`** | **19** | editorial voice, four registers, field + reduced motion, evidence provenance, header ground, overflow at 4 phone widths, whole plates on phones, no blank screens, compact phone index, axe at two widths, keyboard |
+| **`tests/w12-5.spec.js`** | **22** | editorial voice, exactly-two-voices and no-unused-face contracts, four registers, field + reduced motion, evidence provenance, header ground, overflow at 4 phone widths, whole plates on phones, no blank screens, compact phone index, phone tab rail, axe at two widths, keyboard |
 
-Full pass takes ~9.4 min single-worker; `--workers=3` times out under software GL
+Full pass takes ~9.6 min single-worker; `--workers=3` times out under software GL
 because three GL contexts compete for one emulated GPU. The single-worker run is the
 authoritative one and it is green.
 
@@ -208,19 +208,27 @@ authoritative one and it is green.
 
 | Metric | Home 1440 | Home 390 | Act 1440 | Act 390 |
 |---|---|---|---|---|
-| LCP | 480 ms | 444 ms | 456 ms | 432 ms |
-| CLS | 0.0059 | 0 | 0.008 | 0.0095 |
-| JS heap after load | 9.5 MB | 9.5 MB | 10.1 MB | 10.7 MB |
-| Long tasks during 80-step scroll | 0 | 0 | 0 | 0 |
+| LCP | 448 ms | 436 ms | 452 ms | 460 ms |
+| CLS | 0.0059 | 0 | 0.0086 | 0.0095 |
+| JS heap after load | 9.5 MB | 9.5 MB | 11.3 MB | 9.5 MB |
+| Transferred | 888 KB | 1.20 MB | 593 KB | 582 KB |
+| Long tasks during an 80-step scroll | 0 | 0 | 0 | 0 |
 
-Two long tasks of 718/790 ms occur *during load* on the act route while the WebGL
-scene compiles. They are reported here rather than omitted; on a machine with a real
-GPU they should not appear, but I cannot verify that from this sandbox.
+One long task of 781–1019 ms occurs *during load* on the act route while the WebGL
+scene compiles. It is reported here rather than omitted; on a machine with a real GPU
+it should not appear, but I cannot verify that from this sandbox.
 
 Reduced motion yields 0 canvases, a visible poster, an unclipped field, opaque
 fragments and a complete 6 046 px page. Losing the WebGL context falls back to the
 poster without losing the page. All 11 internal links resolve; no network failures on
 any route.
+
+Typography evidence from the final run: the only faces declared on a public route
+are Newsreader (+ metric-matched fallback), Instrument Sans, Archivo and IBM Plex
+Mono; all three `document.fonts.check` probes now return true; heading families
+across ten routes are `['Newsreader Variable', 'Instrument Sans Variable']` and
+nothing else. The Schibsted Grotesk face is no longer declared outside the archived
+W09 prototypes.
 
 The 30-point anti-template audit is in `docs/reviews/W12-5-AUDIT.md`:
 **24 pass, 3 documented exceptions, 3 partial.**
@@ -239,14 +247,20 @@ Ordered by how much they bother me.
 3. **`/reliability` remains visually monotonous** below the hero. Fifteen registry
    entries in near-identical frames is truthful and dull. The tier ledger opens it
    well; the body needs an editorial device I have not found.
-4. **The em dash survives in a few captions.** Audited as partial, not passed.
+4. **The em dash survives in a few captions.** Audited as partial, not passed. One
+   string keeps it deliberately (§10).
 5. **Emulated GPU only.** I cannot state LCP, CLS or frame pacing on real hardware,
    and the two load-time long tasks on the act route may or may not exist there.
-6. **The concept route is still a concept route.** `/w12/a` is reachable from `/w12`,
+6. **Three of this pass's four CI failures were my test, not the product.** The W12.4
+   camera test sampled an easing curve with fixed sleeps and compared arbitrary points
+   on it; it now waits for the value to settle. That is a defect I introduced earlier
+   in this lineage and did not find until a shared runner exposed it — which is an
+   argument for the CI runner being stricter than my laptop, not the reverse.
+7. **The concept route is still a concept route.** `/w12/a` is reachable from `/w12`,
    not from the public navigation, and its sticky act is a deliberate exception the
    audit records. Promoting it would need founder approval and a fresh round of
    mobile work.
-7. **Deployment correspondence is not fully verified.** Vercel reports the branch
+8. **Deployment correspondence is not fully verified.** Vercel reports the branch
    deployed and CI is green, but the preview is behind authentication and the
    connected Vercel token cannot read the project, so I could not compare the served
    bytes with this commit. See §10.
@@ -273,10 +287,9 @@ Ordered by how much they bother me.
   projects for the authenticated scope (`list_projects` → `[]`) while `list_teams`
   is refused with "Access denied … token may not have the required permissions".
   So I cannot read the deployment's recorded commit SHA or its file listing.
-- **Conclusion:** deployment ↔ commit correspondence for `9e974df` is reported as
-  *deployed* by Vercel's own check, and CI is green on `72b8acb`. I have **not**
-  independently confirmed that the served preview contains the W12.5 changes, and I
-  am not going to assert it. To close this, either connect Vercel with a token scoped
+- **Conclusion:** the branch is reported *deployed* by Vercel's own check, and CI is
+  green on the head commit. I have **not** independently confirmed that the served
+  preview contains the W12.5 changes, and I am not going to assert it. To close this, either connect Vercel with a token scoped
   to the `jdc-3390` project / `uddieee-chhabra` team, or turn off preview protection
   for one verification request.
 
@@ -290,7 +303,7 @@ src/w11/FocusFrame.jsx          explicit choice beats scroll
 src/w12/Precision.jsx           Awakening field, Discovery evidence
 src/w12/precision.css           field, evidence sheet, phone compositions, header ground
 src/w12/actMotion.js            field clip + fragments on the existing clock
-tests/w12-5.spec.js             19 new contracts
+tests/w12-5.spec.js             22 new contracts
 scripts/capture-w12-5.mjs       evidence capture (npm run evidence:w12-5)
 artifacts/w12-5/                53 rendered frames + report.json
 docs/reviews/W12-5-AUDIT.md     30-point audit
