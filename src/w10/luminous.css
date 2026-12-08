@@ -2715,3 +2715,22 @@ code {
     padding-bottom: 0;
   }
 }
+
+/* ---------------------------------------------------------------------
+   W12.5 · Phone-scale product evidence. A desktop frame cropped to a phone
+   column shows a quarter of a window and proves nothing; at these widths the
+   plate is shown whole, letterboxed on its own ground, with the Expand
+   control available for the full-resolution read.
+   --------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .lp-win-viewport {
+    aspect-ratio: auto;
+  }
+  .lp-win-img {
+    height: auto;
+    object-fit: contain;
+  }
+  .lp-stage-frame {
+    margin-top: 16px;
+  }
+}

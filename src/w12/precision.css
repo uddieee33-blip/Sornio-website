@@ -234,6 +234,9 @@ body:has(.sp) {
   position: relative;
   display: grid;
   isolation: isolate;
+  /* Passing passages sit slightly out of the column while they fade; clip
+     them here rather than letting the document grow a horizontal scroll. */
+  overflow-x: clip;
 }
 
 .sp-stage {
@@ -964,18 +967,27 @@ body:has(.sp) {
     z-index: 0;
   }
 
+  /* Only the opening frame owns a full screen. Awakening and Exploration
+     follow it as ordinary editorial blocks, so a short passage does not
+     leave a blank screen of nothing beneath it. */
   .sp-passage {
+    min-height: auto;
     justify-content: flex-end;
+    padding-top: var(--s7);
     padding-bottom: max(var(--s4), 5svh);
   }
 
   .sp-passage--arrival {
+    min-height: 100svh;
     justify-content: flex-end;
+    padding-top: calc(var(--header) + var(--s3));
   }
 
   .sp-title {
-    font-size: min(calc((100vw - 2 * var(--gutter)) / 4.3), 13svh, 190px);
-    line-height: 0.92;
+    /* "possibilities." is ~5.85em wide at this tracking, so the measure is
+       divided by 5.95 to leave a little optical slack on phones. */
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 5.95), 12svh, 170px);
+    line-height: 0.94;
   }
 
   .sp-title em {
@@ -983,8 +995,11 @@ body:has(.sp) {
   }
 
   .sp-frame {
-    /* 0.8 × the height must stay inside the viewport width. */
-    height: min(52svh, 108vw);
+    /* The object's frame is a portrait 4:5 box, so its width is 0.8 × its
+       height. At 390 px the earlier cap let it grow past the gutter on both
+       sides; tying the height to the width keeps it inside the column. */
+    height: min(52svh, 107.5vw, 88vh);
+    width: min(100%, 86vw * 0.8);
     margin-top: 0;
   }
 
@@ -994,8 +1009,52 @@ body:has(.sp) {
     justify-content: flex-end;
   }
 
+  /* The inscribed field keeps a horizontal hold on narrow screens: it is one
+     word, so it can run close to full measure while the body type stays in a
+     single readable column beneath it. */
+  .sp-field {
+    gap: 0.24em;
+  }
+
+  .sp-field__lead {
+    font-size: clamp(23px, 6.6vw, 34px);
+    max-width: 18ch;
+  }
+
+  .sp-field__word {
+    /* "considered." is ~5.25em wide; fit the measure rather than the viewport. */
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 5.4), 13svh, 150px);
+    margin-left: -0.03em;
+    letter-spacing: -0.04em;
+  }
+
+  .sp-fragments {
+    margin-top: clamp(14px, 3vw, 22px);
+    gap: 0.55em 0.9em;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    justify-content: flex-start;
+  }
+
+  .sp-fragment + .sp-fragment::before {
+    margin-right: 0.9em;
+  }
+
+  .sp-field__note {
+    font-size: 16.5px;
+    max-width: 32ch;
+  }
+
   .sp-passage__column {
     width: 100%;
+  }
+
+  /* On phones the closing chapters are set as one continuous editorial
+     column from Discovery onward: heading, evidence, then the mark last.
+     Each block used to centre itself in a 100svh passage, which left dead
+     screens of nothing between short blocks; in flow they read as a page. */
+  .sp-discovery {
+    padding: var(--s7) 0 var(--s6);
   }
 
   .sp-possibility {
@@ -1007,6 +1066,13 @@ body:has(.sp) {
     height: auto;
     padding: var(--s7) 0 var(--s5);
     overflow: visible;
+    gap: var(--s6);
+  }
+
+  /* Discovery follows the plan in the same column, so it needs less air
+     above than it does after a full sticky frame. */
+  .sp-discovery {
+    padding-top: 0;
   }
 
   /* On phones the plan is a quiet closing note, not a full-screen gap. */
