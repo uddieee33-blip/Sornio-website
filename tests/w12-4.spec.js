@@ -90,8 +90,16 @@ test.describe('W12.4 cinematic act', () => {
     const back = await settledActState(page, 'reverse');
     expect(Math.abs(back.progress - samples[1].progress)).toBeLessThan(0.12);
 
-    await scrollTo(page, 0, 1400);
-    expect((await actState(page)).progress).toBeLessThan(0.15);
+    // Back to the top. Same rule as the forward samples: poll for the scene to
+    // converge rather than assuming a settle time, otherwise the assertion
+    // measures how quickly the machine ran the easing, not what it eased to.
+    await scrollTo(page, 0, 200);
+    await expect
+      .poll(async () => (await actState(page)).progress, {
+        timeout: 6000,
+        message: 'returning to the top restores the opening frame',
+      })
+      .toBeLessThan(0.15);
   });
 
   test('passages hand over cleanly and never stack two headlines at once', async ({ page }) => {

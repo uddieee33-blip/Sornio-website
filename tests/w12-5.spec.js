@@ -214,6 +214,39 @@ test.describe('W12.5 responsive integrity', () => {
     expect(detail).toBe('none');
   });
 
+  test('the phone tab rail says it continues, and follows the chosen tab', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('/');
+    const wrap = page.locator('.lp-tabs-wrap');
+    await wrap.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+
+    // Six workspace tabs need ~479 px in a ~292 px column at 320 px. The rail
+    // scrolled before this pass, but nothing on screen said so: the fourth tab
+    // was cut mid-word with no fade, so the page looked like it ended there.
+    expect(await wrap.evaluate((el) => el.scrollWidth > el.clientWidth + 1)).toBe(true);
+    expect(await wrap.evaluate((el) => getComputedStyle(el).maskImage ?? getComputedStyle(el).webkitMaskImage))
+      .toContain('gradient');
+
+    // Choosing a tab that starts off-screen must bring it into view, without
+    // scrolling the page away from the plate it belongs to.
+    const y = await page.evaluate(() => window.scrollY);
+    await page.locator('.lp-tab').last().click();
+    await page.waitForTimeout(700);
+    const state = await page.evaluate(() => {
+      const w = document.querySelector('.lp-tabs-wrap');
+      const tab = document.querySelector('.lp-tab.is-active').getBoundingClientRect();
+      const box = w.getBoundingClientRect();
+      return {
+        inView: tab.left >= box.left - 1 && tab.right <= box.right + 1,
+        scrolled: w.scrollLeft > 0,
+      };
+    });
+    expect(state.scrolled).toBe(true);
+    expect(state.inView).toBe(true);
+    expect(Math.abs((await page.evaluate(() => window.scrollY)) - y)).toBeLessThan(400);
+  });
+
   test('product plates are shown whole on phones instead of cropped', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/product');

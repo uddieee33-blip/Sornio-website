@@ -18,6 +18,7 @@ export function ProductShowcase({ reducedMotion = false, onNavigate }) {
   const metaRef = useRef(null);
   const expandBtnRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const tabsWrapRef = useRef(null);
 
   const screen = PRODUCT_SCREENS[activeIndex];
 
@@ -93,6 +94,48 @@ export function ProductShowcase({ reducedMotion = false, onNavigate }) {
     setZoomed(false);
   };
 
+  // Marks which edges of the phone tab rail continue past the viewport, so the
+  // fade only appears where there is more to scroll to.
+  useEffect(() => {
+    const wrap = tabsWrapRef.current;
+    if (!wrap) return undefined;
+    const sync = () => {
+      const max = wrap.scrollWidth - wrap.clientWidth;
+      wrap.classList.toggle('is-scrolled', wrap.scrollLeft > 4);
+      wrap.classList.toggle('is-at-end', max <= 4 || wrap.scrollLeft >= max - 4);
+    };
+    sync();
+    wrap.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    return () => {
+      wrap.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, []);
+
+  /**
+   * Keeps the chosen tab inside the scrolling rail.
+   *
+   * On phones the six tabs do not fit; a visitor can pick 'Finance & GST' only
+   * after scrolling it into view, but a swipe that lands half-way leaves the
+   * active tab off-screen and the plate below seemingly unrelated to anything
+   * selected. This scrolls the rail only — never the page — and does nothing
+   * when the tabs already fit, so desktop is untouched.
+   */
+  const keepTabVisible = (event) => {
+    const tab = event.currentTarget;
+    const wrap = tab.closest('.lp-tabs-wrap');
+    if (!wrap || wrap.scrollWidth <= wrap.clientWidth + 1) return;
+    const tabBox = tab.getBoundingClientRect();
+    const wrapBox = wrap.getBoundingClientRect();
+    const edge = 16;
+    if (tabBox.left < wrapBox.left + edge) {
+      wrap.scrollTo({ left: wrap.scrollLeft + (tabBox.left - wrapBox.left) - edge, behavior: reducedMotion ? 'auto' : 'smooth' });
+    } else if (tabBox.right > wrapBox.right - edge) {
+      wrap.scrollTo({ left: wrap.scrollLeft + (tabBox.right - wrapBox.right) + edge, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  };
+
   return (
     <section className="lp-showcase" id="product" aria-labelledby="lp-product-heading">
       <div className="lp-wrap">
@@ -116,7 +159,7 @@ export function ProductShowcase({ reducedMotion = false, onNavigate }) {
         </div>
 
         {/* Workspace tabs — horizontal scrollable rail on mobile, calm single line on desktop */}
-        <div className="lp-tabs-wrap" data-lp-reveal data-lp-delay="0.06">
+        <div className="lp-tabs-wrap" ref={tabsWrapRef} data-lp-reveal data-lp-delay="0.06">
           <div className="lp-tabs" role="tablist" aria-label="Sornio desktop workspaces">
             {PRODUCT_SCREENS.map((item, index) => (
               <button
@@ -127,7 +170,10 @@ export function ProductShowcase({ reducedMotion = false, onNavigate }) {
                 aria-selected={activeIndex === index}
                 aria-controls="lp-showcase-panel"
                 className={`lp-tab ${activeIndex === index ? 'is-active' : ''}`}
-                onClick={() => selectScreen(index)}
+                onClick={(event) => {
+                  selectScreen(index);
+                  keepTabVisible(event);
+                }}
               >
                 <span className="lp-tab__full">{item.label}</span>
                 <span className="lp-tab__short">{item.shortLabel}</span>

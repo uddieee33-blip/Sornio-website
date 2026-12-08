@@ -2872,3 +2872,50 @@ code {
     border-color: rgba(63, 214, 196, 0.45);
   }
 }
+
+/* W12.5 — the product rail must say that it continues.
+   At 320 px the six workspace tabs need ~479 px inside a ~292 px column.
+   The rail already scrolled, but nothing on screen said so: "Stock" was cut
+   mid-word at the right edge with no fade and no hint. A soft edge mask marks
+   the truncation, and the short labels are used so fewer words are clipped. */
+@media (max-width: 760px) {
+  .lp-tabs-wrap {
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  /* The fade marks a truncated edge; it is only drawn on an edge that has more
+     content behind it, so the first tab is never faded at rest. */
+  .lp-tabs-wrap.is-scrolled {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px);
+    mask-image: linear-gradient(to right, transparent 0, #000 22px);
+  }
+
+  .lp-tabs-wrap:not(.is-at-end) {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), transparent 100%);
+  }
+
+  .lp-tabs-wrap.is-scrolled:not(.is-at-end) {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 34px), transparent 100%);
+  }
+
+  .lp-tabs-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lp-tab {
+    scroll-snap-align: center;
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+
+  .lp-tab__full {
+    display: none;
+  }
+
+  .lp-tab__short {
+    display: inline;
+  }
+}
