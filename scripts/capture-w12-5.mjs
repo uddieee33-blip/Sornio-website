@@ -104,7 +104,7 @@ const overflowProbe = () => {
   report.typography = await page.evaluate(async () => {
     const families = Array.from(document.fonts).map((f) => `${f.family} · ${f.weight} · ${f.style}`);
     const loaded = [];
-    for (const spec of ['300 64px "Newsreader Variable"', 'italic 300 64px "Newsreader Variable"', '400 17px "Instrument Sans Variable"', '500 15px "Schibsted Grotesk Variable"']) {
+    for (const spec of ['300 64px "Newsreader Variable"', 'italic 300 64px "Newsreader Variable"', '400 17px "Instrument Sans Variable"']) {
       loaded.push({ spec, ok: document.fonts.check(spec) });
     }
     const familiesUsed = new Set();

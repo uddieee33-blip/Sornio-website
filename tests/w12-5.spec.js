@@ -73,6 +73,20 @@ test.describe('W12.5 editorial system', () => {
     }
   });
 
+  test('no public route declares a face it does not use', async ({ page }) => {
+    // A face declared on every page and used on none is the trap that hid the
+    // earlier --lp-sans defect: it made the typographic system look bigger
+    // than it was, and an unused declaration can rot into a missing woff2
+    // without anything failing. On the public routes the only declared faces
+    // should be the ones the design actually sets.
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const declared = await page.evaluate(() => [...new Set([...document.fonts].map((f) => f.family))]);
+    expect(declared.sort()).toEqual(
+      ['Archivo Variable', 'IBM Plex Mono', 'Instrument Sans Variable', 'Newsreader Fallback', 'Newsreader Variable'].sort(),
+    );
+  });
+
   test('no interface text is set in a family that never loads', async ({ page }) => {
     // Schibsted Grotesk is declared but its woff2 is not in the built bundle,
     // so any label pointing at it silently fell back. Every face the page

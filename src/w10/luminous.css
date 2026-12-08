@@ -30,13 +30,11 @@
      Mono:    IBM Plex Mono (meaningful technical info only)
    ============================================================================ */
 
-@font-face {
-  font-family: 'Schibsted Grotesk Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 800;
-  src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2-variations');
-}
+/* W12.5: the Schibsted Grotesk face is no longer declared in the public
+   bundle. It stays declared in src/w09/foundations.css for the archived W09
+   prototypes, which reference it by name, but no public route uses it — and a
+   face declared on every route and never used is exactly the trap that hid the
+   earlier --lp-sans defect. */
 @font-face {
   font-family: 'Instrument Sans Variable';
   font-style: normal;
@@ -54,8 +52,8 @@
 /* W12.5: Newsreader joins the public typographic system as the editorial /
    display serif. It is already a licensed (OFL) dependency of the concept
    route, so no new family is introduced and no webfont is fetched from a
-   third-party host. Schibsted Grotesk stays the interface face, Instrument
-   Sans the body, Archivo the figures, Plex Mono the technical labels. */
+   third-party host. Newsreader is the voice, Instrument Sans the worker,
+   Archivo the figures, Plex Mono the technical labels. */
 @font-face {
   font-family: 'Newsreader Variable';
   font-style: normal;
@@ -87,35 +85,6 @@
   font-weight: 400;
   src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
 }
-/* W12.5: Newsreader joins the public typographic system as the editorial /
-   display serif. It is already a licensed (OFL) dependency of the concept
-   route, so no new family is introduced and no webfont is fetched from a
-   third-party host. Schibsted Grotesk stays the interface face, Instrument
-   Sans the body, Archivo the figures, Plex Mono the technical labels. */
-@font-face {
-  font-family: 'Newsreader Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url('@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2') format('woff2-variations');
-}
-@font-face {
-  font-family: 'Newsreader Variable';
-  font-style: italic;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url('@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2') format('woff2-variations');
-}
-/* Metric-matched fallback for the display serif while it loads. */
-@font-face {
-  font-family: 'Newsreader Fallback';
-  src: local('Georgia'), local('Times New Roman'), local('Liberation Serif'), local('Noto Serif'), local('DejaVu Serif');
-  size-adjust: 86%;
-  ascent-override: 85.47%;
-  descent-override: 30.81%;
-  line-gap-override: 0%;
-}
-
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;

@@ -2,7 +2,7 @@
   "baseURL": "http://127.0.0.1:4173",
   "browser": "158.0.8127.0",
   "method": "Headless Chromium with software WebGL (SwiftShader) against a production `vite preview` build. Every PNG is a real browser frame. Motion frames are fixed scroll positions, not frame-rate evidence. Perf figures are local lab measurements.",
-  "generatedAt": "2026-12-08T20:21:22.639Z",
+  "generatedAt": "2026-12-08T22:25:58.217Z",
   "build": "1.0.0",
   "typography": {
     "declared": [
@@ -50,7 +50,7 @@
     {
       "route": "/",
       "viewport": "390",
-      "height": 10895,
+      "height": 10897,
       "documentOverflow": 0,
       "outsideColumn": [],
       "errors": []
@@ -66,7 +66,7 @@
     {
       "route": "/product",
       "viewport": "390",
-      "height": 4293,
+      "height": 4264,
       "documentOverflow": 0,
       "outsideColumn": [],
       "errors": []
@@ -74,7 +74,7 @@
     {
       "route": "/reliability",
       "viewport": "1440",
-      "height": 7291,
+      "height": 7282,
       "documentOverflow": 0,
       "outsideColumn": [],
       "errors": []
@@ -567,13 +567,13 @@
     {
       "label": "home-desktop",
       "route": "/",
-      "lcp": 480,
+      "lcp": 464,
       "cls": 0.0059,
       "longTasks": [
-        54
+        58
       ],
       "domContentLoaded": 35,
-      "transferredBytes": 887969,
+      "transferredBytes": 888384,
       "heapMB": 9.5,
       "scrollLongTasks": [],
       "topState": {
@@ -584,13 +584,15 @@
     {
       "label": "home-mobile",
       "route": "/",
-      "lcp": 444,
-      "cls": 0,
+      "lcp": 440,
+      "cls": 0.0095,
       "longTasks": [],
-      "domContentLoaded": 33,
-      "transferredBytes": 1198797,
+      "domContentLoaded": 30,
+      "transferredBytes": 1152160,
       "heapMB": 9.5,
-      "scrollLongTasks": [],
+      "scrollLongTasks": [
+        57
+      ],
       "topState": {
         "y": 0,
         "act": null
@@ -599,14 +601,14 @@
     {
       "label": "act-desktop",
       "route": "/w12/a",
-      "lcp": 456,
-      "cls": 0.008,
+      "lcp": 5752,
+      "cls": 0.0086,
       "longTasks": [
-        718
+        920
       ],
       "domContentLoaded": 32,
-      "transferredBytes": 592990,
-      "heapMB": 10.1,
+      "transferredBytes": 592998,
+      "heapMB": 9.5,
       "scrollLongTasks": [],
       "topState": {
         "y": 0,
@@ -619,11 +621,11 @@
       "lcp": 432,
       "cls": 0.0095,
       "longTasks": [
-        790
+        816
       ],
-      "domContentLoaded": 33,
-      "transferredBytes": 581808,
-      "heapMB": 10.7,
+      "domContentLoaded": 35,
+      "transferredBytes": 581816,
+      "heapMB": 10.1,
       "scrollLongTasks": [],
       "topState": {
         "y": 0,
@@ -634,7 +636,7 @@
   "errors": [],
   "keyboard": [
     "a:Skip to content",
-    "a:Sornio — concept review",
+    "a:Sornio · concept review",
     "a:Approach",
     "a:Product",
     "a:Contact",
@@ -642,14 +644,14 @@
     "a:See what we’re building",
     "a:See all eight work areas",
     "a:About Sornio",
-    "a:Sornio — concept review",
+    "a:Sornio · concept review",
     "a:About",
     "a:Contact",
     "a:Privacy",
     "a:Terms",
     "body",
     "a:Skip to content",
-    "a:Sornio — concept review",
+    "a:Sornio · concept review",
     "a:Approach"
   ],
   "links": {
