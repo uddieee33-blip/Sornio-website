@@ -1,29 +1,58 @@
-@import '@fontsource-variable/instrument-sans';
-@import '@fontsource-variable/newsreader';
+/*
+ * W12.3 — Sculptural Precision.
+ * Two families only: Newsreader (display, optical size 72) and Instrument Sans
+ * (text and interface). Fontsource registers them as "… Variable"; the W12.1/2
+ * stylesheet asked for the unsuffixed names, so neither ever loaded.
+ */
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
 
 body:has(.sp) {
   margin: 0;
+  background: #0d0c0b;
 }
 
 .sp {
-  --surface: #111110;
-  --surface-2: #171716;
-  --text: #f0eee8;
-  --muted: #b8b6af;
-  --faint: #8f8d87;
-  --line: #ffffff30;
-  --brass: #c9a86a;
-  background:
-    radial-gradient(58vw 42vw at 76% 34%, #ffffff10, transparent 62%),
-    radial-gradient(38vw 30vw at 12% 8%, #c9a86a0d, transparent 60%),
-    var(--surface);
-  color: var(--text);
-  font-family: 'Instrument Sans', system-ui, sans-serif;
+  /* Colour: warm obsidian, one value step for depth, warm ivory ink. */
+  --bg: #0d0c0b;
+  --bg-raised: #151412;
+  --ink: #ece8e0;
+  --ink-2: #b1ada4;
+  --ink-3: #8c887f;
+  --line: rgb(236 232 224 / 0.13);
+  --accent: #b79c6c;
+
+  /* Type */
+  --display: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --text: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+
+  /* Space: one 8-based scale and one gutter. */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 64px;
+  --s7: 96px;
+  --s8: 144px;
+  --gutter: clamp(20px, 5.5vw, 88px);
+  --header: clamp(68px, 7.2vw, 92px);
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
   font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
-.sp * {
+.sp *,
+.sp *::before,
+.sp *::after {
   box-sizing: border-box;
 }
 
@@ -33,8 +62,8 @@ body:has(.sp) {
 }
 
 .sp a:focus-visible {
-  outline: 2px solid #e9e1d3;
-  outline-offset: 5px;
+  outline: 1.5px solid var(--ink);
+  outline-offset: 6px;
   border-radius: 2px;
 }
 
@@ -45,8 +74,8 @@ body:has(.sp) {
   left: 12px;
   min-height: 44px;
   padding: 12px 16px;
-  background: #f0eee8;
-  color: #111110 !important;
+  background: var(--ink);
+  color: var(--bg) !important;
   transform: translateY(-160%);
 }
 
@@ -54,135 +83,103 @@ body:has(.sp) {
   transform: none;
 }
 
+/* ---------- Header ---------- */
+
 .sp-header {
-  height: 92px;
-  padding: 0 6vw;
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  height: var(--header);
+  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  position: relative;
-  z-index: 3;
 }
 
 .sp-logo {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
   min-height: 44px;
-  font-size: 25px;
-  letter-spacing: -0.07em;
-  font-weight: 700;
-  line-height: 1;
 }
 
-.sp-logo svg {
-  width: 31px;
-  height: 31px;
-  flex: 0 0 auto;
-}
-
-.sp-header-note,
-.sp-label,
-.sp-overline,
-.sp-hero-meta,
-.sp-section-label {
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  line-height: 1.5;
-}
-
-.sp-header-note {
-  color: var(--muted);
+.sp-lockup {
+  display: block;
+  height: 24px;
+  width: auto;
 }
 
 .sp-nav {
+  display: flex;
+  gap: clamp(20px, 2.6vw, 40px);
+}
+
+.sp-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 13px;
-  line-height: 1.4;
-  border-bottom: 1px solid #a19c92;
-  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
+  transition: color 0.3s ease;
 }
+
+.sp-nav a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Hero: object and inscription ---------- */
 
 .sp-hero {
-  min-height: calc(100svh - 92px);
-  padding: 4vw 6vw 104px;
-  display: flex;
-  align-items: center;
   position: relative;
-  overflow: hidden;
+  min-height: max(100svh, 620px);
+  padding: var(--header) var(--gutter) var(--s5);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  isolation: isolate;
 }
 
+/* A soft pool of light behind the object and a barely-there floor. */
+.sp-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 46% at 50% 38%, rgb(255 246 230 / 0.075), transparent 72%),
+    radial-gradient(60% 22% at 50% 66%, rgb(255 246 230 / 0.028), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.22));
+}
+
+/* Fine grain prevents banding in the gradients and keeps the dark surface from feeling digital. */
 .sp-hero::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: -1;
   pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 42%, transparent 58%, #00000038 100%);
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.sp-copy {
+.sp-stage {
   position: relative;
-  z-index: 2;
-  width: 47%;
-  max-width: 660px;
-  padding-top: 1vh;
-}
-
-.sp-label,
-.sp-overline {
-  color: var(--muted);
-  margin: 0 0 34px;
-}
-
-.sp h1 {
-  font-size: clamp(64px, 7.55vw, 118px);
-  font-weight: 540;
-  letter-spacing: -0.064em;
-  line-height: 0.97;
-  margin: 0;
-  text-wrap: balance;
-}
-
-.sp h1 span {
-  display: block;
-}
-
-.sp h1 em {
-  font-family: 'Newsreader', Georgia, serif;
-  font-style: italic;
-  font-weight: 420;
-  letter-spacing: -0.045em;
-}
-
-.sp-lede {
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--muted);
-  max-width: 340px;
-  margin: 34px 0 8px;
-}
-
-.sp-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  border-bottom: 1px solid #aaa69e;
-  font-size: 14px;
-  line-height: 1.4;
-  padding: 12px 0;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: var(--s2);
 }
 
 .sp-sculpture {
-  position: absolute;
-  right: 1.5%;
-  top: 5%;
-  width: 54%;
-  height: 80%;
+  position: relative;
+  height: 100%;
+  max-height: 760px;
+  aspect-ratio: 4 / 5;
   pointer-events: none;
-  z-index: 1;
+  /* Let the soft contact shadow sit just behind the inscription. */
+  margin-bottom: calc(var(--s3) * -1);
 }
 
 .sp-sculpture canvas,
@@ -195,12 +192,13 @@ body:has(.sp) {
 }
 
 .sp-fallback {
-  transition: opacity 0.35s ease;
+  object-fit: contain;
+  transition: opacity 0.2s linear 0.7s;
 }
 
 .sp-sculpture canvas {
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.7s ease;
 }
 
 .sp-sculpture--ready canvas {
@@ -211,296 +209,269 @@ body:has(.sp) {
   opacity: 0;
 }
 
-.sp-hero-meta {
-  position: absolute;
-  z-index: 2;
-  bottom: 34px;
-  left: 6vw;
-  right: 6vw;
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  color: var(--muted);
-}
-
-.sp-possibility {
-  position: relative;
-  overflow: hidden;
-  min-height: 92vh;
-  padding: 10vw 12vw;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 8%;
-  border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, transparent, #ffffff05 42%, transparent);
-}
-
-.sp-section-label {
-  display: flex;
-  gap: 20px;
-  color: var(--muted);
-}
-
-.sp-chapter {
+/* One line, sized to the measure: "Powering possibilities." ≈ 8.3em in Newsreader at -0.028em. */
+.sp-title {
   position: relative;
   z-index: 1;
-  max-width: 720px;
+  margin: 0 0 0 -0.045em;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: min(calc((100vw - 2 * var(--gutter)) / 8.35), 17.5svh, 210px);
+  line-height: 0.94;
+  letter-spacing: -0.028em;
+  white-space: nowrap;
+  font-kerning: normal;
+  font-feature-settings: 'kern', 'liga';
 }
 
-.sp h2 {
-  font-weight: 500;
-  font-size: clamp(52px, 6.7vw, 102px);
-  letter-spacing: -0.058em;
-  line-height: 1.02;
+.sp-title em {
+  font-style: italic;
+  font-weight: 320;
+  letter-spacing: -0.02em;
+}
+
+.sp-word {
+  display: inline-block;
+}
+
+.sp-caption {
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.sp-lede {
   margin: 0;
+  max-width: 30em;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.sp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.sp-arrow {
+  width: 20px;
+  height: 12px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sp-cta:hover .sp-arrow {
+  transform: translateX(5px);
+}
+
+/* ---------- Approach ---------- */
+
+.sp-approach {
+  padding: var(--s8) var(--gutter) var(--s8);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s3);
+  row-gap: var(--s6);
+}
+
+.sp-approach__title {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(44px, 5.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.026em;
   text-wrap: balance;
 }
 
-.sp h2 em {
-  font-family: 'Newsreader', Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.04em;
+.sp-approach__title em {
+  font-style: italic;
+  font-weight: 320;
 }
 
-.sp-chapter > p:not(.sp-overline) {
-  max-width: 420px;
-  color: var(--muted);
-  font-size: 17px;
-  line-height: 1.7;
-  margin: 36px 0 18px;
-}
-
-.sp-chapter small {
-  display: block;
-  color: var(--faint);
-  font-size: 12px;
-  line-height: 1.6;
-  margin-top: 18px;
-}
-
-.sp-form-notes {
+.sp-approach__body {
+  grid-column: 8 / span 5;
+  align-self: end;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 54px 0 0;
-  padding-top: 22px;
+  gap: var(--s6);
+}
+
+.sp-approach__body > p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.sp-product {
+  padding-top: var(--s3);
   border-top: 1px solid var(--line);
 }
 
-.sp-form-notes div {
-  min-width: 0;
-}
-
-.sp-form-notes dt {
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--faint);
-  margin-bottom: 8px;
-}
-
-.sp-form-notes dd {
-  margin: 0;
+.sp-product__label {
+  margin: 0 0 var(--s1);
   font-size: 14px;
-  line-height: 1.5;
-  color: var(--text);
+  color: var(--ink-3);
 }
 
-.sp-engraving {
-  position: absolute;
-  left: -10%;
-  bottom: -10%;
-  width: 48%;
-  height: 40%;
-  transform: rotate(-25deg);
-  opacity: 0.19;
-  pointer-events: none;
+.sp-product__text {
+  margin: 0 0 var(--s2);
+  font-size: 17px;
+  line-height: 1.55;
 }
 
-.sp-engraving i {
-  display: block;
-  height: 1px;
-  background: #b9ad99;
-  margin: 40px;
-  transform-origin: left center;
-}
+/* ---------- Footer ---------- */
 
 .sp-footer {
+  margin: 0 var(--gutter);
+  padding: var(--s5) 0;
   border-top: 1px solid var(--line);
-  padding: 50px 6vw;
   display: flex;
   align-items: center;
-  gap: 30px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
+  gap: var(--s4);
 }
 
-.sp-footer-name {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.07em;
-  color: var(--text) !important;
-  min-height: 44px;
+.sp-footer__mark {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
+}
+
+.sp-footer__mark .sp-lockup {
+  height: 20px;
+}
+
+.sp-footer__line {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-2);
 }
 
 .sp-footer nav {
-  display: flex;
-  gap: 24px;
   margin-left: auto;
-  flex-wrap: wrap;
+  display: flex;
+  gap: var(--s3);
 }
 
 .sp-footer nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 10px 0;
+  font-size: 14px;
+  color: var(--ink-2);
 }
 
-@media (max-width: 980px) {
-  .sp-hero {
-    padding: 4vw 5vw 96px;
+.sp-footer nav a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Tablet & portrait: the inscription breaks onto two lines ---------- */
+
+@media (max-width: 900px), (max-aspect-ratio: 4 / 5) {
+  .sp-title {
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 4.3), 14svh, 190px);
+    line-height: 0.92;
   }
 
-  .sp-copy {
-    width: 52%;
+  .sp-title em {
+    display: block;
   }
 
-  .sp-sculpture {
-    right: 0;
-    width: 56%;
+  .sp-approach__title {
+    grid-column: 1 / -1;
+  }
+
+  .sp-approach__body {
+    grid-column: 3 / -1;
   }
 }
 
-@media (max-width: 760px) {
-  /* Single-column chapter has no quiet corner for the engraving; it would sit
-     behind the specification list, so it is a desktop-only accent. */
-  .sp-engraving {
-    display: none;
-  }
+/* ---------- Mobile ---------- */
 
-  .sp-header {
-    height: 76px;
-    padding: 0 22px;
-  }
-
-  .sp-header-note {
-    display: none;
-  }
-
-  .sp-logo {
-    font-size: 23px;
-  }
-
-  .sp-logo svg {
-    width: 28px;
-    height: 28px;
+@media (max-width: 640px) {
+  .sp-lockup {
+    height: 21px;
   }
 
   .sp-nav {
-    font-size: 12px;
-  }
-
-  .sp-hero {
-    min-height: calc(100svh - 76px);
-    display: block;
-    padding: 42px 22px 96px;
-  }
-
-  .sp-copy {
-    width: 100%;
-    max-width: none;
-    padding-top: 0;
-  }
-
-  .sp h1 {
-    font-size: clamp(58px, 14.5vw, 88px);
-    line-height: 0.98;
-  }
-
-  .sp-label {
-    margin-bottom: 24px;
-  }
-
-  .sp-lede {
-    margin: 24px 0 6px;
-    font-size: 16px;
-    max-width: 320px;
-  }
-
-  .sp-sculpture {
-    width: 100%;
-    height: 36%;
-    right: 0;
-    top: auto;
-    bottom: 9%;
-  }
-
-  .sp-hero-meta {
-    left: 22px;
-    right: 22px;
-    bottom: 24px;
-    font-size: 11px;
-    letter-spacing: 0.11em;
-  }
-
-  .sp-possibility {
-    min-height: 0;
-    display: block;
-    padding: 84px 22px 110px;
-  }
-
-  .sp-section-label {
-    margin-bottom: 70px;
-  }
-
-  .sp h2 {
-    font-size: clamp(53px, 13vw, 88px);
-  }
-
-  .sp-form-notes {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 44px;
-  }
-
-  .sp-footer {
-    padding: 40px 22px;
-    align-items: flex-start;
-    flex-wrap: wrap;
     gap: 18px;
   }
 
-  .sp-footer nav {
-    width: 100%;
-    margin: 10px 0 0;
-    gap: 20px;
+  .sp-nav a {
+    font-size: 14px;
   }
-}
 
-@media (max-width: 360px) {
+  .sp-nav a:first-child {
+    display: none;
+  }
+
   .sp-hero {
-    min-height: 780px;
+    padding-bottom: var(--s4);
+    /* Short phones: keep the object substantial rather than letting it shrink to fit the fold. */
+    grid-template-rows: minmax(min(108vw, 470px), 1fr) auto auto;
   }
 
-  .sp h1 {
-    font-size: 55px;
+  .sp-caption {
+    margin-top: var(--s3);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s2);
   }
 
-  .sp-sculpture {
-    height: 33%;
+  .sp-lede {
+    font-size: 16px;
   }
 
-  .sp-nav {
-    font-size: 11px;
+  .sp-approach {
+    padding: var(--s7) var(--gutter);
+    row-gap: var(--s5);
+  }
+
+  .sp-approach__title {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  .sp-approach__body {
+    grid-column: 1 / -1;
+    gap: var(--s5);
+  }
+
+  .sp-approach__body > p {
+    font-size: 17px;
+  }
+
+  .sp-footer {
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s3);
+  }
+
+  .sp-footer nav {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s3);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sp-fallback,
-  .sp-sculpture canvas {
-    transition: none;
+  .sp *,
+  .sp *::before,
+  .sp *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

@@ -4,7 +4,7 @@ test('sculptural study has readable content and keeps product navigation', async
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/w12/a');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Built with\s*intention/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Powering\s+possibilities\.$/);
   await expect(page.getByText('Powering possibilities.', { exact: false }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Meet our first product' })).toHaveAttribute('href', '/product');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

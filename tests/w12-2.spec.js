@@ -5,7 +5,7 @@ test('W12.2 sculptural study mounts the tri-fin scene and keeps the brand promis
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/w12/a');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Built with\s*intention/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Powering\s+possibilities\.$/);
   await expect(page.getByText('Powering possibilities.', { exact: false }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Meet our first product' })).toHaveAttribute('href', '/product');
   await expect(page.getByTestId('sculpture').locator('canvas')).toBeAttached();
@@ -34,7 +34,7 @@ test('W12.2 reduced motion uses the static sculpture and never loads WebGL', asy
   await expect(page.locator('.sp-fallback')).toBeVisible();
   await expect(page.getByTestId('sculpture').locator('canvas')).toHaveCount(0);
   await expect(page.getByTestId('sculpture')).not.toHaveClass(/sp-sculpture--ready/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Built with\s*intention/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Powering\s+possibilities\.$/);
 });
 
 test('W12.2 static sculpture survives WebGL failure', async ({ page }) => {
