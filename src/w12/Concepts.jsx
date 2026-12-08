@@ -6,7 +6,7 @@ const choices = {
   b: { name: 'Powering Possibilities', index: '02', lead: 'Where ideas find momentum.', note: 'A study of distinct paths coming together and opening outward.' },
   c: { name: 'Editorial Modernism', index: '03', lead: 'Space to make more possible.', note: 'A typographic study in confidence, clarity and breathing room.' },
 };
-function Mark() { return <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 13h25l9 9H16zM7 26h25l9 9H16z" fill="currentColor"/></svg>; }
+function Mark() { return <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 7H40L44 15H20Z M4 20H28L32 28H8Z M16 33H40L44 41H20Z" fill="currentColor"/></svg>; }
 function Artwork({ id }) {
   if (id === 'a') return <div className="w12-structure" aria-hidden="true"><i/><i/><i/><span/></div>;
   if (id === 'b') return <svg className="w12-paths" viewBox="0 0 700 560" aria-hidden="true"><path d="M-80 478 C140 478 175 301 365 301 S570 144 780 144"/><path d="M-80 530 C162 530 196 345 377 345 S595 202 780 202"/><path d="M-80 426 C118 426 155 257 353 257 S547 86 780 86"/><path className="w12-paths__light" d="M-80 478 C140 478 175 301 365 301 S570 144 780 144"/></svg>;
