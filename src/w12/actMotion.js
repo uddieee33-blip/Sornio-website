@@ -292,7 +292,9 @@ export async function initActMotion(root, { reducedMotion = false } = {}) {
       };
     });
 
-    // Reveals below the act (product capture, company note) at every width.
+    // Reveals below the act (company note) at every width. The evidence
+    // plates are deliberately not gated: they are the page's proof, and proof
+    // should not wait for a scroll handler.
     gsap.utils.toArray('.sp-discovery [data-reveal]').forEach((el) => {
       gsap.fromTo(
         el,

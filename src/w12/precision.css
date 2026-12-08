@@ -1297,3 +1297,103 @@ body:has(.sp) {
     animation-delay: 0s !important;
   }
 }
+
+/* ---------- Discovery evidence: four real work areas ----------
+   The plate is the argument. Each capture keeps its window frame, its own
+   caption and one factual line from the registry; the group reads as an
+   evidence sheet, not as a marketing gallery. */
+
+.sp-evidence {
+  padding: 0 var(--gutter);
+  display: grid;
+  gap: var(--s5);
+}
+
+.sp-evidence__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s3);
+  align-items: end;
+  border-top: 1px solid var(--line);
+  padding-top: var(--s3);
+}
+
+.sp-evidence__head .sp-eyebrow {
+  grid-column: 1 / span 4;
+  margin: 0;
+}
+
+.sp-evidence__prov {
+  grid-column: 6 / -1;
+  margin: 0;
+  max-width: 54ch;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.sp-evidence__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5) var(--s4);
+}
+
+.sp-evidence__item figure {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.sp-evidence__frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0a1210;
+}
+
+.sp-evidence__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sp-evidence__item figcaption {
+  display: grid;
+  gap: 4px;
+}
+
+.sp-evidence__label {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.sp-evidence__line {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  max-width: 42ch;
+}
+
+.sp-evidence .sp-cta {
+  justify-self: start;
+}
+
+@media (max-width: 860px) {
+  .sp-evidence__head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s2);
+  }
+
+  .sp-evidence__head .sp-eyebrow,
+  .sp-evidence__prov {
+    grid-column: 1 / -1;
+  }
+
+  .sp-evidence__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+  }
+}

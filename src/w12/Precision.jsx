@@ -9,6 +9,7 @@ import {
   WORDMARK_PATH,
 } from './identity';
 import { initActMotion } from './actMotion';
+import { PRODUCT_SCREENS } from '../data/productMedia';
 import './precision.css';
 
 function Lockup({ className }) {
@@ -46,6 +47,41 @@ function DrawnSymbol() {
       ))}
     </svg>
   );
+}
+
+/* Four of the eight real work areas, chosen for the narrative rather than
+   for coverage: the counter, what the sale does to stock, how it settles, and
+   where the money lands. Copy is the registry's own, unedited. */
+const EVIDENCE = [
+  {
+    id: 'counter',
+    label: 'Billing counter',
+    line: 'Barcode or code in, exact total and tax split out.',
+    ...pick('counter'),
+  },
+  {
+    id: 'inventory',
+    label: 'Inventory',
+    line: 'The same save that posts the sale deducts the stock.',
+    ...pick('inventory'),
+  },
+  {
+    id: 'closing',
+    label: 'Payments & closing',
+    line: 'Cash, UPI, card and credit must reconcile to the paisa.',
+    ...pick('closing'),
+  },
+  {
+    id: 'finance',
+    label: 'Finance & GST',
+    line: 'Six encrypted journals, snapshotted at the time of sale.',
+    ...pick('finance'),
+  },
+];
+
+function pick(id) {
+  const screen = PRODUCT_SCREENS.find((item) => item.id === id);
+  return { src: screen.src, width: screen.width, height: screen.height, alt: screen.alt };
 }
 
 export default function Precision() {
@@ -250,19 +286,46 @@ export default function Precision() {
               <Arrow />
             </a>
           </div>
-          <figure className="sp-capture" data-reveal>
-            <img
-              src="/product/captures/overview-dark.webp"
-              width="1365"
-              height="1000"
-              alt="A capture of the Sornio for Windows workspace showing the day’s overview, using synthetic test data."
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              The Sornio workspace · Running desktop interface · Synthetic test data
-            </figcaption>
-          </figure>
+          {/* W12.5: the abstract promise becomes authentic evidence. Four real
+              work areas are shown as one plate each, with the verbatim
+              provenance line that the registry records, so a visitor can see
+              what exists without the site claiming more than it has. */}
+          <div className="sp-evidence">
+            <div className="sp-evidence__head">
+              <p className="sp-eyebrow">Running desktop interface</p>
+              <p className="sp-evidence__prov">
+                Captured from the desktop build at commit 67597096 with synthetic test data.
+                These are browser captures of the running application, not native Windows
+                screenshots, and not a released product.
+              </p>
+            </div>
+            <ul className="sp-evidence__grid">
+              {EVIDENCE.map((item, i) => (
+                <li key={item.id} className="sp-evidence__item" style={{ '--i': i }}>
+                  <figure>
+                    <div className="sp-evidence__frame">
+                      <img
+                        src={item.src}
+                        width={item.width}
+                        height={item.height}
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <figcaption>
+                      <span className="sp-evidence__label">{item.label}</span>
+                      <span className="sp-evidence__line">{item.line}</span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+            <a className="sp-cta" href="/product">
+              See all eight work areas
+              <Arrow />
+            </a>
+          </div>
           <div className="sp-company">
             <h3>The company behind it</h3>
             <p>

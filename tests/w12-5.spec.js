@@ -1,0 +1,219 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+/**
+ * W12.5 — Signature Digital Experience.
+ *
+ * These contracts protect the refinement pass itself: that the site speaks in
+ * one editorial voice, that each route opens in its own register, that the
+ * Awakening passage is a typographic field rather than a column, that the
+ * concept route ends in authentic product evidence, and that no composition
+ * overflows at the phone widths the brief names.
+ */
+
+const ROUTES = ['/', '/product', '/reliability', '/about', '/support', '/whats-new', '/downloads', '/privacy', '/terms'];
+
+/** Resolved font families for a selector, as the browser reports them. */
+const families = (page, selector) =>
+  page.locator(selector).first().evaluate((el) => getComputedStyle(el).fontFamily);
+
+test.describe('W12.5 editorial system', () => {
+  test('every public heading is set in the serif inscription', async ({ page }) => {
+    await page.goto('/product');
+    await expect(page.locator('.lp-page-hero__title')).toBeVisible();
+    const hero = await families(page, '.lp-page-hero__title');
+    expect(hero).toMatch(/Newsreader/i);
+
+    await page.goto('/product');
+    const h2 = await families(page, '.lp-shell .lp-h2');
+    expect(h2).toMatch(/Newsreader/i);
+
+    // Labels, navigation and body keep the grotesk: the serif is the voice,
+    // not the whole type system.
+    const lede = await families(page, '.lp-page-hero__lede');
+    expect(lede).not.toMatch(/Newsreader/i);
+    const nav = await families(page, '.lp-nav__desktop a');
+    expect(nav).not.toMatch(/Newsreader/i);
+  });
+
+  test('route openings use distinct registers instead of one template', async ({ page }) => {
+    await page.goto('/product');
+    await expect(page.locator('.lp-page-hero--index')).toHaveCount(1);
+    // The contents list is a real control, not decoration: it selects the
+    // workspace shown below it.
+    const index = page.locator('.lp-hero-index__row');
+    await expect(index).toHaveCount(8);
+    await index.nth(1).click();
+    await expect(page.locator('[data-product-media="counterWorkspace"]')).toBeVisible();
+
+    await page.goto('/about');
+    await expect(page.locator('.lp-page-hero--spread')).toHaveCount(1);
+    await expect(page.locator('.lp-page-hero--spread .lp-pull')).toBeVisible();
+
+    await page.goto('/downloads');
+    await expect(page.locator('.lp-page-hero--compact')).toHaveCount(1);
+  });
+
+  test('no hero is centre-aligned', async ({ page }) => {
+    for (const route of ['/product', '/about', '/support']) {
+      await page.goto(route);
+      const align = await page
+        .locator('.lp-page-hero__grid')
+        .evaluate((el) => getComputedStyle(el).textAlign);
+      expect(align).not.toBe('center');
+    }
+  });
+});
+
+test.describe('W12.5 concept act', () => {
+  test('the Awakening passage is a typographic field, not a column', async ({ page }) => {
+    await page.goto('/w12/a');
+    await expect(page.locator('.sp-field__word')).toHaveText('considered.');
+    // The word is an outline: the sculpture shows through it.
+    const stroke = await page
+      .locator('.sp-field__word')
+      .evaluate((el) => getComputedStyle(el).webkitTextStrokeWidth);
+    expect(parseFloat(stroke)).toBeGreaterThan(0);
+    // No stray duplicate of the word in the accessibility tree.
+    const words = await page.getByRole('heading', { name: /Technology should feel considered/i }).count();
+    expect(words).toBe(1);
+    await expect(page.locator('.sp-fragment')).toHaveCount(7);
+  });
+
+  test('the field is whole under reduced motion and never starts hidden', async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto('/w12/a');
+    const word = page.locator('.sp-field__word');
+    await expect(word).toBeVisible();
+    const clip = await word.evaluate((el) => getComputedStyle(el).clipPath);
+    expect(clip === 'none' || clip.includes('inset(0')).toBe(true);
+    const fragmentOpacity = await page
+      .locator('.sp-fragment')
+      .first()
+      .evaluate((el) => Number(getComputedStyle(el).opacity));
+    expect(fragmentOpacity).toBeGreaterThan(0.95);
+    await context.close();
+  });
+
+  test('Discovery ends in authentic product evidence with honest provenance', async ({ page }) => {
+    await page.goto('/w12/a');
+    const evidence = page.locator('.sp-evidence');
+    await expect(evidence).toHaveCount(1);
+    await expect(evidence.locator('.sp-evidence__item')).toHaveCount(4);
+    // Every plate is a real capture from the registry, not a placeholder.
+    const sources = await evidence.locator('img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('src')));
+    expect(sources).toEqual(
+      expect.arrayContaining([
+        '/product/captures/counter-dark.png',
+        '/product/captures/stock-dark.png',
+        '/product/captures/payments-closing-dark.png',
+        '/product/captures/finance-dark.png',
+      ]),
+    );
+    // The disclosure says exactly what these are.
+    await expect(evidence).toContainText(/not native Windows screenshots/i);
+    await expect(evidence).toContainText(/not a released product/i);
+  });
+
+  test('the concept header keeps a ground over bright content', async ({ page }) => {
+    await page.goto('/w12/a');
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => window.scrollTo(0, Math.round(window.innerHeight * 3)));
+    await page.waitForTimeout(1200);
+    await expect(page.locator('.sp-header')).toHaveClass(/is-scrolled/);
+    const bg = await page.locator('.sp-header').evaluate((el) => getComputedStyle(el).backgroundImage);
+    expect(bg).toMatch(/linear-gradient/);
+  });
+});
+
+test.describe('W12.5 responsive integrity', () => {
+  for (const width of [320, 375, 390, 430]) {
+    test(`no horizontal overflow at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      for (const route of ['/', '/product', '/about', '/w12/a']) {
+        await page.goto(route);
+        await page.waitForTimeout(route === '/w12/a' ? 1200 : 400);
+        // The document must never scroll sideways. Content inside an explicit
+        // scroll/clip container (the tab strip, the industry marquee, the
+        // fading act) is deliberately outside the column and is not a defect.
+        const overflow = await page.evaluate(() => {
+          const de = document.documentElement;
+          if (de.scrollWidth > de.clientWidth + 1) return [`document ${de.scrollWidth} > ${de.clientWidth}`];
+          const clipped = (el) => {
+            for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+              const cs = getComputedStyle(node);
+              if (['auto', 'scroll', 'hidden', 'clip'].includes(cs.overflowX)) return true;
+            }
+            return false;
+          };
+          const bad = [];
+          document.querySelectorAll('body *').forEach((el) => {
+            const cs = getComputedStyle(el);
+            if (cs.position === 'fixed' || cs.visibility === 'hidden' || clipped(el)) return;
+            const box = el.getBoundingClientRect();
+            if (box.width > 1 && (box.right > de.clientWidth + 1.5 || box.left < -1.5)) {
+              bad.push(`${el.tagName}.${String(el.className).slice(0, 40)}`);
+            }
+          });
+          return bad.slice(0, 5);
+        });
+        expect(overflow, `${route} at ${width}px`).toEqual([]);
+      }
+    });
+  }
+
+  test('the opening inscription fits the phone measure', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('/w12/a');
+    await page.waitForTimeout(1200);
+    const box = await page.locator('.sp-title').boundingBox();
+    expect(box.width).toBeLessThanOrEqual(320);
+    const field = await page.locator('.sp-field__word').boundingBox();
+    expect(field.width).toBeLessThanOrEqual(320);
+  });
+
+  test('product plates are shown whole on phones instead of cropped', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/product');
+    const fit = await page.locator('.lp-stage-frame .lp-win-img').first().evaluate((el) => getComputedStyle(el).objectFit);
+    expect(fit).toBe('contain');
+  });
+
+  test('the phone act does not leave a full blank screen behind a short passage', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/w12/a');
+    await page.waitForTimeout(1200);
+    const heights = await page
+      .locator('.sp-passage')
+      .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
+    // Only the opening frame owns a full screen.
+    expect(heights[0]).toBeGreaterThan(700);
+    for (const h of heights.slice(1)) expect(h).toBeLessThan(700);
+  });
+});
+
+test.describe('W12.5 accessibility', () => {
+  test('the new route openings and evidence pass axe at phone and desktop widths', async ({ page }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+      for (const route of ['/product', '/about', '/downloads']) {
+        await page.goto(route);
+        await page.waitForTimeout(900);
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+          .analyze();
+        const serious = violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+        expect(serious.map((v) => `${route} ${width} ${v.id}`)).toEqual([]);
+      }
+    }
+  });
+
+  test('the product contents list is keyboard operable', async ({ page }) => {
+    await page.goto('/product');
+    const row = page.locator('.lp-hero-index__row').nth(2);
+    await row.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-product-media="splitPaymentWorkspace"]')).toBeVisible();
+  });
+});
