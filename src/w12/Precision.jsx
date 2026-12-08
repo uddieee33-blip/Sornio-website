@@ -8,6 +8,7 @@ import {
   SYMBOL_PATH,
   WORDMARK_PATH,
 } from './identity';
+import { initActMotion } from './actMotion';
 import './precision.css';
 
 function Lockup({ className }) {
@@ -31,6 +32,22 @@ function Arrow() {
   );
 }
 
+/* The five folded planes of the symbol, drawn from the identity geometry so the
+   path animation is the mark itself rather than an unrelated line drawing. */
+const SYMBOL_PLANES = SYMBOL_PATH.split(/(?=M)/).filter(Boolean);
+
+function DrawnSymbol() {
+  return (
+    <svg className="sp-drawn" viewBox="2 3 44 42" aria-hidden="true" focusable="false">
+      {SYMBOL_PLANES.map((d, i) => (
+        /* pathLength normalises the dash pattern so the outline can be drawn
+           with one shared value at any scale. */
+        <path key={d} d={d} data-plane={i} pathLength="1" />
+      ))}
+    </svg>
+  );
+}
+
 export default function Precision() {
   const root = useRef(null);
   const reduce = usePrefersReducedMotion();
@@ -40,47 +57,24 @@ export default function Precision() {
   }, []);
 
   useEffect(() => {
-    if (reduce) return undefined;
-    let context;
+    let dispose = () => {};
     let cancelled = false;
-    Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
-      .then(([{ gsap }, { ScrollTrigger }]) => {
-        if (cancelled) return;
-        gsap.registerPlugin(ScrollTrigger);
-        context = gsap.context(() => {
-          // Leaving the hero: the object recedes more slowly than the page and the
-          // inscription drifts up a touch, giving a quiet sense of depth.
-          const leave = { trigger: '.sp-hero', start: 'top top', end: 'bottom top', scrub: 0.8 };
-          gsap.fromTo(
-            '[data-stage]',
-            { yPercent: 0, opacity: 1 },
-            { yPercent: 14, opacity: 0.35, ease: 'none', scrollTrigger: leave },
-          );
-          gsap.to('[data-hero-title]', { yPercent: -12, ease: 'none', scrollTrigger: leave });
-
-          gsap.from('[data-reveal]', {
-            opacity: 0,
-            y: 30,
-            duration: 1.3,
-            stagger: 0.12,
-            ease: 'expo.out',
-            scrollTrigger: { trigger: '.sp-approach', start: 'top 78%', once: true },
-          });
-        }, root);
-      })
-      .catch(() => {});
+    initActMotion(root.current, { reducedMotion: reduce }).then((cleanup) => {
+      if (cancelled) cleanup();
+      else dispose = cleanup;
+    });
     return () => {
       cancelled = true;
-      context?.revert();
+      dispose();
     };
   }, [reduce]);
 
   return (
-    <div className="sp" ref={root}>
+    <div className="sp" ref={root} data-motion={reduce ? 'reduced' : 'full'}>
       <a className="sp-skip" href="#sp-content">
         Skip to content
       </a>
-      <header className="sp-header" data-fade>
+      <header className="sp-header">
         <a className="sp-logo" href="/w12" aria-label="Sornio — concept review">
           <Lockup className="sp-lockup" />
         </a>
@@ -90,50 +84,178 @@ export default function Precision() {
           <a href="/support">Contact</a>
         </nav>
       </header>
+
       <main id="sp-content">
-        <section className="sp-hero" aria-labelledby="sp-title">
-          <div className="sp-stage" data-stage>
-            <Sculpture reducedMotion={reduce} />
+        {/* Arrival → Awakening → Exploration: one sticky stage, three passages. */}
+        <section className="sp-act" aria-labelledby="sp-title">
+          <div className="sp-stage">
+            <div className="sp-frame" data-stage>
+              <Sculpture reducedMotion={reduce} />
+            </div>
           </div>
-          <h1 id="sp-title" className="sp-title" data-hero-title>
-            <span className="sp-word" data-word>
-              Powering
-            </span>{' '}
-            <em className="sp-word" data-word>
-              possibilities.
-            </em>
-          </h1>
-          <div className="sp-caption">
-            <p className="sp-lede" data-fade>
-              Sornio is a technology company building thoughtful tools for businesses of every kind.
+
+          <div className="sp-passages">
+            <article className="sp-passage sp-passage--arrival" data-passage="arrival">
+              <h1 id="sp-title" className="sp-title">
+                <span className="sp-word">Powering</span>{' '}
+                <em className="sp-word">possibilities.</em>
+              </h1>
+              <div className="sp-caption">
+                <p className="sp-lede" data-fade>
+                  Sornio is a technology company building thoughtful tools for businesses of every kind.
+                </p>
+                <a className="sp-cta" href="/product" data-fade>
+                  Meet our first product
+                  <Arrow />
+                </a>
+              </div>
+            </article>
+
+            <article className="sp-passage sp-passage--awakening" data-passage="awakening" aria-labelledby="sp-awakening-title">
+              <h2 id="sp-awakening-title" className="sp-lines">
+                <span className="sp-mask">
+                  <span>Technology</span>
+                </span>
+                <span className="sp-mask">
+                  <span>should feel</span>
+                </span>
+                <span className="sp-mask">
+                  <em>considered.</em>
+                </span>
+              </h2>
+              <p className="sp-passage__body">
+                We build the quiet parts of a business — the records, the totals, the small decisions that
+                hold a day together — and give them a shape that is easy to trust.
+              </p>
+            </article>
+
+            <article className="sp-passage sp-passage--exploration" data-passage="exploration" aria-labelledby="sp-exploration-title">
+              <div className="sp-passage__column">
+                <h2 id="sp-exploration-title" className="sp-passage__title">
+                  One form, <em>three materials.</em>
+                </h2>
+                <p className="sp-passage__body">
+                  Brushed titanium takes the light and gives it back slowly. Graphite ceramic keeps the
+                  shadow. A single inlay of champagne marks where the form begins.
+                </p>
+                <dl className="sp-materials">
+                  <div>
+                    <dt>Titanium</dt>
+                    <dd>Brushed, anisotropic, the sail of the form.</dd>
+                  </div>
+                  <div>
+                    <dt>Graphite ceramic</dt>
+                    <dd>Clear-coated, matte, holding the dark side.</dd>
+                  </div>
+                  <div>
+                    <dt>Champagne</dt>
+                    <dd>One machined line at the base. Nothing more.</dd>
+                  </div>
+                </dl>
+                <p className="sp-passage__aside">
+                  The same care goes into the software. Every figure on a Sornio screen can be traced back to
+                  the record that produced it.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        {/* Possibility: a pinned editorial composition. The object's base,
+            drawn in plan as concentric machining rings, sits behind a
+            horizontal narrative rail. */}
+        <section id="approach" className="sp-possibility" aria-labelledby="sp-possibility-title">
+          <div className="sp-possibility__sticky">
+            <div className="sp-possibility__head">
+              <DrawnSymbol />
+              <h2 id="sp-possibility-title" className="sp-possibility__title">
+                Made for the <em>work ahead.</em>
+              </h2>
+            </div>
+
+            <div className="sp-plan" aria-hidden="true" data-plan>
+              <svg viewBox="0 0 800 800" focusable="false">
+                {[92, 132, 168, 236, 268, 330, 372].map((r, i) => (
+                  <circle key={r} cx="400" cy="400" r={r} opacity={0.5 - i * 0.05} />
+                ))}
+                <path className="sp-plan__arc" d="M400 70a330 330 0 0 1 285.8 494.9" />
+                <path className="sp-plan__arc sp-plan__arc--light" d="M400 730a330 330 0 0 1-285.8-494.9" />
+                <g className="sp-plan__radials">
+                  {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+                    <line key={i} x1="400" y1="400" x2="400" y2="70" transform={`rotate(${i * 45} 400 400)`} />
+                  ))}
+                </g>
+              </svg>
+            </div>
+
+            <div className="sp-lane" data-lane>
+              <article className="sp-lane__item" data-statement>
+                <span className="sp-lane__index">01</span>
+                <h3>Every business begins with an idea.</h3>
+                <p>We build the technology that gives it room to grow — with the care a maker gives an object that has to last.</p>
+              </article>
+              <article className="sp-lane__item" data-statement>
+                <span className="sp-lane__index">02</span>
+                <h3>One place for the work that keeps it moving.</h3>
+                <p>Billing, stock, credit and the day’s records, kept together and kept legible, so the answer is always one screen away.</p>
+              </article>
+              <article className="sp-lane__item" data-statement>
+                <span className="sp-lane__index">03</span>
+                <h3>Considered in the details.</h3>
+                <p>Clear language, honest numbers, and interfaces that do not ask to be admired — only to be understood.</p>
+              </article>
+              <article className="sp-lane__item" data-statement>
+                <span className="sp-lane__index">04</span>
+                <h3>Built for many industries, not one.</h3>
+                <p>Retail is where the first product begins. Sornio’s wider work is a vision in development, and we say so plainly.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* Discovery: the product, then the company. */}
+        <section className="sp-discovery" aria-labelledby="sp-discovery-title">
+          <div className="sp-discovery__intro">
+            <p className="sp-eyebrow">Our first product</p>
+            <h2 id="sp-discovery-title" className="sp-discovery__title">
+              Sornio for Windows.
+            </h2>
+            <p className="sp-discovery__body">
+              A desktop workspace in development for businesses that run on the machine in front of them:
+              billing, stock, customer credit and closing, held in one encrypted place.
             </p>
-            <a className="sp-cta" href="/product" data-fade>
-              Meet our first product
+            <a className="sp-cta" href="/product">
+              See what we’re building
+              <Arrow />
+            </a>
+          </div>
+          <figure className="sp-capture" data-reveal>
+            <img
+              src="/product/captures/overview-dark.webp"
+              width="1365"
+              height="1000"
+              alt="A capture of the Sornio for Windows workspace showing the day’s overview, using synthetic test data."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              The Sornio workspace · Running desktop interface · Synthetic test data
+            </figcaption>
+          </figure>
+          <div className="sp-company">
+            <h3>The company behind it</h3>
+            <p>
+              Sornio is a technology company. The desktop workspace is the first of the tools we intend to
+              build — considered in its details and calm to use, whatever the work.
+            </p>
+            <a className="sp-cta" href="/about">
+              About Sornio
               <Arrow />
             </a>
           </div>
         </section>
-
-        <section id="approach" className="sp-approach" aria-labelledby="sp-approach-title">
-          <h2 id="sp-approach-title" className="sp-approach__title" data-reveal>
-            Made for the <em>work ahead.</em>
-          </h2>
-          <div className="sp-approach__body">
-            <p data-reveal>
-              Every business begins with an idea. We build technology that gives those ideas room to grow —
-              considered in its details and calm to use, whatever the work.
-            </p>
-            <div className="sp-product" data-reveal>
-              <p className="sp-product__label">Our first product</p>
-              <p className="sp-product__text">A Windows desktop application for businesses, now in development.</p>
-              <a className="sp-cta" href="/product">
-                See what we’re building
-                <Arrow />
-              </a>
-            </div>
-          </div>
-        </section>
       </main>
+
       <footer className="sp-footer">
         <a className="sp-footer__mark" href="/w12" aria-label="Sornio — concept review">
           <Lockup className="sp-lockup" />

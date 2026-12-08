@@ -18,13 +18,13 @@ export default function OperationsModel() {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
     camera.position.set(5.2, 4.5, 7.5); camera.lookAt(0, 0, 0);
-    scene.add(new THREE.HemisphereLight(0xd7e9e0, 0x17211c, 2));
+    scene.add(new THREE.HemisphereLight(0xe9e0d1, 0x18150f, 2));
     const key = new THREE.DirectionalLight(0xf4ead5, 3); key.position.set(3, 8, 5); scene.add(key);
-    const rim = new THREE.DirectionalLight(0x85b7a4, 2.5); rim.position.set(-6, 3, -4); scene.add(rim);
+    const rim = new THREE.DirectionalLight(0xcbb290, 2.5); rim.position.set(-6, 3, -4); scene.add(rim);
     const group = new THREE.Group(); scene.add(group);
-    const dark = new THREE.MeshStandardMaterial({ color: 0x32443a, metalness: .78, roughness: .29 });
-    const edge = new THREE.MeshStandardMaterial({ color: 0xb7c4b7, metalness: .85, roughness: .25 });
-    const inset = new THREE.MeshStandardMaterial({ color: 0x17211b, metalness: .5, roughness: .42 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x3a352d, metalness: .78, roughness: .29 });
+    const edge = new THREE.MeshStandardMaterial({ color: 0xc9bda8, metalness: .85, roughness: .25 });
+    const inset = new THREE.MeshStandardMaterial({ color: 0x191612, metalness: .5, roughness: .42 });
     const plates = [];
     for (let i = 0; i < 4; i++) {
       const layer = new THREE.Group(); layer.position.y = (i - 1.5) * .39;

@@ -1,15 +1,27 @@
 /* ============================================================================
-   SORNIO W10 — LUMINOUS PRECISION
-   Approved visual direction derived from W09 Concept A.
+   SORNIO — LUMINOUS PRECISION (W10), extending the W12.4 atmosphere
 
-   Locked core palette:
-     Ink:               #07090B
-     Surface:           #0B0E11
-     Secondary surface: #101418
-     Primary text:      #E9EFF4 (headlines #F4F8FB)
-     Secondary text:    #B7C2CC
-     Muted text:        #8F9BA6 (>= 6.7:1 contrast on #07090B / >= 5.7:1 on #101418)
-     Signature teal:    #3FD6C4 (ink on teal #04100E, ~11.8:1 contrast)
+   W12.4 brings the whole public site onto one atmosphere: the warm graphite
+   and champagne that W12.3 developed for the homepage, rather than a cool
+   slate field with a saturated teal accent. The structure, spacing and
+   typography of this stylesheet are unchanged; the palette tokens and the two
+   places that bypassed them (the accent button and focus rings) are the work.
+
+   Tokens:
+     Ink:               #0D0C0B  (warm obsidian, identical to /w12/a)
+     Surface:           #121110
+     Secondary surface: #181614
+     Tertiary:          #1F1C19
+     Headline:          #F2EEE6
+     Text:              #E6E1D8
+     Secondary text:    #B3AEA4
+     Muted text:        #8F8B82  (>= 5.4:1 on ink, >= 4.9:1 on the raised surface)
+     Accent (champagne): #C3A97C  (ink on accent #14100A, ~9.6:1)
+     Focus ring:        #E8D9B8  (3:1 against both ink and surface)
+   ============================================================================
+   Historical note: W10 was signed off with the cool palette below. W12.4
+   supersedes it for public routes by founder direction (unify the site with
+   the W12 atmosphere); the previous values remain in Git history.
 
    Locked typography (4 faces only — zero extras):
      Display: Schibsted Grotesk Variable
@@ -55,24 +67,26 @@
 }
 
 :root {
-  --lp-ink: #07090b;
-  --lp-surface: #0b0e11;
-  --lp-surface-2: #101418;
-  --lp-surface-3: #151b21;
-  --lp-line: rgba(233, 239, 244, 0.10);
-  --lp-line-2: rgba(233, 239, 244, 0.18);
-  --lp-line-strong: rgba(233, 239, 244, 0.28);
+  --lp-ink: #0d0c0b;
+  --lp-surface: #121110;
+  --lp-surface-2: #181614;
+  --lp-surface-3: #1f1c19;
+  --lp-line: rgba(236, 232, 224, 0.11);
+  --lp-line-2: rgba(236, 232, 224, 0.19);
+  --lp-line-strong: rgba(236, 232, 224, 0.3);
 
-  --lp-head: #f4f8fb;
-  --lp-text: #e9eff4;
-  --lp-text-soft: #b7c2cc;
-  --lp-text-mute: #929ea9;
+  --lp-head: #f2eee6;
+  --lp-text: #e6e1d8;
+  --lp-text-soft: #b3aea4;
+  --lp-text-mute: #8f8b82;
 
-  --lp-teal: #3fd6c4;
-  --lp-teal-bright: #66e7d8;
-  --lp-teal-deep: #14867a;
-  --lp-teal-ink: #04100e;
-  --lp-focus: #7fe6d8;
+  /* The accent keep its variable names (they are used throughout this file and
+     in a handful of inline styles) but is now Sornio's champagne. */
+  --lp-teal: #c3a97c;
+  --lp-teal-bright: #d8c39b;
+  --lp-teal-deep: #7d6a49;
+  --lp-teal-ink: #14100a;
+  --lp-focus: #e8d9b8;
 
   --lp-display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --lp-body: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -116,6 +130,26 @@ body {
 }
 
 .lp-shell main { flex: 1 0 auto; }
+
+/* Route entrance (W12.4). One shared, calm transition for every internal
+   navigation; the header and footer do not move. */
+.lp-page {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.lp-page main { flex: 1 0 auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-page { animation: lp-page-in 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@keyframes lp-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+.motion-reduced .lp-page { animation: none; }
 
 h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-weight: 500; }
 p { margin: 0; text-wrap: pretty; }
@@ -207,7 +241,7 @@ code {
   height: 6px;
   border-radius: 50%;
   background: var(--lp-teal);
-  box-shadow: 0 0 0 3px rgba(63, 214, 196, 0.18);
+  box-shadow: 0 0 0 3px rgba(195, 169, 124, 0.16);
   flex: none;
 }
 
@@ -265,15 +299,15 @@ code {
 .lp-btn--teal {
   background: var(--lp-teal);
   color: var(--lp-teal-ink);
-  box-shadow: 0 10px 28px -14px rgba(63, 214, 196, 0.72);
+  box-shadow: 0 10px 28px -14px rgba(195, 169, 124, 0.5);
 }
 .lp-btn--teal:hover { background: var(--lp-teal-bright); }
 
 .lp-btn--light {
   background: var(--lp-text);
-  color: #07090b;
+  color: var(--lp-ink);
 }
-.lp-btn--light:hover { background: #ffffff; }
+.lp-btn--light:hover { background: #faf7f1; }
 
 .lp-btn--full { width: 100%; }
 
@@ -288,7 +322,7 @@ code {
   border-bottom: 1px solid var(--lp-line-2);
   transition: color 0.22s ease, border-color 0.22s ease;
 }
-.lp-text-link:hover { color: var(--lp-teal); border-color: rgba(63, 214, 196, 0.5); }
+.lp-text-link:hover { color: var(--lp-teal); border-color: rgba(195, 169, 124, 0.5); }
 .lp-text-link svg { transition: transform 0.24s var(--lp-ease); }
 .lp-text-link:hover svg { transform: translateX(2px); }
 
@@ -618,7 +652,7 @@ code {
   background:
     linear-gradient(164deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 45%),
     var(--lp-surface);
-  box-shadow: 0 36px 80px -56px #000, inset 0 1px 0 rgba(233, 239, 244, 0.1);
+  box-shadow: 0 36px 80px -56px #000, inset 0 1px 0 rgba(236, 232, 224, 0.1);
 }
 
 .lp-plate__head,
@@ -704,7 +738,7 @@ code {
   flex: 1 1 0;
   min-width: 0;
   height: 44%;
-  background: rgba(233, 239, 244, 0.28);
+  background: rgba(236, 232, 224, 0.28);
   transition: height 0.55s var(--lp-ease-out), background-color 0.55s var(--lp-ease-out);
   transition-delay: calc(var(--i) * 5ms);
 }
@@ -872,7 +906,7 @@ code {
   cursor: pointer;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
-.lp-tab:hover { color: var(--lp-text); background: rgba(233, 239, 244, 0.025); }
+.lp-tab:hover { color: var(--lp-text); background: rgba(236, 232, 224, 0.025); }
 .lp-tab.is-active { color: var(--lp-head); }
 .lp-tab.is-active::after {
   content: '';
@@ -910,7 +944,7 @@ code {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(233, 239, 244, 0.18);
+  background: rgba(236, 232, 224, 0.18);
 }
 .lp-win-title {
   font-size: 12.5px;
@@ -970,12 +1004,12 @@ code {
 .lp-win-viewport.is-paper-inset {
   padding: clamp(20px, 4.5vw, 56px);
   background:
-    radial-gradient(60% 70% at 50% 50%, rgba(63, 214, 196, 0.06), transparent 72%),
-    #0b0e11;
+    radial-gradient(60% 70% at 50% 50%, rgba(195, 169, 124, 0.07), transparent 72%),
+    var(--lp-surface);
 }
 .lp-win-viewport.is-paper-inset .lp-win-img {
   border-radius: 6px;
-  border: 1px solid rgba(233, 239, 244, 0.20);
+  border: 1px solid rgba(236, 232, 224, 0.2);
   box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.85);
   max-height: 100%;
   width: 100%;
@@ -1150,7 +1184,7 @@ code {
   gap: 9px;
   transition: background-color 0.28s var(--lp-ease), border-color 0.28s var(--lp-ease);
 }
-.lp-flow__step-btn:hover { background: rgba(233, 239, 244, 0.025); border-color: var(--lp-line-2); }
+.lp-flow__step-btn:hover { background: rgba(236, 232, 224, 0.025); border-color: var(--lp-line-2); }
 .lp-flow__step.is-active .lp-flow__step-btn {
   background: var(--lp-surface);
   border-color: rgba(63, 214, 196, 0.42);
@@ -1326,7 +1360,7 @@ code {
 .lp-fv__bar-ghost {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgba(233, 239, 244, 0.14);
+  background: rgba(236, 232, 224, 0.14);
 }
 .lp-fv__bar-fill {
   position: absolute;
@@ -1345,7 +1379,7 @@ code {
 }
 .lp-fv__split-bar .is-cash { background: var(--lp-teal); }
 .lp-fv__split-bar .is-upi { background: #7da6bd; }
-.lp-fv__split-bar .is-credit { background: rgba(233, 239, 244, 0.36); }
+.lp-fv__split-bar .is-credit { background: rgba(236, 232, 224, 0.36); }
 
 .lp-fv__journal { display: grid; gap: 0; }
 .lp-fv__jrow {
@@ -2077,7 +2111,7 @@ code {
   font-size: 15px;
 }
 .lp-field-group input::placeholder { color: #7e8a95; }
-.lp-field-group input:focus { border-color: var(--lp-teal); outline: 2px solid rgba(63, 214, 196, 0.25); outline-offset: 0; }
+.lp-field-group input:focus { border-color: var(--lp-teal); outline: 2px solid rgba(232, 217, 184, 0.3); outline-offset: 0; }
 .lp-form__note { font-size: 13px; color: var(--lp-text-mute); line-height: 1.5; }
 
 .lp-form-status {

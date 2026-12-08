@@ -7,7 +7,7 @@ import { WORKED_BILL, formatPaise, formatRupees } from '../data/productCapabilit
  * Evolves W09 Concept A's approved ₹1,129.80 / 113-tick precision plate into
  * a machined, physically lit 3D instrument:
  *   - Chamfered dark anodized-aluminum transaction slab with recessed high-DPI face
- *   - 113 real extruded/instanced 3D scale bars (each = ₹10; every 10th lit in #3FD6C4)
+ *   - 113 real extruded/instanced 3D scale bars (each = ₹10; every 10th lit in champagne)
  *   - Two stacked architectural wafer plates underneath (Stock deduction & Financial ledger)
  *     that separate cleanly in Z-depth when switching to "Record layers" or scrolling
  *     past the hero — transforming one counter bill into a complete business record.
@@ -77,7 +77,7 @@ function paintBillFaceCanvas(canvas) {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle localized cool-teal ambient pool behind the figure & scale channel
+  // Subtle localized warm champagne ambient pool behind the figure & scale channel
   const glow = ctx.createRadialGradient(w * 0.52, h * 0.66, 20, w * 0.52, h * 0.66, w * 0.48);
   glow.addColorStop(0, 'rgba(63, 214, 196, 0.085)');
   glow.addColorStop(0.65, 'rgba(63, 214, 196, 0.02)');
@@ -86,16 +86,16 @@ function paintBillFaceCanvas(canvas) {
   ctx.fillRect(0, 0, w, h);
 
   // Crisp inner hairline border
-  ctx.strokeStyle = 'rgba(233, 239, 244, 0.20)';
+  ctx.strokeStyle = 'rgba(236, 232, 224, 0.20)';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(20, 20, w - 40, h - 40);
 
   // Top metallic catchline
   const topLine = ctx.createLinearGradient(20, 20, w - 20, 20);
-  topLine.addColorStop(0, 'rgba(233, 239, 244, 0.08)');
-  topLine.addColorStop(0.32, 'rgba(233, 239, 244, 0.34)');
+  topLine.addColorStop(0, 'rgba(236, 232, 224, 0.08)');
+  topLine.addColorStop(0.32, 'rgba(236, 232, 224, 0.34)');
   topLine.addColorStop(0.68, 'rgba(63, 214, 196, 0.38)');
-  topLine.addColorStop(1, 'rgba(233, 239, 244, 0.08)');
+  topLine.addColorStop(1, 'rgba(236, 232, 224, 0.08)');
   ctx.strokeStyle = topLine;
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -106,7 +106,7 @@ function paintBillFaceCanvas(canvas) {
   const padX = 96;
 
   // Header row: status dot + "Today's bill" and invoice number
-  ctx.fillStyle = '#3FD6C4';
+  ctx.fillStyle = '#C3A97C';
   ctx.beginPath();
   ctx.arc(padX + 8, 126, 7, 0, Math.PI * 2);
   ctx.fill();
@@ -123,7 +123,7 @@ function paintBillFaceCanvas(canvas) {
   ctx.fillText(WORKED_BILL.number, w - padX, 126);
 
   // Subtle rule below header
-  ctx.strokeStyle = 'rgba(233, 239, 244, 0.08)';
+  ctx.strokeStyle = 'rgba(236, 232, 224, 0.08)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(padX, 180);
@@ -135,7 +135,7 @@ function paintBillFaceCanvas(canvas) {
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
 
-  ctx.fillStyle = '#B7C2CC';
+  ctx.fillStyle = '#b3aea4';
   ctx.font = '400 102px "Schibsted Grotesk Variable", "Helvetica Neue", Arial, sans-serif';
   const curW = ctx.measureText('₹').width;
   ctx.fillText('₹', padX, baseLineY - 26);
@@ -147,7 +147,7 @@ function paintBillFaceCanvas(canvas) {
   ctx.fillText(intText, intX, baseLineY);
   const intW = ctx.measureText(intText).width;
 
-  ctx.fillStyle = '#B7C2CC';
+  ctx.fillStyle = '#b3aea4';
   ctx.font = '500 84px "Archivo Variable", "Helvetica Neue", Arial, sans-serif';
   ctx.fillText('.80', intX + intW + 12, baseLineY - 4);
 
@@ -156,7 +156,7 @@ function paintBillFaceCanvas(canvas) {
   ctx.fillStyle = '#8F9BA6';
   ctx.font = '400 24px "IBM Plex Mono", ui-monospace, monospace';
   ctx.fillText('3 ITEMS · 6 UNITS', w - padX, 290);
-  ctx.fillStyle = '#3FD6C4';
+  ctx.fillStyle = '#C3A97C';
   ctx.fillText('PAISE EXACT', w - padX, 332);
   ctx.fillStyle = '#9BA7B2';
   ctx.font = '400 23px "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif';
@@ -171,7 +171,7 @@ function paintBillFaceCanvas(canvas) {
   ctx.fillStyle = '#050709';
   ctx.fillRect(troughX, troughY, troughW, troughH);
 
-  ctx.strokeStyle = 'rgba(233, 239, 244, 0.14)';
+  ctx.strokeStyle = 'rgba(236, 232, 224, 0.14)';
   ctx.lineWidth = 2;
   ctx.strokeRect(troughX, troughY, troughW, troughH);
 
@@ -216,7 +216,7 @@ function paintSubPlateCanvas(canvas, kind) {
   ctx.lineWidth = 4;
   ctx.strokeRect(18, 18, w - 36, h - 36);
 
-  ctx.strokeStyle = kind === 'stock' ? 'rgba(63, 214, 196, 0.28)' : 'rgba(233, 239, 244, 0.16)';
+  ctx.strokeStyle = kind === 'stock' ? 'rgba(63, 214, 196, 0.28)' : 'rgba(236, 232, 224, 0.16)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(20, ledgeY);
@@ -228,7 +228,7 @@ function paintSubPlateCanvas(canvas, kind) {
 
   // Position key text along the bottom exposed lip so it reads effortlessly when layers cascade
   if (kind === 'stock') {
-    ctx.fillStyle = '#3FD6C4';
+    ctx.fillStyle = '#C3A97C';
     ctx.font = '500 28px "IBM Plex Mono", ui-monospace, monospace';
     ctx.textAlign = 'left';
     ctx.fillText('STOCK  ·', padX, 822);
@@ -237,12 +237,12 @@ function paintSubPlateCanvas(canvas, kind) {
     ctx.font = '500 34px "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif';
     ctx.fillText('Atta 5kg  18→16   ·   Tea 500g  14→13   ·   Milk 1L  24→21', padX + 158, 822);
 
-    ctx.fillStyle = '#3FD6C4';
+    ctx.fillStyle = '#C3A97C';
     ctx.font = '500 32px "IBM Plex Mono", ui-monospace, monospace';
     ctx.textAlign = 'right';
     ctx.fillText('−6 UNITS', w - padX, 822);
   } else {
-    ctx.fillStyle = '#B7C2CC';
+    ctx.fillStyle = '#b3aea4';
     ctx.font = '500 28px "IBM Plex Mono", ui-monospace, monospace';
     ctx.textAlign = 'left';
     ctx.fillText('LEDGER ·', padX, 822);
@@ -251,7 +251,7 @@ function paintSubPlateCanvas(canvas, kind) {
     ctx.font = '500 34px "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif';
     ctx.fillText('Cash ₹600.00   ·   UPI ₹329.80 (unverified)   ·   Credit ₹200', padX + 158, 822);
 
-    ctx.fillStyle = '#3FD6C4';
+    ctx.fillStyle = '#C3A97C';
     ctx.font = '500 32px "IBM Plex Mono", ui-monospace, monospace';
     ctx.textAlign = 'right';
     ctx.fillText('BALANCED', w - padX, 822);
@@ -270,9 +270,9 @@ function createStudioEnvironment(THREE, renderer) {
   topBox.lookAt(0, 0, 0);
   envScene.add(topBox);
 
-  // Subtle cool-teal side bounce strip
-  const tealBounceMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#3fd6c4').multiplyScalar(1.35) });
-  const sideStrip = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.4), tealBounceMat);
+  // Subtle warm champagne side bounce strip
+  const accentBounceMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#c3a97c').multiplyScalar(1.35) });
+  const sideStrip = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.4), accentBounceMat);
   sideStrip.position.set(6, 1.2, 3);
   sideStrip.lookAt(0, 0, 0);
   envScene.add(sideStrip);
@@ -288,7 +288,7 @@ function createStudioEnvironment(THREE, renderer) {
   sideStrip.geometry.dispose();
   rimStrip.geometry.dispose();
   softboxMat.dispose();
-  tealBounceMat.dispose();
+  accentBounceMat.dispose();
   rimMat.dispose();
   pmrem.dispose();
 
@@ -450,9 +450,9 @@ export function HeroTransactionStage({ reducedMotion = false }) {
         rimLight.position.set(5.2, 3.8, 2.2);
         scene.add(rimLight);
 
-        const tealRim = new THREE.DirectionalLight('#3fd6c4', 0.85);
-        tealRim.position.set(-3.2, -4.4, 2.4);
-        scene.add(tealRim);
+        const accentRim = new THREE.DirectionalLight('#c3a97c', 0.85);
+        accentRim.position.set(-3.2, -4.4, 2.4);
+        scene.add(accentRim);
 
         const assembly = new THREE.Group();
         scene.add(assembly);
@@ -575,7 +575,7 @@ export function HeroTransactionStage({ reducedMotion = false }) {
         // Crisp machined edge rim along top-left & front perimeter (reads like bead-blasted titanium)
         const edgeAccentGeo = new THREE.BoxGeometry(SLAB_W * 0.96, 0.012, 0.018);
         const edgeAccentMat = new THREE.MeshBasicMaterial({
-          color: '#3fd6c4',
+          color: '#c3a97c',
           transparent: true,
           opacity: 0.65,
         });
@@ -593,10 +593,10 @@ export function HeroTransactionStage({ reducedMotion = false }) {
           emissiveIntensity: 0.45,
         });
         const majorBarMat = new THREE.MeshStandardMaterial({
-          color: '#3fd6c4',
+          color: '#c3a97c',
           metalness: 0.12,
           roughness: 0.28,
-          emissive: new THREE.Color('#3fd6c4'),
+          emissive: new THREE.Color('#c3a97c'),
           emissiveIntensity: 0.85,
         });
 
@@ -679,7 +679,7 @@ export function HeroTransactionStage({ reducedMotion = false }) {
         const pinGeo = new THREE.CylinderGeometry(0.0065, 0.0065, 1, 6);
         pinGeo.rotateX(Math.PI / 2);
         const pinMat = new THREE.MeshBasicMaterial({
-          color: '#3fd6c4',
+          color: '#c3a97c',
           transparent: true,
           opacity: 0,
         });
@@ -878,7 +878,7 @@ export function HeroTransactionStage({ reducedMotion = false }) {
             mesh.lookAt(pinEnd.clone().applyMatrix4(assembly.matrixWorld));
           });
 
-          tealRim.intensity = 0.78 + currentLayer * 0.5;
+          accentRim.intensity = 0.78 + currentLayer * 0.5;
 
           renderer.render(scene, camera);
           updateHook();

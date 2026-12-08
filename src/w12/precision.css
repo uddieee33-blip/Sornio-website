@@ -1,20 +1,20 @@
 /*
- * W12.3 — Sculptural Precision.
- * Two families only: Newsreader (display, optical size 72) and Instrument Sans
- * (text and interface). Fontsource registers them as "… Variable"; the W12.1/2
- * stylesheet asked for the unsuffixed names, so neither ever loaded.
+ * W12.4 — Sculptural Precision, cinematic act.
+ *
+ * Two families only: Newsreader (display) and Instrument Sans (text/interface).
+ * Fontsource registers them as "… Variable"; the fallback faces below are
+ * metric-matched so the inscription never moves or clips while they load.
  */
 @import '@fontsource-variable/instrument-sans/wght.css';
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/newsreader/opsz-italic.css';
 
-/* Metric-matched fallback for the display face, so the hero neither moves nor
-   clips while Newsreader loads (or if it never does). Vertical metrics come from
-   Newsreader's hhea table (ascent 1470, descent 530, gap 0, 2000 UPM), divided by
-   size-adjust as next/font does. size-adjust is the measured width ratio of the
-   hero words against the widest common local serif (DejaVu Serif): "Powering "
-   4.386em vs 5.123em -> 86%; italic "possibilities." 4.731em vs 6.333em -> 75%.
-   Narrower serifs (Georgia, Times) therefore render slightly small, never clipped. */
+/* Metric-matched fallback for the display face. Vertical metrics come from
+   Newsreader's hhea table (ascent 1470, descent 530, gap 0, 2000 UPM), divided
+   by size-adjust. size-adjust is the measured width ratio of the hero words
+   against the widest common local serif (DejaVu Serif): "Powering " 4.386em vs
+   5.123em -> 86%; italic "possibilities." 4.731em vs 6.333em -> 75%. Narrower
+   serifs (Georgia, Times) therefore render slightly small, never clipped. */
 @font-face {
   font-family: 'Newsreader Fallback';
   src: local('Georgia'), local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'),
@@ -40,9 +40,9 @@
 }
 
 /* Same idea for the text face (Instrument Sans: ascent 970, descent 250, gap 0,
-   1000 UPM). Width ratios measured on the hero lede: Arial/Helvetica (shared
-   AFM widths) 103.23%, DejaVu Sans 90.4%. Two families, because a local font
-   cannot choose its own size-adjust inside one family; the first one present wins. */
+   1000 UPM). Width ratios measured on the hero lede: Arial/Helvetica 103.23%,
+   DejaVu Sans 90.4%. Two families, because a local font cannot choose its own
+   size-adjust inside one family; the first one present wins. */
 @font-face {
   font-family: 'Instrument Sans Fallback';
   src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('Helvetica'), local('Liberation Sans'),
@@ -68,13 +68,14 @@ body:has(.sp) {
 }
 
 .sp {
-  /* Colour: warm obsidian, one value step for depth, warm ivory ink. */
+  /* Colour: warm obsidian, one raised value for depth, warm ivory ink. */
   --bg: #0d0c0b;
   --bg-raised: #151412;
   --ink: #ece8e0;
   --ink-2: #b1ada4;
-  --ink-3: #8c887f;
+  --ink-3: #928e85;
   --line: rgb(236 232 224 / 0.13);
+  --line-soft: rgb(236 232 224 / 0.07);
   --accent: #b79c6c;
 
   /* Type */
@@ -90,8 +91,10 @@ body:has(.sp) {
   --s6: 64px;
   --s7: 96px;
   --s8: 144px;
+  --s9: 200px;
   --gutter: clamp(20px, 5.5vw, 88px);
-  --header: clamp(68px, 7.2vw, 92px);
+  --header: clamp(64px, 7vw, 88px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   background: var(--bg);
   color: var(--ink);
@@ -140,14 +143,29 @@ body:has(.sp) {
 /* ---------- Header ---------- */
 
 .sp-header {
-  position: absolute;
-  z-index: 5;
+  position: fixed;
+  z-index: 20;
   inset: 0 0 auto;
   height: var(--header);
   padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* Fades in with the act, so the opening frame is pure artwork and mark. */
+  animation: sp-header-in 1.2s var(--ease) 0.5s both;
+  transition: background-color 0.5s ease, backdrop-filter 0.5s ease;
+}
+
+.sp-header.is-scrolled {
+  /* A gradient, not a blurred bar: no visible seam where the panel ends. */
+  background: linear-gradient(180deg, rgb(12 11 10 / 0.94), rgb(12 11 10 / 0));
+}
+
+@keyframes sp-header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 
 .sp-logo {
@@ -158,7 +176,7 @@ body:has(.sp) {
 
 .sp-lockup {
   display: block;
-  height: 24px;
+  height: 23px;
   width: auto;
 }
 
@@ -167,7 +185,9 @@ body:has(.sp) {
   gap: clamp(20px, 2.6vw, 40px);
 }
 
-.sp-nav a {
+.sp-nav a,
+.sp-footer nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -178,63 +198,83 @@ body:has(.sp) {
   transition: color 0.3s ease;
 }
 
-.sp-nav a:hover {
+.sp-nav a::after,
+.sp-footer nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease);
+}
+
+.sp-nav a:hover,
+.sp-nav a:focus-visible,
+.sp-footer nav a:hover,
+.sp-footer nav a:focus-visible {
   color: var(--ink);
 }
 
-/* ---------- Hero: object and inscription ---------- */
+.sp-nav a:hover::after,
+.sp-footer nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
 
-.sp-hero {
+/* ---------- The act: one sticky stage, three passages ---------- */
+
+.sp-act {
   position: relative;
-  min-height: max(100svh, 620px);
-  /* The frame's empty headroom may pass behind the transparent header, so the object can be larger. */
-  padding: calc(var(--header) * 0.4) var(--gutter) var(--s5);
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto;
   isolation: isolate;
 }
 
-/* A soft pool of light behind the object and a barely-there floor. */
-.sp-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.sp-stage {
+  grid-area: 1 / 1;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
   pointer-events: none;
+  /* A pool of warm light behind the object and a floor that dissolves it into
+     the page. The pool drifts with the act (--act, written by the controller). */
   background:
-    radial-gradient(34% 46% at 50% 38%, rgb(255 246 230 / 0.075), transparent 72%),
-    radial-gradient(60% 22% at 50% 66%, rgb(255 246 230 / 0.028), transparent 70%),
-    linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.22));
+    radial-gradient(46% 38% at calc(50% + (var(--act, 0) * 6%)) 42%, rgb(255 246 230 / 0.075), transparent 72%),
+    radial-gradient(64% 24% at 50% 72%, rgb(255 246 230 / 0.026), transparent 70%),
+    linear-gradient(180deg, transparent 52%, rgb(0 0 0 / 0.28));
 }
 
-/* Fine grain prevents banding in the gradients and keeps the dark surface from feeling digital. */
-.sp-hero::after {
+/* Fine grain keeps the dark gradients from banding and the surface from
+   feeling digital. One static layer, no animation. */
+.sp-stage::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
   opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.sp-stage {
+.sp-frame {
   position: relative;
-  min-height: 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  padding-top: var(--s2);
+  height: min(68svh, 118vw);
+  aspect-ratio: 4 / 5;
+  /* The object's own frame. It sits high so the inscription can pass across
+     the dissolving lower margin of the artwork without touching the collar. */
+  margin-top: 0;
+  will-change: transform;
 }
 
 .sp-sculpture {
-  position: relative;
-  height: 100%;
-  max-height: 760px;
-  aspect-ratio: 4 / 5;
-  pointer-events: none;
-  /* Let the soft contact shadow sit just behind the inscription. */
-  margin-bottom: calc(var(--s3) * -1);
+  position: absolute;
+  inset: 0;
 }
 
 .sp-sculpture canvas,
@@ -264,14 +304,37 @@ body:has(.sp) {
   opacity: 0;
 }
 
-/* One line, sized to the measure: "Powering possibilities." ≈ 8.3em in Newsreader at -0.028em. */
+.sp-passages {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+}
+
+.sp-passage {
+  min-height: 100svh;
+  padding: calc(var(--header) + var(--s4)) var(--gutter) var(--s5);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--s5);
+  will-change: opacity, transform;
+}
+
+/* Arrival: the inscription front and centre, as the opening frame. */
+.sp-passage--arrival {
+  justify-content: space-between;
+  padding-bottom: var(--s3);
+}
+
 .sp-title {
   position: relative;
   z-index: 1;
-  margin: 0 0 0 -0.045em;
+  margin: auto 0 0 -0.045em;
   font-family: var(--display);
   font-weight: 330;
-  font-size: min(calc((100vw - 2 * var(--gutter)) / 8.35), 17.5svh, 210px);
+  /* One line, sized to the measure: "Powering possibilities." ≈ 8.3em in
+     Newsreader at -0.028em. */
+  font-size: min(calc((100vw - 2 * var(--gutter)) / 8.35), 15.5svh, 210px);
   line-height: 0.94;
   letter-spacing: -0.028em;
   white-space: nowrap;
@@ -320,52 +383,322 @@ body:has(.sp) {
   font-weight: 500;
   letter-spacing: -0.005em;
   white-space: nowrap;
+  align-self: flex-start;
 }
 
 .sp-arrow {
   width: 20px;
   height: 12px;
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.45s var(--ease);
 }
 
 .sp-cta:hover .sp-arrow {
   transform: translateX(5px);
 }
 
-/* ---------- Approach ---------- */
+/* Awakening: a left column that the camera turns into. */
+.sp-passage--awakening {
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: 18svh;
+}
 
-.sp-approach {
-  padding: var(--s8) var(--gutter) var(--s8);
+.sp-lines {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(46px, 6.6vw, 112px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.sp-lines em {
+  font-style: italic;
+  font-weight: 320;
+}
+
+/* Masked line reveal: each line is a fixed window; the controller lifts the
+   inner span. Without script the spans rest at translate 0, i.e. readable. */
+/* The window is padded past the glyphs (ascenders and descenders overflow the
+   0.96 line box) and pulled back with negative margins, so a line can slide
+   fully out of sight without its own edges being clipped at rest. */
+.sp-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.1em 0 0.16em;
+  margin: -0.1em 0 -0.16em;
+}
+
+.sp-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+.sp-passage__body {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* Exploration: the close-up, with the material legend. */
+.sp-passage--exploration {
+  justify-content: center;
+  padding-bottom: 12svh;
+}
+
+.sp-passage__column {
+  width: min(46ch, 40vw);
+  display: grid;
+  gap: var(--s3);
+}
+
+.sp-passage__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(38px, 3.4vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.sp-passage__title em {
+  font-style: italic;
+  font-weight: 320;
+}
+
+.sp-materials {
+  margin: var(--s1) 0 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.sp-materials > div {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  gap: var(--s3);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.sp-materials dt {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sp-materials dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.sp-passage__aside {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Possibility: a pinned editorial composition ---------- */
+
+.sp-possibility {
+  position: relative;
+  height: 300svh;
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.2) 30%, rgb(0 0 0 / 0.2) 70%, transparent);
+}
+
+.sp-possibility__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--s5);
+  padding: calc(var(--header) + var(--s4)) 0 0;
+  overflow: hidden;
+}
+
+.sp-possibility__head {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s4);
+}
+
+/* The symbol draws itself — outline first, then its planes fill. */
+.sp-drawn {
+  flex: none;
+  width: 54px;
+  height: 52px;
+  margin-top: 4px;
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.sp-possibility__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(36px, 4.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.sp-possibility__title em {
+  font-style: italic;
+  font-weight: 320;
+}
+
+/* Plan view of the sculpture's base: concentric machining rings, drawn as an
+   architectural plan rather than another 3D object. */
+.sp-plan {
+  position: absolute;
+  z-index: 0;
+  right: -6vw;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(62vw, 860px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.sp-plan svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: rgb(236 232 224 / 0.17);
+  stroke-width: 0.75;
+}
+
+/* One warm seam of light inside the plan, echoing the stage pool. */
+.sp-plan::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, rgb(255 244 226 / 0.05), transparent 62%);
+  pointer-events: none;
+}
+
+.sp-plan__arc {
+  stroke: rgb(236 232 224 / 0.3);
+  stroke-width: 1;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.sp-plan__arc--light {
+  stroke: var(--accent);
+  stroke-width: 0.8;
+  opacity: 0.55;
+}
+
+.sp-plan__radials line {
+  stroke: rgb(236 232 224 / 0.09);
+  stroke-width: 0.6;
+}
+
+.sp-lane {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  width: 100%;
+  height: min(46svh, 380px);
+  padding: 0 var(--gutter);
+}
+
+/* One statement at a time, held in the same place: the section is a pinned
+   editorial chapter, not a carousel. Statements are stacked; the controller
+   crossfades them against the same scrub as the plan's rotation. */
+.sp-lane__item {
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  max-width: min(56ch, 62vw);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  will-change: opacity, transform;
+}
+
+.sp-lane__index {
+  display: block;
+  margin-bottom: var(--s3);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.sp-lane__item h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(34px, 4.2vw, 64px);
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.sp-lane__item p {
+  margin: var(--s3) 0 0;
+  max-width: 40ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Discovery: product, then company ---------- */
+
+.sp-discovery {
+  padding: var(--s8) 0 var(--s7);
+  display: grid;
+  gap: var(--s6);
+}
+
+.sp-discovery__intro,
+.sp-company {
+  padding: 0 var(--gutter);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--s3);
-  row-gap: var(--s6);
+  row-gap: var(--s3);
 }
 
-.sp-approach__title {
-  grid-column: 1 / span 7;
+.sp-eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.sp-discovery__title {
+  grid-column: 1 / span 6;
   margin: 0;
   font-family: var(--display);
   font-weight: 330;
   font-size: clamp(44px, 5.4vw, 92px);
   line-height: 1;
-  letter-spacing: -0.026em;
-  text-wrap: balance;
+  letter-spacing: -0.03em;
 }
 
-.sp-approach__title em {
-  font-style: italic;
-  font-weight: 320;
-}
-
-.sp-approach__body {
+.sp-discovery__body {
   grid-column: 8 / span 5;
   align-self: end;
-  display: grid;
-  gap: var(--s6);
-}
-
-.sp-approach__body > p {
   margin: 0;
   font-size: 19px;
   line-height: 1.6;
@@ -373,32 +706,79 @@ body:has(.sp) {
   text-wrap: pretty;
 }
 
-.sp-product {
-  padding-top: var(--s3);
-  border-top: 1px solid var(--line);
+.sp-discovery__intro .sp-cta {
+  grid-column: 8 / span 5;
+  align-self: start;
 }
 
-.sp-product__label {
-  margin: 0 0 var(--s1);
+/* The product capture is presented as one plate, not a full-bleed banner:
+   a hairline frame, a little lifted light, and enough margin to read as an
+   object rather than wallpaper. */
+.sp-capture {
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  width: min(100%, 1180px);
+}
+
+.sp-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  box-shadow:
+    0 40px 80px -40px rgb(0 0 0 / 0.8),
+    0 1px 0 0 rgb(255 255 255 / 0.03) inset;
+}
+
+.sp-capture figcaption {
+  margin-top: var(--s2);
   font-size: 14px;
   color: var(--ink-3);
 }
 
-.sp-product__text {
-  margin: 0 0 var(--s2);
+.sp-company {
+  padding-top: var(--s6);
+  border-top: 1px solid var(--line-soft);
+  margin: 0 var(--gutter);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sp-company h3 {
+  grid-column: 1 / span 4;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(26px, 2.2vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sp-company p {
+  grid-column: 6 / span 5;
+  margin: 0;
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.sp-company .sp-cta {
+  grid-column: 6 / span 5;
 }
 
 /* ---------- Footer ---------- */
 
 .sp-footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s4);
   margin: 0 var(--gutter);
   padding: var(--s5) 0;
   border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  gap: var(--s4);
 }
 
 .sp-footer__mark {
@@ -408,7 +788,7 @@ body:has(.sp) {
 }
 
 .sp-footer__mark .sp-lockup {
-  height: 20px;
+  height: 19px;
 }
 
 .sp-footer__line {
@@ -420,115 +800,18 @@ body:has(.sp) {
 }
 
 .sp-footer nav {
-  margin-left: auto;
   display: flex;
   gap: var(--s3);
 }
 
 .sp-footer nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
   font-size: 14px;
-  color: var(--ink-2);
-}
-
-.sp-footer nav a:hover {
-  color: var(--ink);
-}
-
-/* ---------- Tablet & portrait: the inscription breaks onto two lines ---------- */
-
-@media (max-width: 900px), (max-aspect-ratio: 4 / 5) {
-  .sp-title {
-    font-size: min(calc((100vw - 2 * var(--gutter)) / 4.3), 14svh, 190px);
-    line-height: 0.92;
-  }
-
-  .sp-title em {
-    display: block;
-  }
-
-  .sp-approach__title {
-    grid-column: 1 / -1;
-  }
-
-  .sp-approach__body {
-    grid-column: 3 / -1;
-  }
-}
-
-/* ---------- Mobile ---------- */
-
-@media (max-width: 640px) {
-  .sp-lockup {
-    height: 21px;
-  }
-
-  .sp-nav {
-    gap: 18px;
-  }
-
-  .sp-nav a {
-    font-size: 14px;
-  }
-
-  .sp-nav a:first-child {
-    display: none;
-  }
-
-  .sp-hero {
-    padding-bottom: var(--s4);
-    /* Short phones: keep the object substantial rather than letting it shrink to fit the fold. */
-    grid-template-rows: minmax(min(108vw, 470px), 1fr) auto auto;
-  }
-
-  .sp-caption {
-    margin-top: var(--s3);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--s2);
-  }
-
-  .sp-lede {
-    font-size: 16px;
-  }
-
-  .sp-approach {
-    padding: var(--s7) var(--gutter);
-    row-gap: var(--s5);
-  }
-
-  .sp-approach__title {
-    font-size: clamp(40px, 12vw, 56px);
-  }
-
-  .sp-approach__body {
-    grid-column: 1 / -1;
-    gap: var(--s5);
-  }
-
-  .sp-approach__body > p {
-    font-size: 17px;
-  }
-
-  .sp-footer {
-    flex-wrap: wrap;
-    gap: var(--s2) var(--s3);
-  }
-
-  .sp-footer nav {
-    margin-left: 0;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: var(--s1) var(--s3);
-  }
 }
 
 /* ---------- Entrance ----------
    CSS rather than GSAP: compositor-driven opacity/transform keyframes start at
-   first paint and keep running while the main thread is busy compiling WebGL
-   shaders, so the tagline (the LCP element) can never be held back by script. */
+   first paint and keep running while the main thread compiles WebGL shaders,
+   so the tagline (the LCP element) can never be held back by script. */
 @keyframes sp-rise {
   from {
     opacity: 0;
@@ -551,12 +834,12 @@ body:has(.sp) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sp-stage > .sp-sculpture {
-    animation: sp-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .sp-frame .sp-sculpture {
+    animation: sp-rise 1.7s var(--ease) both;
   }
 
   .sp-word {
-    animation: sp-word 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+    animation: sp-word 1.05s var(--ease) 0.15s both;
   }
 
   .sp-word + .sp-word {
@@ -564,12 +847,286 @@ body:has(.sp) {
   }
 
   [data-fade] {
-    animation: sp-fade 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+    animation: sp-fade 0.9s var(--ease) 0.45s both;
   }
 
   .sp-caption [data-fade] + [data-fade] {
     animation-delay: 0.51s;
   }
+}
+
+/* ---------- Portrait & tablet ---------- */
+
+@media (max-width: 1100px) and (min-width: 861px) {
+  .sp-passage__column {
+    width: min(42ch, 46vw);
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 4 / 5) {
+  /* Portrait: the object keeps the upper two thirds of the frame and the words
+     arrive beneath it over a scrim, so type never crosses a lit blade. */
+  .sp-stage {
+    align-items: flex-start;
+    padding-top: calc(var(--header) + 2svh);
+  }
+
+  .sp-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 34%, rgb(13 12 11 / 0.82) 55%, var(--bg) 72%);
+  }
+
+  .sp-frame {
+    height: 52svh;
+    z-index: 0;
+  }
+
+  .sp-passage {
+    justify-content: flex-end;
+    padding-bottom: max(var(--s4), 5svh);
+  }
+
+  .sp-passage--arrival {
+    justify-content: flex-end;
+  }
+
+  .sp-title {
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 4.3), 13svh, 190px);
+    line-height: 0.92;
+  }
+
+  .sp-title em {
+    display: block;
+  }
+
+  .sp-frame {
+    /* 0.8 × the height must stay inside the viewport width. */
+    height: min(52svh, 108vw);
+    margin-top: 0;
+  }
+
+  .sp-passage--awakening,
+  .sp-passage--exploration {
+    padding-bottom: var(--s6);
+    justify-content: flex-end;
+  }
+
+  .sp-passage__column {
+    width: 100%;
+  }
+
+  .sp-possibility {
+    height: auto;
+  }
+
+  .sp-possibility__sticky {
+    position: static;
+    height: auto;
+    padding: var(--s7) 0 var(--s5);
+    overflow: visible;
+  }
+
+  /* On phones the plan is a quiet closing note, not a full-screen gap. */
+  .sp-plan {
+    position: relative;
+    right: auto;
+    top: auto;
+    translate: none;
+    width: min(62vw, 260px);
+    margin: calc(var(--s5) * -1) auto 0;
+    order: 3;
+    opacity: 0.7;
+  }
+
+  .sp-drawn {
+    width: 40px;
+    height: 38px;
+  }
+
+  .sp-lane {
+    position: static;
+    height: auto;
+    display: grid;
+    gap: var(--s5);
+    padding: 0 var(--gutter);
+  }
+
+  .sp-lane__item {
+    position: static;
+    max-width: none;
+    padding-top: var(--s3);
+  }
+
+  .sp-lane__item h3 {
+    font-size: clamp(26px, 7.4vw, 36px);
+  }
+
+  .sp-discovery__title,
+  .sp-discovery__body,
+  .sp-discovery__intro .sp-cta {
+    grid-column: 1 / -1;
+  }
+
+  .sp-company h3,
+  .sp-company p,
+  .sp-company .sp-cta {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  .sp-lockup {
+    height: 21px;
+  }
+
+  .sp-nav {
+    gap: 18px;
+  }
+
+  .sp-nav a {
+    font-size: 14px;
+  }
+
+  .sp-nav a:first-child {
+    display: none;
+  }
+
+  .sp-passage {
+    padding-bottom: var(--s4);
+    gap: var(--s4);
+  }
+
+  .sp-passage--arrival {
+    padding-bottom: var(--s4);
+  }
+
+  .sp-caption {
+    margin-top: var(--s3);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s2);
+  }
+
+  .sp-lede {
+    font-size: 16px;
+  }
+
+  .sp-lines {
+    font-size: clamp(40px, 12.5vw, 64px);
+  }
+
+  .sp-passage__title {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .sp-passage__body,
+  .sp-passage__aside {
+    font-size: 16px;
+  }
+
+  .sp-materials > div {
+    grid-template-columns: 10ch 1fr;
+    gap: var(--s2);
+  }
+
+  .sp-possibility__head {
+    flex-direction: column;
+    gap: var(--s3);
+  }
+
+  .sp-possibility__title {
+    font-size: clamp(36px, 10.5vw, 52px);
+  }
+
+  .sp-discovery {
+    padding: var(--s7) 0 var(--s6);
+    gap: var(--s6);
+  }
+
+  .sp-company {
+    margin: 0 var(--gutter);
+  }
+
+  .sp-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s3);
+  }
+
+  .sp-footer nav {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s3);
+  }
+}
+
+/* ---------- Reduced motion: a complete, quiet page ----------
+   Every passage is laid out in flow, nothing is hidden, the object is the
+   poster at the opening shot and Three.js is never downloaded. */
+.sp[data-motion='reduced'] .sp-act {
+  display: block;
+}
+
+.sp[data-motion='reduced'] .sp-stage {
+  position: relative;
+  height: auto;
+  padding: calc(var(--header) + var(--s5)) var(--gutter) 0;
+}
+
+.sp[data-motion='reduced'] .sp-frame {
+  margin: 0 auto;
+  height: min(64svh, 110vw);
+}
+
+.sp[data-motion='reduced'] .sp-passage {
+  min-height: 0;
+  padding-top: var(--s6);
+  padding-bottom: 0;
+}
+
+.sp[data-motion='reduced'] .sp-passage--arrival {
+  padding-bottom: var(--s6);
+}
+
+.sp[data-motion='reduced'] .sp-possibility {
+  height: auto;
+  overflow: clip;
+}
+
+.sp[data-motion='reduced'] .sp-possibility__sticky {
+  position: static;
+  height: auto;
+  padding-top: var(--s7);
+  overflow: visible;
+}
+
+/* Statements are stacked absolutely for the cinematic path; the static
+   experience lays all four out in the flow. */
+.sp[data-motion='reduced'] .sp-lane {
+  position: static;
+  height: auto;
+  display: grid;
+  gap: var(--s6);
+  padding: 0 var(--gutter);
+}
+
+.sp[data-motion='reduced'] .sp-lane__item {
+  position: static;
+  max-width: 56ch;
+  opacity: 1;
+  transform: none;
+}
+
+.sp[data-motion='reduced'] .sp-possibility__head {
+  position: static;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -578,5 +1135,7 @@ body:has(.sp) {
   .sp *::after {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
   }
 }

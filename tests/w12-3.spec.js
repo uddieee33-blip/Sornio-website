@@ -23,6 +23,12 @@ test('W12.3 webfonts actually load (family names match Fontsource registrations)
 });
 
 test('W12.3 the tagline is the hero inscription and fits the first view', async ({ page }) => {
+  // W12.4: one load, resized between cases. The assertion is about layout, and
+  // reloading the 3D scene five times made this the slowest test in the suite
+  // (it began hitting the 30 s test timeout). Resizing exercises the same
+  // responsive code paths and is also what a rotating device does.
+  await page.goto('/w12/a');
+  await page.evaluate(() => document.fonts.ready);
   for (const [width, height] of [
     [320, 640],
     [390, 844],
@@ -31,8 +37,7 @@ test('W12.3 the tagline is the hero inscription and fits the first view', async 
     [1920, 1080],
   ]) {
     await page.setViewportSize({ width, height });
-    await page.goto('/w12/a');
-    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(250);
     const h1 = page.getByRole('heading', { level: 1 });
     await expect(h1).toHaveText(/^Powering\s+possibilities\.$/);
     const box = await h1.boundingBox();

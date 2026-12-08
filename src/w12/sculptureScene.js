@@ -11,15 +11,40 @@ import * as THREE from 'three';
  * as one form in three values. The only warm metal is a fine inlay on the
  * collar.
  *
- * Framing is aspect-independent: the camera always frames the same "contain"
- * box (FRAME_ASPECT), so the pre-rendered poster image shown before WebGL is
- * ready (and to reduced-motion visitors) matches the live canvas exactly at
- * any viewport size.
+ * W12.4 turns the single rest pose into a short cinematic rail. One normalized
+ * `progress` value (0 at the crown of the narrative, 1 at the close of its
+ * second scene) drives every camera and material parameter, so the artwork
+ * and the typography are always describing the same moment. Framing stays
+ * aspect-independent: landscape frames the object against the inset column,
+ * portrait frames it full-bleed, and both are described by the same shot
+ * definitions, so a poster rendered at either aspect matches the live canvas.
  */
 
 export const FRAME_ASPECT = 4 / 5;
 const BASE_FOV = 23;
+const PORTRAIT_FOV = 27;
 const REST_ROTATION = -0.4;
+
+/*
+ * Shot list. Each keyframe is a complete description of the camera and the
+ * object, so interpolating between two keys can never depend on the value a
+ * previous frame left behind.
+ *
+ *   crown   the opening viewport: the object read as an architectural object,
+ *           three-quarter front, slightly below eye level, calm light.
+ *   turn    the first movement: the camera rises and circles; the key light
+ *           swings round to open the titanium faces.
+ *   close   an intimate detail: closer, low, looking up the spine, one blade
+ *           edge catching the rim while the rest falls to graphite.
+ *   release the object recedes and cools as the narrative hands over to the
+ *           wider brand story — never a duplicate of the crown.
+ */
+const SHOTS = [
+  { at: 0.0, azim: 0.34, elev: 0.1, dist: 14.4, lookY: 0.06, spin: 0, roll: 0, exposure: 1.16, keyX: -5, keyY: 7, keyZ: 4.5, keyI: 1.55, rimI: 1.1, envI: 1.0 },
+  { at: 0.36, azim: -0.66, elev: 0.2, dist: 15.6, lookY: 0.02, spin: 0.62, roll: -0.025, exposure: 1.2, keyX: 3.5, keyY: 7.5, keyZ: 5.5, keyI: 1.8, rimI: 1.4, envI: 1.06 },
+  { at: 0.62, azim: -0.3, elev: 0.03, dist: 8.8, lookY: -0.5, spin: 1.0, roll: 0.02, exposure: 1.12, keyX: 4.5, keyY: 6, keyZ: 5.5, keyI: 1.45, rimI: 1.75, envI: 1.0 },
+  { at: 1.0, azim: -0.22, elev: 0.12, dist: 13.9, lookY: 0.08, spin: 1.55, roll: 0, exposure: 1.24, keyX: -3.5, keyY: 7.5, keyZ: 5, keyI: 1.5, rimI: 1.2, envI: 1.02 },
+];
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -201,7 +226,14 @@ function createStudio() {
  */
 export function mountSculpture(
   host,
-  { reducedMotion = false, preserveDrawingBuffer = false, pixelRatio, restRotation = REST_ROTATION } = {},
+  {
+    reducedMotion = false,
+    preserveDrawingBuffer = false,
+    pixelRatio,
+    restRotation = REST_ROTATION,
+    // Tools (scripts/shot-lab.mjs) jump straight to a frame instead of easing to it.
+    instantProgress = false,
+  } = {},
 ) {
   let renderer;
   try {
@@ -230,7 +262,7 @@ export function mountSculpture(
   scene.environment = environment.texture;
   scene.environmentIntensity = 1;
 
-  const camera = new THREE.PerspectiveCamera(BASE_FOV, FRAME_ASPECT, 0.1, 60);
+  const camera = new THREE.PerspectiveCamera(BASE_FOV, FRAME_ASPECT, 0.1, 70);
 
   const titanium = new THREE.MeshPhysicalMaterial({
     color: 0xc4c1bb,
@@ -353,14 +385,39 @@ export function mountSculpture(
   let currentProgress = 0;
   let lastFrame = 0;
 
+  const shot = (progress) => {
+    const p = clamp01(progress);
+    let i = 0;
+    while (i < SHOTS.length - 2 && p > SHOTS[i + 1].at) i += 1;
+    const a = SHOTS[i];
+    const b = SHOTS[i + 1];
+    const t = smooth(clamp01((p - a.at) / (b.at - a.at || 1)));
+    const out = {};
+    for (const k of Object.keys(a)) out[k] = k === 'at' ? p : lerp(a[k], b[k], t);
+    return out;
+  };
+
   const pose = (progress) => {
-    const p = smooth(clamp01(progress));
-    sculpture.rotation.y = restRotation + p * 1.25;
-    object.rotation.z = p * 0.035;
-    const distance = 15.4 - p * 1.1;
-    const elevation = 0.42 - p * 0.12;
-    camera.position.set(Math.sin(0.32) * distance * Math.cos(elevation), Math.sin(elevation) * distance, Math.cos(0.32) * distance * Math.cos(elevation));
-    camera.lookAt(0, -0.02 + p * 0.2, 0);
+    const s = shot(progress);
+    const framing = host.clientWidth / Math.max(host.clientHeight, 1) >= FRAME_ASPECT ? 'landscape' : 'portrait';
+    // Portrait frames are taller than they are wide, so the same camera would
+    // crop the object; pull back and lower the look-at to keep air above it.
+    const fit = framing === 'portrait' ? 1.22 : 1;
+    const azim = s.azim;
+    const d = s.dist * fit;
+    sculpture.rotation.y = restRotation + s.spin;
+    object.rotation.z = s.roll;
+    camera.position.set(
+      Math.sin(azim) * d * Math.cos(s.elev),
+      Math.sin(s.elev) * d + (framing === 'portrait' ? 0.35 : 0),
+      Math.cos(azim) * d * Math.cos(s.elev),
+    );
+    camera.lookAt(0, s.lookY - (framing === 'portrait' ? 0.3 : 0), 0);
+    renderer.toneMappingExposure = s.exposure;
+    key.position.set(s.keyX, s.keyY, s.keyZ);
+    key.intensity = s.keyI;
+    rim.intensity = s.rimI;
+    scene.environmentIntensity = s.envI;
   };
 
   const draw = () => {
@@ -378,7 +435,7 @@ export function mountSculpture(
     const dt = Math.min(Math.max(now - (lastFrame || now), 0), 100);
     lastFrame = now;
     // Frame-rate independent smoothing (time constant ~220 ms).
-    currentProgress = lerp(currentProgress, targetProgress, 1 - Math.exp(-dt / 220));
+    currentProgress = lerp(currentProgress, targetProgress, 1 - Math.exp(-dt / 150));
     if (Math.abs(currentProgress - targetProgress) < 0.0005) currentProgress = targetProgress;
     draw();
     // Keep the clock running between frames; only a fresh start resets it.
@@ -403,21 +460,25 @@ export function mountSculpture(
     camera.aspect = aspect;
     // "Contain" the reference frame: narrower hosts widen the vertical FOV so
     // the sculpture keeps the same size relative to the frame width.
+    const base = aspect >= FRAME_ASPECT ? BASE_FOV : PORTRAIT_FOV;
     camera.fov =
       aspect >= FRAME_ASPECT
-        ? BASE_FOV
-        : (2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2)) * (FRAME_ASPECT / aspect)) * 180) / Math.PI;
+        ? base
+        : (2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(base / 2)) * (FRAME_ASPECT / aspect)) * 180) / Math.PI;
     camera.updateProjectionMatrix();
     draw();
   };
 
-  const updateTarget = () => {
+  // Progress is owned by the chapter controller in Precision.jsx, which writes
+  // a single 0..1 value for the whole act. The scene never reads scroll itself,
+  // so nothing competes for the camera.
+  const setProgress = (value) => {
     if (reducedMotion) return;
-    // 0 at the top of the page (matching the poster); 1 once the hero has scrolled away.
-    const span = Math.max(window.innerHeight * 1.1, 1);
-    targetProgress = clamp01(window.scrollY / span);
+    targetProgress = clamp01(Number(value) || 0);
+    if (instantProgress) currentProgress = targetProgress;
     schedule();
   };
+  host.__setSculptureProgress = setProgress;
 
   const onVisibility = () => {
     visible = !document.hidden;
@@ -430,6 +491,7 @@ export function mountSculpture(
   const onLost = (event) => {
     event.preventDefault();
     host.classList.remove('sp-sculpture--ready');
+    delete host.__setSculptureProgress;
     visible = false;
   };
 
@@ -452,14 +514,10 @@ export function mountSculpture(
   );
   viewportObserver.observe(host);
 
-  window.addEventListener('scroll', updateTarget, { passive: true });
-  window.addEventListener('resize', updateTarget, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
   renderer.domElement.addEventListener('webglcontextlost', onLost);
   renderer.domElement.addEventListener('webglcontextrestored', onRestored);
 
-  updateTarget();
-  currentProgress = targetProgress;
   resize();
 
   return () => {
@@ -467,12 +525,11 @@ export function mountSculpture(
     if (raf) cancelAnimationFrame(raf);
     resizeObserver.disconnect();
     viewportObserver.disconnect();
-    window.removeEventListener('scroll', updateTarget);
-    window.removeEventListener('resize', updateTarget);
     document.removeEventListener('visibilitychange', onVisibility);
     renderer.domElement.removeEventListener('webglcontextlost', onLost);
     renderer.domElement.removeEventListener('webglcontextrestored', onRestored);
     host.classList.remove('sp-sculpture--ready');
+    delete host.__setSculptureProgress;
     [bladeGeometry, spineGeometry, collarGeometry, inlayGeometry, shadowGeometry].forEach((g) => g.dispose());
     materials.forEach((m) => m.dispose());
     shadowTexture.dispose();

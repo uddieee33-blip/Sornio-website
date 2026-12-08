@@ -98,16 +98,16 @@ function FlowTopologySvg({ activeStep }) {
           y1="20"
           x2={width - pad}
           y2="20"
-          stroke="rgba(233, 239, 244, 0.14)"
+          stroke="rgba(236, 232, 224, 0.14)"
           strokeWidth="1.5"
         />
-        {/* Illuminated teal signal rail */}
+        {/* Illuminated champagne signal rail */}
         <line
           x1={pad}
           y1="20"
           x2={width - pad}
           y2="20"
-          stroke="#3FD6C4"
+          stroke="#C3A97C"
           strokeWidth="2"
           strokeDasharray={span}
           strokeDashoffset={span * (1 - progressRatio)}
@@ -126,15 +126,15 @@ function FlowTopologySvg({ activeStep }) {
                 cx={cx}
                 cy="20"
                 r={current ? 4.8 : 3.5}
-                fill={reached ? '#3FD6C4' : '#0B0E11'}
-                stroke={reached ? '#3FD6C4' : 'rgba(233, 239, 244, 0.34)'}
+                fill={reached ? '#C3A97C' : '#121110'}
+                stroke={reached ? '#C3A97C' : 'rgba(236, 232, 224, 0.34)'}
                 strokeWidth="1.5"
               />
               <text
                 x={cx}
                 y="43"
                 textAnchor="middle"
-                fill={current ? '#3FD6C4' : reached ? '#B7C2CC' : '#808C97'}
+                fill={current ? '#C3A97C' : reached ? '#b3aea4' : '#8f8b82'}
                 fontSize="10.5"
                 fontFamily="IBM Plex Mono, monospace"
                 letterSpacing="0.06em"

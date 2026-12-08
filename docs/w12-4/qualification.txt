@@ -1,0 +1,18 @@
+W12.4 qualification — commands and results (lab: headless Chromium 158, software WebGL, production preview)
+
+$ npx eslint src eslint.config.js            -> no output (clean)
+$ npm run build                              -> built, see dist/assets sizes
+$ npm run test:browser                       -> 87 passed (7.3m)   [77 baseline + 10 new]
+$ npm run evidence:w12-4                     -> artifacts/w12-4/*, report.json
+
+Per-test (new, tests/w12-4.spec.js):
+  ✓ camera rail follows the narrative and is reversible
+  ✓ passages hand over cleanly, never stacking two headlines
+  ✓ rapid scrolling leaves nothing stuck and no console errors
+  ✓ possibility chapter advances one statement at a time, mark draws
+  ✓ reduced motion is a complete static page (no WebGL, all copy)
+  ✓ losing the WebGL context falls back to the poster
+  ✓ resizing and rotating reframe the act without breaking it
+  ✓ keyboard reading order follows the page, skips hidden passages
+  ✓ axe at 390 and 1440: 0 serious/critical
+  ✓ cleanup: route change disposes the scene, exactly one canvas on return

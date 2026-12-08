@@ -31,7 +31,7 @@ createRoot(document.getElementById('root')).render(
     <Suspense
       fallback={
         <div
-          style={{ minHeight: '100vh', background: '#07090B' }}
+          style={{ minHeight: '100vh', background: '#0D0C0B' }}
           aria-hidden="true"
         />
       }

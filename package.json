@@ -12,7 +12,9 @@
     "evidence": "node scripts/capture-evidence.mjs",
     "evidence:w05": "node scripts/capture-w05.mjs",
     "evidence:w08": "node scripts/capture-w08.mjs",
-    "measure:production": "node scripts/measure-production.mjs"
+    "measure:production": "node scripts/measure-production.mjs",
+    "evidence:w12-4": "node scripts/capture-w12-4.mjs",
+    "compare:w12-4": "python3 scripts/w12-4-compare.py /tmp"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

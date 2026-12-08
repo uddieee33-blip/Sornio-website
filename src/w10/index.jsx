@@ -123,7 +123,17 @@ export function LuminousApp() {
     <div ref={rootRef} className={`lp-shell ${reducedMotion ? 'motion-reduced' : ''}`}>
       <a className="lp-skip" href="#content">Skip to content</a>
       <SiteHeader currentPath={pathname} onNavigate={navigate} />
-      {renderPage()}
+      {/*
+        In-route navigation used to swap the page with no transition at all,
+        which is the single biggest reason the site felt like separate
+        documents. `key` restarts one quiet CSS entrance per route: the page
+        rises a few pixels and fades in while the header stays put. No JS, no
+        exit animation that could delay the next page, and nothing at all when
+        the visitor prefers reduced motion.
+      */}
+      <div key={pathname} className="lp-page">
+        {renderPage()}
+      </div>
       <SiteFooter onNavigate={navigate} />
     </div>
   );
