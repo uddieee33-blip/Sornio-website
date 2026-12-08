@@ -24,17 +24,17 @@ const normalizePath = (raw) => {
 };
 
 const ROUTE_TITLES = {
-  '/': 'Sornio — Powering possibilities.',
-  '/product': 'Product — Sornio',
-  '/reliability': 'Reliability & Verification — Sornio',
-  '/about': 'About Sornio — Sornio',
-  '/our-story': 'About Sornio — Sornio',
-  '/support': 'Support — Sornio',
-  '/whats-new': 'What’s New — Sornio',
-  '/downloads': 'Early Access & Pre-Release Status — Sornio',
-  '/early-access': 'Early Access & Pre-Release Status — Sornio',
-  '/privacy': 'Privacy Policy (Awaiting Review) — Sornio',
-  '/terms': 'Terms of Use (Awaiting Review) — Sornio',
+  '/': 'Sornio · Powering possibilities.',
+  '/product': 'Product · Sornio',
+  '/reliability': 'Reliability & Verification · Sornio',
+  '/about': 'About Sornio · Sornio',
+  '/our-story': 'About Sornio · Sornio',
+  '/support': 'Support · Sornio',
+  '/whats-new': 'What’s New · Sornio',
+  '/downloads': 'Early Access & Pre-Release Status · Sornio',
+  '/early-access': 'Early Access & Pre-Release Status · Sornio',
+  '/privacy': 'Privacy Policy (Awaiting Review) · Sornio',
+  '/terms': 'Terms of Use (Awaiting Review) · Sornio',
 };
 
 export function LuminousApp() {
@@ -66,7 +66,7 @@ export function LuminousApp() {
   }, []);
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[pathname] ?? 'Page not found — Sornio';
+    document.title = ROUTE_TITLES[pathname] ?? 'Page not found · Sornio';
   }, [pathname]);
 
   // Coordinate Lenis smooth scrolling (desktop pointer-fine only) + GSAP ScrollTrigger

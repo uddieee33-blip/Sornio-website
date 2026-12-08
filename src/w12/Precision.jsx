@@ -89,7 +89,7 @@ export default function Precision() {
   const reduce = usePrefersReducedMotion();
 
   useEffect(() => {
-    document.title = 'Sornio — Powering possibilities.';
+    document.title = 'Sornio · Powering possibilities.';
   }, []);
 
   useEffect(() => {
@@ -111,7 +111,7 @@ export default function Precision() {
         Skip to content
       </a>
       <header className="sp-header">
-        <a className="sp-logo" href="/w12" aria-label="Sornio — concept review">
+        <a className="sp-logo" href="/w12" aria-label="Sornio · concept review">
           <Lockup className="sp-lockup" />
         </a>
         <nav className="sp-nav" aria-label="Primary">
@@ -249,7 +249,7 @@ export default function Precision() {
               <article className="sp-lane__item" data-statement>
                 <span className="sp-lane__index">01</span>
                 <h3>Every business begins with an idea.</h3>
-                <p>We build the technology that gives it room to grow — with the care a maker gives an object that has to last.</p>
+                <p>We build the technology that gives it room to grow, with the care a maker gives an object that has to last.</p>
               </article>
               <article className="sp-lane__item" data-statement>
                 <span className="sp-lane__index">02</span>
@@ -341,7 +341,7 @@ export default function Precision() {
       </main>
 
       <footer className="sp-footer">
-        <a className="sp-footer__mark" href="/w12" aria-label="Sornio — concept review">
+        <a className="sp-footer__mark" href="/w12" aria-label="Sornio · concept review">
           <Lockup className="sp-lockup" />
         </a>
         <p className="sp-footer__line">Powering possibilities.</p>
