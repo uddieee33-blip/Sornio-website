@@ -108,9 +108,32 @@ export async function initActMotion(root, { reducedMotion = false } = {}) {
         // is lifted out of its window as the camera turns, and drops back if the
         // visitor scrolls up.
         root.querySelectorAll('.sp-passage--awakening .sp-mask > span').forEach((line, i) => {
-          const t = between(p, 0.26 + i * 0.035, 0.4 + i * 0.035);
+          const t = between(p, 0.24 + i * 0.035, 0.36 + i * 0.035);
           line.style.transform = `translate3d(0, ${((1 - t) * 108).toFixed(2)}%, 0)`;
         });
+
+        // The inscribed word rises out of the baseline while the object turns
+        // behind it, then holds whole. One clip, no scale, no blur.
+        const fieldWord = root.querySelector('.sp-field__word');
+        if (fieldWord) {
+          const t = between(p, 0.27, 0.46);
+          fieldWord.style.clipPath = `inset(${(1 - t) * 104}% -4% -6% -4%)`;
+          fieldWord.style.transform = `translate3d(0, ${((1 - t) * 8).toFixed(2)}px, 0)`;
+        }
+
+        // Seven fragments share one clock and a short stagger: the day lands
+        // in order, then the note beneath it.
+        root.querySelectorAll('.sp-fragment').forEach((frag, i) => {
+          const t = between(p, 0.3 + i * 0.012, 0.4 + i * 0.012);
+          frag.style.opacity = (0.25 + t * 0.75).toFixed(3);
+          frag.style.transform = `translate3d(0, ${((1 - t) * 10).toFixed(2)}px, 0)`;
+        });
+        const fieldNote = root.querySelector('.sp-field__note');
+        if (fieldNote) {
+          const t = between(p, 0.36, 0.5);
+          fieldNote.style.opacity = (0.2 + t * 0.8).toFixed(3);
+          fieldNote.style.transform = `translate3d(0, ${((1 - t) * 14).toFixed(2)}px, 0)`;
+        }
 
         // The inscription tracks the scene too: a shallow parallax so the words
         // sit in the same space as the object instead of over a still image.
@@ -202,6 +225,14 @@ export async function initActMotion(root, { reducedMotion = false } = {}) {
           el.inert = false;
         });
         root.querySelectorAll('.sp-mask > span').forEach((el) => el.style.removeProperty('transform'));
+        root.querySelectorAll('.sp-field__word').forEach((el) => {
+          el.style.removeProperty('clip-path');
+          el.style.removeProperty('transform');
+        });
+        root.querySelectorAll('.sp-fragment, .sp-field__note').forEach((el) => {
+          el.style.removeProperty('opacity');
+          el.style.removeProperty('transform');
+        });
         const title = root.querySelector('.sp-title');
         if (title) {
           title.style.removeProperty('transform');
@@ -225,7 +256,7 @@ export async function initActMotion(root, { reducedMotion = false } = {}) {
       // The arrival is never faded: its inscription is the opening frame and
       // the LCP element. Only what comes after it is revealed as it arrives.
       const targets = gsap.utils.toArray(
-        '.sp-passage--awakening, .sp-passage--exploration, .sp-lane__item, .sp-discovery [data-reveal]',
+        '.sp-passage--awakening, .sp-passage--exploration, .sp-lane__item, .sp-discovery [data-reveal], .sp-field__word, .sp-field__note, .sp-fragment',
         root,
       );
       targets.forEach((el) => {
@@ -241,6 +272,10 @@ export async function initActMotion(root, { reducedMotion = false } = {}) {
           },
         );
       });
+      // The inscribed word is whole on phones: the clip reveal is a desktop
+      // gesture that depends on the camera turn around it.
+      root.querySelectorAll('.sp-field__word').forEach((el) => el.style.removeProperty('clip-path'));
+
       // On phones the sculpture answers the scroll of its own passage only.
       ScrollTrigger.create({
         trigger: act,

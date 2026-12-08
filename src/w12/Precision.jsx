@@ -111,21 +111,42 @@ export default function Precision() {
               </div>
             </article>
 
-            <article className="sp-passage sp-passage--awakening" data-passage="awakening" aria-labelledby="sp-awakening-title">
-              <h2 id="sp-awakening-title" className="sp-lines">
-                <span className="sp-mask">
-                  <span>Technology</span>
+            {/* Awakening. W12.4 used a three-line column beside the object — a
+                layout that carries any brand. W12.5 replaces it with a
+                typographic field: "considered." is set at display scale and
+                clipped by a horizontal rule, so the object rises *through*
+                the word as the camera turns. The supporting sentence is split
+                into seven fragments that key in one by one, arranged around
+                the word rather than in a column. */}
+            <article
+              className="sp-passage sp-passage--awakening"
+              data-passage="awakening"
+              aria-labelledby="sp-awakening-title"
+            >
+              <h2 id="sp-awakening-title" className="sp-field">
+                <span className="sp-field__lead">
+                  <span className="sp-mask"><span>Technology should feel</span></span>
                 </span>
-                <span className="sp-mask">
-                  <span>should feel</span>
-                </span>
-                <span className="sp-mask">
-                  <em>considered.</em>
-                </span>
+                <span className="sp-field__word">considered.</span>
               </h2>
-              <p className="sp-passage__body">
-                We build the quiet parts of a business — the records, the totals, the small decisions that
-                hold a day together — and give them a shape that is easy to trust.
+              <p className="sp-fragments">
+                {[
+                  'the record',
+                  'the total',
+                  'the credit',
+                  'the shortfall',
+                  'the day’s close',
+                  'the small decision',
+                  'and the shape it leaves',
+                ].map((text, i) => (
+                  <span key={text} className="sp-fragment" style={{ '--i': i }}>
+                    {text}
+                  </span>
+                ))}
+              </p>
+              <p className="sp-field__note">
+                Every part of a business day keeps its own record in Sornio. The interface’s job is to
+                make those records feel like one calm thing.
               </p>
             </article>
 

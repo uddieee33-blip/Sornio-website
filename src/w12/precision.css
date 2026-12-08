@@ -396,11 +396,87 @@ body:has(.sp) {
   transform: translateX(5px);
 }
 
-/* Awakening: a left column that the camera turns into. */
+/* Awakening: a typographic field, not a column. A small serif lead-in, then
+   "considered." at inscription scale drawn as an outline so the sculpture's
+   silhouette passes through the letterforms as the camera turns. Beneath it,
+   the day's records are set as seven fragments on one baseline. */
 .sp-passage--awakening {
   justify-content: center;
-  align-items: flex-start;
-  padding-bottom: 18svh;
+  align-items: stretch;
+  padding-bottom: 14svh;
+}
+
+.sp-field {
+  margin: 0;
+  display: grid;
+  gap: 0.1em;
+}
+
+.sp-field__lead {
+  font-family: var(--display);
+  font-weight: 340;
+  font-size: clamp(26px, 2.5vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  color: var(--ink-2);
+}
+
+.sp-field__word {
+  display: block;
+  margin: 0.04em 0 0 -0.055em;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: min(18.5vw, 26svh, 250px);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(232 226 214 / 0.5);
+  text-stroke: 1px rgb(232 226 214 / 0.5);
+  white-space: nowrap;
+  /* the controller clips this in from the baseline; at rest it is whole */
+  clip-path: inset(-16% -4% -6% -4%);
+}
+
+.sp-fragments {
+  margin: clamp(18px, 2.4vw, 34px) 0 0;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4em 1.2em;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sp-fragment {
+  white-space: nowrap;
+}
+
+.sp-fragment + .sp-fragment::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 1.2em;
+  vertical-align: 0.28em;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.sp-field__note {
+  margin: clamp(16px, 2vw, 26px) 0 0;
+  max-width: 40ch;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
 }
 
 .sp-lines {
@@ -1093,6 +1169,19 @@ body:has(.sp) {
 
 .sp[data-motion='reduced'] .sp-passage--arrival {
   padding-bottom: var(--s6);
+}
+
+/* No controller runs under reduced motion, so nothing may start clipped or
+   transparent: the field reads whole on first paint. */
+.sp[data-motion='reduced'] .sp-field__word {
+  clip-path: none;
+  transform: none;
+}
+
+.sp[data-motion='reduced'] .sp-fragment,
+.sp[data-motion='reduced'] .sp-field__note {
+  opacity: 1;
+  transform: none;
 }
 
 .sp[data-motion='reduced'] .sp-possibility {

@@ -4,3 +4,6 @@ test-results/
 playwright-report/
 .vercel/
 .DS_Store
+
+# Agent skill packs (UI/UX Pro Max, v2.15.0, MIT) — local tooling, never bundled.
+.agents/
