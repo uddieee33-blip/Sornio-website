@@ -29,3 +29,41 @@
   .w11-hero h1 { font-size: clamp(46px, 12.4vw, 74px); }
   .w11-stack__card h3 { font-size: 28px; }
 }
+
+/* W12.5 · The category deck.
+   Neighbouring cards used to sit inside the same stage at 72% offset with
+   their body copy still painted, so a reader saw three half-sentences
+   overlapping at once ("More to con…", "…ware"). The stage is now clipped and
+   the inactive plates keep their shape but drop their text: the deck reads as
+   depth, and only the selected business category is legible. */
+.w11-arc__stage {
+  overflow: hidden;
+  margin-inline: -1px;
+}
+.w11-arc__card {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease;
+}
+.w11-arc__card[aria-hidden='true'] {
+  opacity: 0.5;
+}
+.w11-arc__card[aria-hidden='true'] h3,
+.w11-arc__card[aria-hidden='true'] p,
+.w11-arc__card[aria-hidden='true'] small,
+.w11-arc__card[aria-hidden='true'] .w11-arc__index {
+  opacity: 0;
+}
+.w11-arc__card h3,
+.w11-arc__card p,
+.w11-arc__card small,
+.w11-arc__card .w11-arc__index {
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w11-arc__card,
+  .w11-arc__card h3,
+  .w11-arc__card p,
+  .w11-arc__card small,
+  .w11-arc__card .w11-arc__index {
+    transition: none;
+  }
+}

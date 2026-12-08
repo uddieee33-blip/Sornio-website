@@ -2499,13 +2499,16 @@ code {
   font-family: var(--lp-sans);
 }
 
-/* Page-level headings across every route: one serif register. */
+/* Page-level headings across every route: one serif register. The family is
+   named here rather than inherited, because the flagship's own stylesheet is
+   bundled after this one and would otherwise win the cascade. */
 .lp-page-hero__title,
 .lp-hero__title,
 .lp-closing__title,
 .lp-shell .lp-h2,
 .lp-shell .w11-home h1,
 .lp-shell .w11-home h2 {
+  font-family: var(--lp-serif);
   font-weight: 300;
   letter-spacing: -0.03em;
   line-height: 1;

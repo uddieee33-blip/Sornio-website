@@ -36,6 +36,38 @@ test.describe('W12.5 editorial system', () => {
     expect(nav).not.toMatch(/Newsreader/i);
   });
 
+  test('the flagship headline and its section headings are the serif too', async ({ page }) => {
+    // The flagship ships its own stylesheet after the token sheet, so this is
+    // the route most likely to silently lose the display face.
+    await page.goto('/');
+    const h1 = await families(page, '.w11-hero h1');
+    expect(h1).toMatch(/^["']?Newsreader/i);
+    const h2 = await families(page, '.w11-editorial h2');
+    expect(h2).toMatch(/^["']?Newsreader/i);
+    const kicker = await families(page, '.w11-kicker');
+    expect(kicker).not.toMatch(/Newsreader/i);
+  });
+
+  test('no interface text is set in a family that never loads', async ({ page }) => {
+    // Schibsted Grotesk is declared but its woff2 is not in the built bundle,
+    // so any label pointing at it silently fell back. Every face the page
+    // actually renders must be a face the browser has loaded.
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const unloaded = await page.evaluate(() => {
+      const families = new Set();
+      document.querySelectorAll('body *').forEach((el) => {
+        if (!el.textContent || !el.textContent.trim()) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 2) return;
+        families.add(getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, ''));
+      });
+      const loaded = new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')));
+      return [...families].filter((f) => !loaded.has(f) && !/system-ui|Helvetica|Arial|monospace|sans-serif/i.test(f));
+    });
+    expect(unloaded).toEqual([]);
+  });
+
   test('route openings use distinct registers instead of one template', async ({ page }) => {
     await page.goto('/product');
     await expect(page.locator('.lp-page-hero--index')).toHaveCount(1);
