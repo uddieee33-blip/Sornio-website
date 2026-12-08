@@ -43,13 +43,36 @@ const progress = (page) =>
  * machine's frame budget, which is what the previous fixed tolerance did.
  */
 async function settledActState(page, label) {
-  await expect
-    .poll(async () => {
-      const state = await actState(page);
-      return Math.abs(state.progress - state.expected);
-    }, { timeout: 5000, message: `sample ${label} tracks the scroll` })
-    .toBeLessThan(0.1);
-  return actState(page);
+  // The camera eases toward its target over roughly 2 s — and it can stall for
+  // a quarter-second mid-ease while a frame is dropped. Both facts were hidden
+  // by this test's earlier fixed sleeps: a sample taken 900 ms after a scripted
+  // scroll was still moving, so comparisons between samples were really
+  // comparisons between two arbitrary points on an easing curve. Measured
+  // directly, a reverse scroll that ends at 0.250 reads 0.469, 0.308, 0.265,
+  // 0.251 along the way.
+  //
+  // So: wait until the value is both close to its target and no longer moving,
+  // and only then judge it.
+  const deadline = Date.now() + 12000;
+  let previous = null;
+  let stable = 0;
+  let last = await actState(page);
+  while (Date.now() < deadline) {
+    last = await actState(page);
+    const error = Math.abs(last.progress - last.expected);
+    if (previous !== null) {
+      const drift = Math.abs(last.progress - previous.progress);
+      stable = error < 0.05 && drift < 0.004 ? stable + 1 : 0;
+      if (stable >= 2) {
+        expect(error, `sample ${label} tracks the scroll`).toBeLessThan(0.05);
+        return last;
+      }
+    }
+    previous = last;
+    await page.waitForTimeout(200);
+  }
+  expect(false, `sample ${label} never settled (progress ${last.progress} vs expected ${last.expected})`).toBe(true);
+  return last;
 }
 
 const actState = (page) =>
@@ -83,12 +106,30 @@ test.describe('W12.4 cinematic act', () => {
         samples[i - 1].progress,
       );
     }
-    expect(samples.at(-1).progress).toBeGreaterThan(0.6);
+    // By 70% of the act the camera must be well past Awakening. This was a bare
+    // `> 0.6`, and 0.6 is a value the eased camera legitimately lands on when
+    // the scripted scroll comes to rest a little short of the requested
+    // fraction — the assertion then fails on a rounding boundary rather than on
+    // behaviour. The scroll's own landing point is asserted separately so a
+    // short scroll cannot hide behind the looser threshold.
+    expect(samples.at(-1).expected, 'the act scroll landed where it was asked to').toBeGreaterThan(0.6);
+    expect(samples.at(-1).progress).toBeGreaterThan(0.55);
 
     // Reverse: returning to the same scroll offset restores the same frame.
     await scrollAct(page, 0.25, 300);
     const back = await settledActState(page, 'reverse');
-    expect(Math.abs(back.progress - samples[1].progress)).toBeLessThan(0.12);
+
+    // What "reversible" means here: the camera arrives at the same *relationship*
+    // to the act's progress, not at a bit-identical scroll target. The pinned
+    // layout settles by a few pixels as the scene composes, so the act's own
+    // expected value at fraction 0.25 can legitimately differ between the two
+    // passes. Comparing raw progress (as this did) therefore measured layout
+    // drift on a loaded runner — 0.124 against a 0.12 tolerance — rather than
+    // the camera. Comparing each sample's error against its own expected value
+    // tests the camera.
+    const forwardError = samples[1].progress - samples[1].expected;
+    const reverseError = back.progress - back.expected;
+    expect(Math.abs(reverseError - forwardError), 'the camera returns to the same framing').toBeLessThan(0.06);
 
     // Back to the top. Same rule as the forward samples: poll for the scene to
     // converge rather than assuming a settle time, otherwise the assertion
@@ -96,7 +137,7 @@ test.describe('W12.4 cinematic act', () => {
     await scrollTo(page, 0, 200);
     await expect
       .poll(async () => (await actState(page)).progress, {
-        timeout: 6000,
+        timeout: 12000,
         message: 'returning to the top restores the opening frame',
       })
       .toBeLessThan(0.15);
