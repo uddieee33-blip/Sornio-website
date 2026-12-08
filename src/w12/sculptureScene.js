@@ -4,7 +4,7 @@ import * as THREE from 'three';
  * Sornio tri-fin sculpture (W12.3).
  *
  * Three sculpted blades rise from one machined collar and twist around a
- * polished spine. Each blade has an airfoil cross-section (thick at the spine,
+ * turned needle spine. Each blade has an airfoil cross-section (thick at the spine,
  * finishing in a softly rounded knife edge), a sail-like tapering silhouette,
  * a slight camber and a helical sweep. Materials are deliberately different —
  * brushed titanium, graphite ceramic and ivory ceramic — so the object reads
@@ -284,17 +284,20 @@ export function mountSculpture(
     object.add(blade);
   });
 
-  const spineLength = BLADE.height * 0.86;
-  const spineGeometry = new THREE.CylinderGeometry(0.026, 0.056, spineLength, 48, 1);
-  spineGeometry.translate(0, spineLength / 2 - 0.08, 0);
+  // Spine: a turned needle with slight entasis that finishes in a true point
+  // inside the blade crowns, so it reads as part of the casting, not a rod.
+  const spineLength = BLADE.height * 0.74;
+  const spineProfile = [];
+  for (let i = 0; i <= 24; i += 1) {
+    const t = i / 24;
+    const radius = 0.054 * Math.pow(1 - t, 0.82) * (1 + 0.18 * Math.sin(Math.PI * t));
+    spineProfile.push(new THREE.Vector2(Math.max(radius, 0.0004), t * spineLength - 0.08));
+  }
+  const spineGeometry = new THREE.LatheGeometry(spineProfile, 48);
+  spineGeometry.computeTangents?.();
   const spine = new THREE.Mesh(spineGeometry, silver);
   spine.castShadow = true;
   object.add(spine);
-
-  const tipGeometry = new THREE.SphereGeometry(0.03, 24, 16);
-  const tip = new THREE.Mesh(tipGeometry, silver);
-  tip.position.y = spineLength - 0.08;
-  object.add(tip);
 
   const collarGeometry = createCollarGeometry();
   const collar = new THREE.Mesh(collarGeometry, collarMetal);
@@ -470,7 +473,7 @@ export function mountSculpture(
     renderer.domElement.removeEventListener('webglcontextlost', onLost);
     renderer.domElement.removeEventListener('webglcontextrestored', onRestored);
     host.classList.remove('sp-sculpture--ready');
-    [bladeGeometry, spineGeometry, tipGeometry, collarGeometry, inlayGeometry, shadowGeometry].forEach((g) => g.dispose());
+    [bladeGeometry, spineGeometry, collarGeometry, inlayGeometry, shadowGeometry].forEach((g) => g.dispose());
     materials.forEach((m) => m.dispose());
     shadowTexture.dispose();
     shadowMaterial.dispose();

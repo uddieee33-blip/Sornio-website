@@ -1,0 +1,318 @@
+{
+  "baseURL": "http://127.0.0.1:4173",
+  "browser": "158.0.8127.0",
+  "method": "Headless Chromium with software WebGL (SwiftShader), production preview. Screenshots are rendered browser frames. screencast-*/ folders are real-time Chrome DevTools screencast frame sequences (timestamped JPEGs) of a scripted scroll; motion-*.png files are frames sampled at fixed scroll positions, not frame-rate measurements.",
+  "viewports": [
+    {
+      "name": "320",
+      "width": 320,
+      "height": 760,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 1633,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1703,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "430",
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "scrollHeight": 1801,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 1858,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 1551,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "1440",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 1752,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "1920",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "scrollHeight": 1776,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    }
+  ],
+  "motionFrames": [
+    {
+      "label": "00",
+      "ratio": 0,
+      "path": "artifacts/w12-3/motion-00.png"
+    },
+    {
+      "label": "25",
+      "ratio": 0.25,
+      "path": "artifacts/w12-3/motion-25.png"
+    },
+    {
+      "label": "50",
+      "ratio": 0.5,
+      "path": "artifacts/w12-3/motion-50.png"
+    },
+    {
+      "label": "75",
+      "ratio": 0.75,
+      "path": "artifacts/w12-3/motion-75.png"
+    },
+    {
+      "label": "100",
+      "ratio": 1,
+      "path": "artifacts/w12-3/motion-100.png"
+    },
+    {
+      "label": "screencast-desktop-1440",
+      "dir": "artifacts/w12-3/screencast-desktop-1440",
+      "frames": 11,
+      "seconds": 0.25,
+      "deliveredFps": 40,
+      "note": "Delivered screencast frames (every compositor frame) under software WebGL; not a device frame-rate measurement."
+    },
+    {
+      "label": "screencast-mobile-390",
+      "dir": "artifacts/w12-3/screencast-mobile-390",
+      "frames": 19,
+      "seconds": 3.15,
+      "deliveredFps": 5.7,
+      "note": "Delivered screencast frames (every compositor frame) under software WebGL; not a device frame-rate measurement."
+    },
+    {
+      "label": "scroll-return",
+      "stageOpacity": 1
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "390",
+      "before": "artifacts/w12-2/hero-390.png",
+      "after": "artifacts/w12-3/hero-390.png",
+      "path": "artifacts/w12-3/compare-hero-390.png"
+    },
+    {
+      "name": "768",
+      "before": "artifacts/w12-2/hero-768.png",
+      "after": "artifacts/w12-3/hero-768.png",
+      "path": "artifacts/w12-3/compare-hero-768.png"
+    },
+    {
+      "name": "1440",
+      "before": "artifacts/w12-2/hero-1440.png",
+      "after": "artifacts/w12-3/hero-1440.png",
+      "path": "artifacts/w12-3/compare-hero-1440.png"
+    },
+    {
+      "name": "1920",
+      "before": "artifacts/w12-2/hero-1920.png",
+      "after": "artifacts/w12-3/hero-1920.png",
+      "path": "artifacts/w12-3/compare-hero-1920.png"
+    }
+  ],
+  "accessibility": [
+    {
+      "case": "reduced-motion",
+      "canvas": 0,
+      "fallbackVisible": true
+    },
+    {
+      "case": "webgl-failure",
+      "canvas": 0,
+      "fallbackVisible": true
+    },
+    {
+      "case": "axe-1440",
+      "violations": []
+    },
+    {
+      "case": "axe-390",
+      "violations": []
+    }
+  ],
+  "performance": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "lcpMs": 444,
+      "cls": 0.006045717592592593,
+      "resources": [
+        {
+          "name": "/assets/index-hDhp5ZLR.js",
+          "transferBytes": 69483,
+          "decodedBytes": 222365
+        },
+        {
+          "name": "/assets/Precision-aibc3ZcF.js",
+          "transferBytes": 2678,
+          "decodedBytes": 6347
+        },
+        {
+          "name": "/assets/usePrefersReducedMotion-DMwvaXO-.js",
+          "transferBytes": 757,
+          "decodedBytes": 457
+        },
+        {
+          "name": "/assets/Precision-DE7DMHD-.css",
+          "transferBytes": 3436,
+          "decodedBytes": 10890
+        },
+        {
+          "name": "/w12/sculpture-640.webp",
+          "transferBytes": 19656,
+          "decodedBytes": 19356
+        },
+        {
+          "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
+          "transferBytes": 30392,
+          "decodedBytes": 30092
+        },
+        {
+          "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
+          "transferBytes": 132300,
+          "decodedBytes": 132000
+        },
+        {
+          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "transferBytes": 147172,
+          "decodedBytes": 146872
+        },
+        {
+          "name": "/assets/sculptureScene-B9vGH-Az.js",
+          "transferBytes": 3475,
+          "decodedBytes": 6960
+        },
+        {
+          "name": "/assets/three.module-DY4Xu2Qi.js",
+          "transferBytes": 121413,
+          "decodedBytes": 489515
+        },
+        {
+          "name": "/assets/gsap-CQw3YlLS.js",
+          "transferBytes": 27701,
+          "decodedBytes": 70450
+        },
+        {
+          "name": "/assets/ScrollTrigger-CYBul8ya.js",
+          "transferBytes": 17790,
+          "decodedBytes": 42913
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "lcpMs": 424,
+      "cls": 0.009478672985781991,
+      "resources": [
+        {
+          "name": "/assets/index-hDhp5ZLR.js",
+          "transferBytes": 69483,
+          "decodedBytes": 222365
+        },
+        {
+          "name": "/assets/Precision-aibc3ZcF.js",
+          "transferBytes": 2678,
+          "decodedBytes": 6347
+        },
+        {
+          "name": "/assets/usePrefersReducedMotion-DMwvaXO-.js",
+          "transferBytes": 757,
+          "decodedBytes": 457
+        },
+        {
+          "name": "/assets/Precision-DE7DMHD-.css",
+          "transferBytes": 3436,
+          "decodedBytes": 10890
+        },
+        {
+          "name": "/w12/sculpture-640.webp",
+          "transferBytes": 19656,
+          "decodedBytes": 19356
+        },
+        {
+          "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
+          "transferBytes": 30392,
+          "decodedBytes": 30092
+        },
+        {
+          "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
+          "transferBytes": 132300,
+          "decodedBytes": 132000
+        },
+        {
+          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "transferBytes": 147172,
+          "decodedBytes": 146872
+        },
+        {
+          "name": "/assets/sculptureScene-B9vGH-Az.js",
+          "transferBytes": 3475,
+          "decodedBytes": 6960
+        },
+        {
+          "name": "/assets/three.module-DY4Xu2Qi.js",
+          "transferBytes": 121413,
+          "decodedBytes": 489515
+        },
+        {
+          "name": "/assets/gsap-CQw3YlLS.js",
+          "transferBytes": 27701,
+          "decodedBytes": 70450
+        },
+        {
+          "name": "/assets/ScrollTrigger-CYBul8ya.js",
+          "transferBytes": 17790,
+          "decodedBytes": 42913
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

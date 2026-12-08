@@ -48,15 +48,6 @@ export default function Precision() {
         if (cancelled) return;
         gsap.registerPlugin(ScrollTrigger);
         context = gsap.context(() => {
-          // Entrance: the object settles first, the inscription follows, the caption last.
-          const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-          intro
-            // Intro and scroll tweens animate different elements so they never fight
-            // over the same property (scrolling back to the top restores full opacity).
-            .from('[data-stage] > .sp-sculpture', { opacity: 0, y: 28, duration: 2.1 }, 0)
-            .from('[data-word]', { opacity: 0, yPercent: 38, duration: 1.5, stagger: 0.14 }, 0.32)
-            .from('[data-fade]', { opacity: 0, y: 10, duration: 1.2, stagger: 0.08, clearProps: 'all' }, 0.8);
-
           // Leaving the hero: the object recedes more slowly than the page and the
           // inscription drifts up a touch, giving a quiet sense of depth.
           const leave = { trigger: '.sp-hero', start: 'top top', end: 'bottom top', scrub: 0.8 };

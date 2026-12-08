@@ -8,6 +8,60 @@
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/newsreader/opsz-italic.css';
 
+/* Metric-matched fallback for the display face, so the hero neither moves nor
+   clips while Newsreader loads (or if it never does). Vertical metrics come from
+   Newsreader's hhea table (ascent 1470, descent 530, gap 0, 2000 UPM), divided by
+   size-adjust as next/font does. size-adjust is the measured width ratio of the
+   hero words against the widest common local serif (DejaVu Serif): "Powering "
+   4.386em vs 5.123em -> 86%; italic "possibilities." 4.731em vs 6.333em -> 75%.
+   Narrower serifs (Georgia, Times) therefore render slightly small, never clipped. */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia'), local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'),
+    local('LiberationSerif'), local('Noto Serif'), local('NotoSerif'), local('DejaVu Serif'), local('DejaVuSerif');
+  size-adjust: 86%;
+  ascent-override: 85.47%;
+  descent-override: 30.81%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-style: italic;
+  /* Upright faces are the last resort: an upright fallback beats a synthesized
+     oblique of a much wider font that would clip on small screens. */
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'),
+    local('Liberation Serif Italic'), local('LiberationSerif-Italic'), local('Noto Serif Italic'), local('NotoSerif-Italic'),
+    local('DejaVu Serif Italic'), local('DejaVuSerif-Italic'), local('DejaVu Serif'), local('DejaVuSerif');
+  size-adjust: 75%;
+  ascent-override: 98%;
+  descent-override: 35.33%;
+  line-gap-override: 0%;
+}
+
+/* Same idea for the text face (Instrument Sans: ascent 970, descent 250, gap 0,
+   1000 UPM). Width ratios measured on the hero lede: Arial/Helvetica (shared
+   AFM widths) 103.23%, DejaVu Sans 90.4%. Two families, because a local font
+   cannot choose its own size-adjust inside one family; the first one present wins. */
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('Helvetica'), local('Liberation Sans'),
+    local('LiberationSans');
+  size-adjust: 103.23%;
+  ascent-override: 93.97%;
+  descent-override: 24.22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Instrument Sans Fallback DejaVu';
+  src: local('DejaVu Sans'), local('DejaVuSans');
+  size-adjust: 90.4%;
+  ascent-override: 107.3%;
+  descent-override: 27.65%;
+  line-gap-override: 0%;
+}
+
 body:has(.sp) {
   margin: 0;
   background: #0d0c0b;
@@ -24,8 +78,8 @@ body:has(.sp) {
   --accent: #b79c6c;
 
   /* Type */
-  --display: 'Newsreader Variable', 'Newsreader', Georgia, serif;
-  --text: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --display: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
+  --text: 'Instrument Sans Variable', 'Instrument Sans Fallback', 'Instrument Sans Fallback DejaVu', system-ui, sans-serif;
 
   /* Space: one 8-based scale and one gutter. */
   --s1: 8px;
@@ -133,7 +187,8 @@ body:has(.sp) {
 .sp-hero {
   position: relative;
   min-height: max(100svh, 620px);
-  padding: var(--header) var(--gutter) var(--s5);
+  /* The frame's empty headroom may pass behind the transparent header, so the object can be larger. */
+  padding: calc(var(--header) * 0.4) var(--gutter) var(--s5);
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto auto;
   isolation: isolate;
@@ -230,8 +285,11 @@ body:has(.sp) {
   letter-spacing: -0.02em;
 }
 
+/* Top-aligned word boxes keep the line box identical before and after the
+   webfont swaps in (baseline alignment with the fallback grew it by ~15%). */
 .sp-word {
   display: inline-block;
+  vertical-align: top;
 }
 
 .sp-caption {
@@ -464,6 +522,53 @@ body:has(.sp) {
     width: 100%;
     flex-wrap: wrap;
     gap: var(--s1) var(--s3);
+  }
+}
+
+/* ---------- Entrance ----------
+   CSS rather than GSAP: compositor-driven opacity/transform keyframes start at
+   first paint and keep running while the main thread is busy compiling WebGL
+   shaders, so the tagline (the LCP element) can never be held back by script. */
+@keyframes sp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes sp-word {
+  from {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+}
+
+@keyframes sp-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-stage > .sp-sculpture {
+    animation: sp-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sp-word {
+    animation: sp-word 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  }
+
+  .sp-word + .sp-word {
+    animation-delay: 0.25s;
+  }
+
+  [data-fade] {
+    animation: sp-fade 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+  }
+
+  .sp-caption [data-fade] + [data-fade] {
+    animation-delay: 0.51s;
   }
 }
 

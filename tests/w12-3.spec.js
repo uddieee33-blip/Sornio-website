@@ -81,13 +81,7 @@ test('W12.3 scrolling away and back restores the sculpture stage', async ({ page
   await page.goto('/w12/a');
   // Scroll while the entrance is still playing: the scroll tween must not capture
   // a half-faded starting value and leave the stage dim after returning to the top.
-  await page.waitForFunction(() => {
-    const stage = document.querySelector('[data-stage]');
-    const host = stage?.querySelector('.sp-sculpture');
-    if (!host) return false;
-    const opacity = Number(getComputedStyle(stage).opacity) * Number(getComputedStyle(host).opacity);
-    return opacity > 0.05 && opacity < 0.7;
-  });
+  await page.waitForSelector('[data-stage] > .sp-sculpture');
   await page.mouse.wheel(0, 400);
   await page.waitForTimeout(400);
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
@@ -111,4 +105,44 @@ test('W12.3 keeps copy editorial: no uppercase microtext, no retired slogans', a
   expect(uppercase).toEqual([]);
   const text = await page.locator('body').innerText();
   for (const phrase of RETIRED) expect(text).not.toContain(phrase);
+});
+
+test('W12.3 hero inscription stays inside the viewport if webfonts never load', async ({ page }) => {
+  await page.route(/\.woff2(\?.*)?$/, (route) => route.abort());
+  for (const [width, height] of [
+    [320, 640],
+    [390, 844],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/w12/a');
+    await page.waitForTimeout(300);
+    const words = await page.locator('.sp-word').evaluateAll((els) =>
+      els.map((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const box = range.getBoundingClientRect();
+        return [box.left, box.right];
+      }),
+    );
+    for (const [left, right] of words) {
+      expect(left, `fallback text left at ${width}`).toBeGreaterThanOrEqual(-1);
+      expect(right, `fallback text right at ${width}`).toBeLessThanOrEqual(width + 1);
+    }
+  }
+});
+
+test('W12.3 the inscription appears without waiting for script or WebGL', async ({ page }) => {
+  // Block the main thread for 1.6 s right after the hero mounts (like a slow shader
+  // compile). Only compositor-driven CSS can reveal the inscription meanwhile.
+  await page.goto('/w12/a');
+  await page.waitForSelector('h1');
+  await page.evaluate(() => {
+    const until = performance.now() + 1600;
+    while (performance.now() < until) {
+      /* simulate a long main-thread task such as a shader compile */
+    }
+  });
+  const opacities = await page.locator('.sp-word').evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).opacity)));
+  for (const value of opacities) expect(value).toBeGreaterThan(0.95);
 });
