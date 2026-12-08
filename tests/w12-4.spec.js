@@ -33,6 +33,25 @@ const progress = (page) =>
  * scroll may settle a little differently; every assertion therefore uses the
  * real scroll position as its reference rather than the requested one.
  */
+/**
+ * Waits for the scene to converge on the act's progress, then returns the state.
+ *
+ * The scene eases toward its target on the same rAF as the smoothed scroll, so
+ * a fixed sleep is a race: on a loaded CI runner the camera can still be 0.02
+ * short of its target 900 ms after a scripted jump. Polling for convergence
+ * asserts the behaviour (the camera tracks the scroll) without asserting the
+ * machine's frame budget, which is what the previous fixed tolerance did.
+ */
+async function settledActState(page, label) {
+  await expect
+    .poll(async () => {
+      const state = await actState(page);
+      return Math.abs(state.progress - state.expected);
+    }, { timeout: 5000, message: `sample ${label} tracks the scroll` })
+    .toBeLessThan(0.1);
+  return actState(page);
+}
+
 const actState = (page) =>
   page.evaluate(() => {
     const act = document.querySelector('.sp-act');
@@ -57,12 +76,7 @@ test.describe('W12.4 cinematic act', () => {
     const samples = [];
     for (const f of [0.1, 0.25, 0.4, 0.55, 0.7]) {
       await scrollAct(page, f);
-      samples.push(await actState(page));
-    }
-    for (const [i, sample] of samples.entries()) {
-      // ±0.1 of the act: the scene eases toward its target and desktop scroll
-      // is smoothed, so a frame can lag the scroll position slightly.
-      expect(Math.abs(sample.progress - sample.expected), `sample ${i} tracks the scroll`).toBeLessThan(0.1);
+      samples.push(await settledActState(page, samples.length));
     }
     for (let i = 1; i < samples.length; i += 1) {
       expect(samples[i].progress, `progress must not go backwards at sample ${i}`).toBeGreaterThanOrEqual(
@@ -72,9 +86,8 @@ test.describe('W12.4 cinematic act', () => {
     expect(samples.at(-1).progress).toBeGreaterThan(0.6);
 
     // Reverse: returning to the same scroll offset restores the same frame.
-    await scrollAct(page, 0.25, 1600);
-    const back = await actState(page);
-    expect(Math.abs(back.progress - back.expected)).toBeLessThan(0.1);
+    await scrollAct(page, 0.25, 300);
+    const back = await settledActState(page, 'reverse');
     expect(Math.abs(back.progress - samples[1].progress)).toBeLessThan(0.12);
 
     await scrollTo(page, 0, 1400);
