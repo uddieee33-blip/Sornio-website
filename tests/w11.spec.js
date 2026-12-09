@@ -113,7 +113,12 @@ test('W11 remains readable if WebGL context creation fails without reduced motio
   await page.addInitScript(() => { const original = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function(type, ...args) { if (String(type).includes('webgl')) return null; return original.call(this, type, ...args); }; });
   await page.goto('/');
   await page.locator('.w11-model').scrollIntoViewIfNeeded();
-  await expect(page.locator('.w11-model__fallback')).toBeVisible();
+  // W12.6: the static state is a poster captured from the sculpture, not the
+  // three-bar diagram (npm run poster:operations). It must be decoded, not
+  // merely present, or a broken image would pass.
+  const poster = page.locator('.w11-model__poster');
+  await expect(poster).toBeVisible();
+  expect(await poster.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
   await expect(page.getByRole('heading', { name: /Many moving parts/ })).toBeVisible();
 });
 

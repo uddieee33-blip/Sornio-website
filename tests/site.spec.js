@@ -79,14 +79,25 @@ test.describe('W11 flagship and preserved product routes', () => {
     await skipRedundantSoftwareWebGL(page);
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.locator('.w11-model').scrollIntoViewIfNeeded();
-    await expect(page.locator('.w11-model__fallback')).toBeVisible();
+    // W12.6 replaced the three-bar diagram with a poster captured from the
+    // sculpture (scripts/render-operations-poster.mjs, npm run poster:operations).
+    // The contract is unchanged — with no WebGL the chapter still shows the
+    // object rather than an empty box — but it now also checks the image
+    // actually decoded. A visible but broken <img> would satisfy the old
+    // assertion while showing a visitor nothing.
+    const poster = page.locator('.w11-model__poster');
+    await expect(poster).toBeVisible();
+    expect(await poster.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
     await expect(page.getByRole('heading', { name: /Many moving parts/ })).toBeVisible();
   });
 
   test('W11 reduced motion preserves essential content and disables WebGL', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.locator('.w11-model__fallback')).toBeVisible();
+    // Same change as the test above: the static state is a poster now.
+    const poster = page.locator('.w11-model__poster');
+    await expect(poster).toBeVisible();
+    expect(await poster.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
     await expect(page.getByTestId('operations-model')).toHaveCount(0);
     await expect(page.getByText('Every sale has a story.')).toBeVisible();
     expect(await page.evaluate(() => window.__sornioMotion?.choreography)).toBe('static');

@@ -601,8 +601,8 @@ export function AboutPage({ onNavigate }) {
           <div>
             <span className="lp-mono lp-provenance__tag">PENDING FOUNDER APPROVAL</span>
             <p>
-              The triple-bar mark and wordmark used across this site are temporary explorations
-              while final brand artwork is under founder review.
+              The folded-plane symbol and constructed wordmark used across this site are
+              temporary explorations while final brand artwork is under founder review.
             </p>
           </div>
           <AppLink className="lp-btn lp-btn--light" href="/downloads" onNavigate={onNavigate}>

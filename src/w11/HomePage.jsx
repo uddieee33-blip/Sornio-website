@@ -38,7 +38,29 @@ function Model({ reducedMotion }) {
     return () => observer.disconnect();
   }, []);
   return <div ref={ref} className="w11-model" role="img" aria-label="An abstract study of connected business records">
-    <div className="w11-model__fallback" aria-hidden="true"><span/><span/><span/></div>
+    {/*
+      * W12.6 · the static state is a rendered poster, not a diagram.
+      *
+      * W11/W12.5 drew three skewed bars as the no-WebGL state. That was abstract
+      * enough to be meaningless, and after the identity pass it read as the
+      * retired three-bar brand mark: on a phone, with software rendering, the
+      * first thing a visitor saw in this chapter was the old logo blown up to
+      * 340 px. These posters are captured from the live canvas by
+      * scripts/render-operations-poster.mjs, so the fallback, the reduced-motion
+      * state and the live canvas show the same object, and regenerate together
+      * if the geometry changes.
+      */}
+    <picture>
+      <source media="(max-width: 520px)" srcSet="/w11/operations-poster-phone.webp" />
+      <source media="(max-width: 900px)" srcSet="/w11/operations-poster-tablet.webp" />
+      <img
+        className="w11-model__poster"
+        src="/w11/operations-poster-desktop.webp"
+        alt=""
+        decoding="async"
+        aria-hidden="true"
+      />
+    </picture>
     {visible && !reducedMotion && <Suspense fallback={null}><OperationsModel /></Suspense>}
   </div>;
 }
