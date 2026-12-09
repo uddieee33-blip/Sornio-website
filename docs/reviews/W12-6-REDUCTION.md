@@ -135,11 +135,16 @@ Stated plainly, because the reduction is easy to over-claim:
 ## 6. How to check this document
 
 ```bash
-git checkout ac75f7b
+git checkout 93f9bf3          # head of the W12.6 branch at time of writing
 npm ci && npm run build && npm run preview -- --port 4173
-node scripts/measure-home-height.mjs http://127.0.0.1:4173/ 1440   # if present
+npm run measure:height http://127.0.0.1:4173/ 1440
 npm run test:browser -- tests/w11.spec.js tests/w12-5.spec.js
 ```
+
+The reduction itself landed in `ac75f7b`; later commits in the same branch
+changed the height slightly (8 429 → 8 536) by reserving the transaction stage's
+tallest step, and replaced the static sculpture. The numbers in §2 are from the
+branch head, not from the reduction commit.
 
 The tests that encode this document:
 
