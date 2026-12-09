@@ -226,8 +226,11 @@ browsers to execute.
 
 ## 8. CI and preview
 
-- Branch head: `b179396` (as written). CI runs `48400562974` and `48400548130`
-  are green on `93e0e82`; the run for `b179396` is listed in the PR comment.
+- Branch head when the code was last changed: **`86a34a0`**. The commits after
+  it change only `docs/` and `artifacts/`, so the built output is identical.
+- CI run **`48408241275`** is green on **`309b337`** — 117 passed in 5.3 minutes.
+  Runs `48400562974` and `48400548130` were green on `93e0e82`; earlier runs on
+  `b179396` are in the PR history.
 - Vercel: preview deployment is auth-protected. Its status is reported as
   observed; it is not claimed as a production approval.
 - Nothing is merged, nothing is deployed to production, no domain change.
