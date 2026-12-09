@@ -8,6 +8,22 @@ export default function OperationsModel() {
   useEffect(() => {
     const el = host.current;
     if (!el || !window.WebGLRenderingContext) return undefined;
+    // Ask the browser for a context before handing a canvas to three.js. When
+    // WebGL is blocked (a strict policy, a software-renderer fallback that has
+    // been switched off, a locked-down GPU) `new WebGLRenderer()` logs a
+    // console error of its own before throwing, so a caught exception is not
+    // enough: the static fallback would be correct but the page would still
+    // report an error a visitor's console should never contain. Probe first,
+    // release the probe context, and leave the fallback untouched if it fails.
+    let probe;
+    try {
+      const canvas = document.createElement('canvas');
+      probe = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    } catch {
+      probe = null;
+    }
+    if (!probe) return undefined;
+    probe.getExtension('WEBGL_lose_context')?.loseContext();
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' }); } catch { return undefined; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));

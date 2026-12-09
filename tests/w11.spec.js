@@ -1,14 +1,23 @@
 import { test, expect } from '@playwright/test';
 
-test('W11 carousel responds to buttons and keyboard with honest category boundaries', async ({ page }) => {
+/*
+ * W12.6 replaced the W11 sector carousel. It had three behaviours worth
+ * keeping — truthful category boundaries, keyboard operation, and no claim of
+ * sector support that does not exist — and those are now asserted against the
+ * scope ledger that replaced it. The carousel itself is gone: five industries,
+ * four of them not built, played one at a time on the flagship homepage.
+ * See docs/reviews/W12-6-REDUCTION.md for the measurement that justified it.
+ */
+test('the scope ledger states what is built, planned and not claimed', async ({ page }) => {
   await page.goto('/');
-  const carousel = page.locator('.w11-arc');
-  await expect(carousel.locator('article:not([aria-hidden="true"]) h3')).toHaveText('Retail');
-  await carousel.getByRole('button', { name: 'Next business category' }).click();
-  await expect(carousel.locator('article:not([aria-hidden="true"]) h3')).toHaveText('Hardware');
-  await expect(carousel.locator('article:not([aria-hidden="true"])')).toContainText('future direction');
-  await carousel.getByRole('button', { name: 'Next business category' }).press('ArrowRight');
-  await expect(carousel.locator('article:not([aria-hidden="true"]) h3')).toHaveText('Apparel');
+  const rows = page.locator('.w11-scope__row');
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0)).toContainText('Built and tested');
+  await expect(rows.nth(1)).toContainText('Planned');
+  await expect(rows.nth(2)).toContainText('Not claimed');
+  // The honesty boundary that matters: nothing may imply announced sector support.
+  await expect(page.locator('.w11-scope')).toContainText(/No sector-specific workflow is announced/i);
+  await expect(page.locator('.w11-industry, .w11-arc')).toHaveCount(0);
 });
 
 test('W11 retains an accessible static model and story with reduced motion and without WebGL', async ({ page }) => {
@@ -16,7 +25,10 @@ test('W11 retains an accessible static model and story with reduced motion and w
   await page.addInitScript(() => { window.WebGLRenderingContext = undefined; });
   await page.goto('/');
   await expect(page.getByRole('img', { name: 'An abstract study of connected business records' })).toBeVisible();
-  await expect(page.locator('.w11-stack__card')).toHaveCount(5);
+  // The five movements were five sticky cards; they are now a ruled ledger
+  // with identical content, so the contract follows the content, not the
+  // container that used to hold it.
+  await expect(page.locator('.w11-movements__row')).toHaveCount(5);
   await expect(page.getByText('Every sale has a story.')).toBeVisible();
 });
 
@@ -25,7 +37,7 @@ test('W11 scroll interactions mount and route changes remain usable', async ({ p
   await page.goto('/');
   await page.locator('#w11-connected-title').scrollIntoViewIfNeeded();
   await expect(page.getByTestId('operations-model')).toBeAttached();
-  await page.locator('#w11-industry-title').scrollIntoViewIfNeeded();
+  await page.locator('#w11-scope-title').scrollIntoViewIfNeeded();
   await page.getByRole('link', { name: 'Product', exact: true }).first().click();
   await expect(page).toHaveURL(/\/product$/);
   expect(errors).toEqual([]);
@@ -38,13 +50,60 @@ test.describe('W11 scroll effect contracts', () => {
     await page.evaluate(() => scrollTo(0, 400)); await page.waitForTimeout(500);
     expect(await image.evaluate(e => getComputedStyle(e).transform)).not.toBe(before);
   });
-  test('02 editorial heading is sticky on desktop', async ({ page }) => { await page.goto('/'); await expect(page.locator('.w11-editorial__heading')).toHaveCSS('position', 'sticky'); });
-  test('03 interface zoom uses perspective and a real capture', async ({ page }) => { await page.goto('/'); await expect(page.locator('.w11-product-image img')).toHaveAttribute('src', /counter-dark/); await expect(page.locator('.w11-product-intro')).toHaveCSS('perspective', '1400px'); });
+  test('02 the opening chapter keeps its heading beside the sculpture', async ({ page }) => {
+    // W12.6 merged "A lot happens in a day" into "Many moving parts" and dropped
+    // the sticky editorial column: with one chapter instead of two there is no
+    // second column to stick. The contract now checks the merged chapter exists
+    // once and carries both halves of the old pair.
+    await page.goto('/');
+    await expect(page.locator('.w11-connected')).toHaveCount(1);
+    await expect(page.locator('#w11-connected-title')).toContainText(/Many moving parts/);
+    await expect(page.locator('.w11-line-mask')).toHaveCount(3);
+    await expect(page.locator('.w11-editorial')).toHaveCount(0);
+  });
+  test('03 product evidence is a framed plate with a real capture', async ({ page }) => {
+    // W12.5's scrubbed scale sat the capture inside its own frame like a
+    // letterboxed screenshot, and put the provenance note ~900px below the
+    // thing it described. The plate now frames the capture and captions it
+    // in place; the assertion follows that.
+    await page.goto('/');
+    await expect(page.locator('.w11-plate img')).toHaveAttribute('src', /counter-dark/);
+    const caption = page.locator('.w11-plate__caption');
+    await expect(caption).toContainText(/not a native Windows screenshot/i);
+    // The caption must travel with the image, not sit a scroll below it.
+    const [img, cap] = await Promise.all([
+      page.locator('.w11-plate img').boundingBox(),
+      caption.boundingBox(),
+    ]);
+    expect(cap.y - (img.y + img.height)).toBeLessThan(80);
+  });
   test('04 editorial lines have masks and semantic text', async ({ page }) => { await page.goto('/'); await expect(page.locator('.w11-line-mask')).toHaveCount(3); await expect(page.locator('.w11-line-mask').first()).toHaveCSS('overflow', 'hidden'); });
-  test('05 sideways industry track translates during scroll', async ({ page }) => { await page.goto('/'); const track = page.locator('.w11-industry__track'); await page.locator('.w11-industry').scrollIntoViewIfNeeded(); await page.waitForTimeout(600); expect(await track.evaluate(e => getComputedStyle(e).transform)).not.toBe('none'); });
-  test('06 arc carousel changes the focused card', async ({ page }) => { await page.goto('/'); const arc = page.locator('.w11-arc'); await arc.getByRole('button', {name:'Next business category'}).click(); await expect(arc.locator('article:not([aria-hidden="true"]) h3')).toHaveText('Hardware'); });
+  test('05 the closing chapter no longer needs a marquee to state scope', async ({ page }) => {
+    // The industry marquee is gone: on the flagship it was a horizontal run of
+    // sector names that the page had no room to finish ("Retail / Hardware /
+    // Appare…"). Scope is now a ledger. This guards against a marquee creeping
+    // back in as decoration.
+    await page.goto('/');
+    await expect(page.locator('.w11-industry, .w11-industry__track, .w11-counterline__track')).toHaveCount(0);
+    await expect(page.locator('.w11-scope__ledger')).toBeVisible();
+  });
+  test('06 the removed carousel leaves no orphaned controller', async ({ page }) => {
+    // The arc carousel had its own keydown and touch handlers. If a future
+    // change revives the markup without the tests, this still fails loudly.
+    await page.goto('/');
+    await expect(page.locator('.w11-arc')).toHaveCount(0);
+    await expect(page.locator('.w11-scope__row')).toHaveCount(3);
+  });
   test('07 signature model loads after its chapter enters view', async ({ page }) => { await page.goto('/'); await page.locator('.w11-model').scrollIntoViewIfNeeded(); await expect(page.getByTestId('operations-model').locator('canvas')).toBeAttached(); });
-  test('08 workflow cards form a sticky stack', async ({ page }) => { await page.goto('/'); await expect(page.locator('.w11-stack__card')).toHaveCount(5); await expect(page.locator('.w11-stack__card').first()).toHaveCSS('position', 'sticky'); });
+  test('08 the five movements read as a ledger beside the sticky heading', async ({ page }) => {
+    // Five sticky cards occupied 1,760px to say five short things and restated
+    // each heading over ~50 words of body. The ledger keeps the content, drops
+    // the pinning, and lets the chapter heading stay put instead.
+    await page.goto('/');
+    await expect(page.locator('.w11-movements__row')).toHaveCount(5);
+    await expect(page.locator('.w11-movements__row').first()).not.toHaveCSS('position', 'sticky');
+    await expect(page.locator('.w11-workflows__intro')).toHaveCSS('position', 'sticky');
+  });
   test('09 focus frame changes authentic workspace on selection', async ({ page }) => { await page.goto('/'); const focus = page.locator('.w11-focus'); await focus.getByRole('button', {name:/See stock/}).click(); await expect(focus.locator('img:not([aria-hidden="true"])')).toHaveAttribute('src', /stock-dark/); });
   test('10 illustrative transaction allows step selection', async ({ page }) => { await page.goto('/'); const flow = page.locator('.lp-flow'); await expect(flow).toContainText(/illustrative/i); await flow.getByRole('button', { name: /Step 3/i }).click(); await expect(flow).toHaveAttribute('data-active-step', '2'); await expect(flow).toContainText('₹329.80'); });
   test('rapid and reverse scrolling keeps page usable', async ({ page }) => { const errors=[]; page.on('pageerror', e => errors.push(e.message)); await page.goto('/'); await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await page.evaluate(() => scrollTo(0, 0)); await expect(page.locator('#w11-title')).toBeVisible(); expect(errors).toEqual([]); });

@@ -96,28 +96,31 @@ test.describe('W11 flagship and preserved product routes', () => {
     const errors = attachErrorCollector(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await skipRedundantSoftwareWebGL(page);
-    await page.goto('/', { waitUntil: 'networkidle' });
+    // W12.6 removed the tabbed showcase from the homepage: it was the third of
+    // four separate presentations of the same captures. The component is still
+    // production code and still ships on /product, so its contracts run there
+    // rather than being deleted alongside the section.
+    await page.goto('/product', { waitUntil: 'networkidle' });
+    // The removed homepage section was the only markup association between
+    // these test ids; /product presents one plate at a time through its
+    // directory, so the equivalent contract is the stage frame there.
+    await page.locator('.lp-dir-btn').first().click();
+    const stageFrame = page.locator('.lp-stage-frame').first();
 
-    const frame = page.locator('#lp-showcase-panel');
-    await expect(frame).toHaveAttribute('data-media-status', 'capture-preview');
-    await expect(frame).toHaveAttribute('data-product-media', 'overviewWorkspace');
-    await expect(page.locator('.lp-win-count')).toContainText('01 / 06');
-
-    // Switch to Split payments (paper inset light capture)
-    await page.getByRole('tab', { name: /Split payments/i }).click();
-    await expect(frame).toHaveAttribute('data-media-frame', 'paper');
-    await expect(page.locator('.lp-win-count')).toContainText('03 / 06');
+    await expect(stageFrame).toHaveAttribute('data-media-status', 'capture-preview');
+    await expect(stageFrame).toHaveAttribute('data-product-media', 'overviewWorkspace');
     await expect.poll(async () =>
-      frame.locator('img').evaluate((img) => img.complete && img.naturalWidth > 500),
+      stageFrame.locator('img').evaluate((img) => img.complete && img.naturalWidth > 500),
     ).toBe(true);
 
-    // Zoom detail & status callout
-    await page.getByRole('button', { name: 'Inspect detail' }).click();
-    await expect(frame.getByRole('status')).toBeVisible();
-    await page.getByRole('button', { name: 'Reset zoom' }).click();
+    // Switch to Split payments (paper inset light capture)
+    await page.locator('.lp-dir-btn', { hasText: 'Split payments' }).click();
+    await expect(page.locator('.lp-stage-frame').first()).toHaveAttribute('data-media-frame', 'paper');
 
-    // Open full-resolution lightbox & close with Escape restoring focus
-    const expandBtn = page.getByRole('button', { name: /Expand .* capture/i });
+    // Open the full-resolution viewer & close with Escape restoring focus.
+    // /product focuses the dialog's own Close button when it opens, and puts
+    // focus back on the control that opened it when it closes.
+    const expandBtn = page.getByRole('button', { name: 'Full resolution', exact: true });
     await expandBtn.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();

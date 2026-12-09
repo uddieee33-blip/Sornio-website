@@ -1245,7 +1245,16 @@ code {
 .lp-flow__step.is-active .lp-flow__step-btn {
   background: var(--lp-surface);
   border-color: rgba(63, 214, 196, 0.42);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
+.lp-flow__step.is-active {
+  border-radius: 6px;
+  border-bottom: 1px solid rgba(63, 214, 196, 0.42);
+  background: var(--lp-surface);
+}
+.lp-flow__step.is-active .lp-flow__step-btn { border-bottom-color: transparent; }
+.lp-flow__step-detail { background: var(--lp-surface); }
 
 .lp-flow__step-label {
   font-size: 12.5px;
@@ -2893,3 +2902,84 @@ code {
     display: inline;
   }
 }
+
+/* W12.6 · Step detail: one step at a time, with the engineering note behind a
+   disclosure so it is available but never competes with the plain-language
+   description beside the live panel. */
+.lp-flow__step-detail {
+  display: grid;
+  gap: 10px;
+  padding: 0 clamp(20px, 2.4vw, 28px) clamp(20px, 2.4vw, 28px);
+  margin-top: -6px;
+}
+.lp-flow__step-detail[hidden] { display: none; }
+.lp-flow__step-more {
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+}
+.lp-flow__step-more summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--lp-text-mute);
+  border-bottom: 1px dotted rgba(236, 232, 224, 0.3);
+  padding-bottom: 2px;
+}
+.lp-flow__step-more summary::-webkit-details-marker { display: none; }
+.lp-flow__step-more summary::before {
+  content: '+';
+  font-size: 13px;
+  line-height: 1;
+}
+.lp-flow__step-more[open] summary::before { content: '−'; }
+.lp-flow__step-more summary:hover { color: var(--lp-text); }
+.lp-flow__step-more .lp-flow__step-note {
+  margin-top: 9px;
+  line-height: 1.5;
+  max-width: 46ch;
+}
+
+/* W12.6 · Full-resolution viewer on /product.
+   The homepage's tabbed showcase used to own this capability; that section was
+   removed in the reduction, so the control and its dialog move here, next to
+   the evidence they magnify. The image itself is the button so a visitor can
+   simply click the thing they want to see larger. */
+.lp-win-expand {
+  margin-left: auto;
+  font-family: var(--lp-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--lp-text-soft);
+  background: transparent;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  min-height: 26px;
+}
+.lp-win-expand:hover { color: var(--lp-head); border-color: var(--lp-text-soft); }
+.lp-win-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.lp-win-open:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: -2px; }
+.lp-lightbox__close {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--lp-head);
+  background: transparent;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  min-height: 30px;
+}
+.lp-lightbox__close:hover { border-color: var(--lp-text-soft); }
+.lp-lightbox__box img { display: block; width: 100%; height: auto; overflow: auto; }

@@ -504,9 +504,23 @@ export function TransactionFlow({ reducedMotion = false }) {
                       Step {index + 1} · {step.label}
                     </span>
                     <h3 className="lp-flow__step-title">{step.title}</h3>
-                    <p className="lp-flow__step-body">{step.body}</p>
-                    <span className="lp-flow__step-note">{step.note}</span>
                   </button>
+                  {/* W12.6 · Only the selected step explains itself.
+                      W12.5 printed all six headings, all six paragraphs and all
+                      six engineering notes at once — 1,827px of prose beside one
+                      sticky panel, which is a document, not a step-through. The
+                      unselected steps keep their heading and label so the
+                      sequence stays scannable and keyboard reachable.
+                      The detail is a sibling of the button, never a child: a
+                      disclosure nested inside a button is an invalid control
+                      and axe flags it as nested-interactive. */}
+                  <div className="lp-flow__step-detail" hidden={!isCurrent}>
+                    <p className="lp-flow__step-body">{step.body}</p>
+                    <details className="lp-flow__step-more">
+                      <summary>Implementation note</summary>
+                      <p className="lp-flow__step-note">{step.note}</p>
+                    </details>
+                  </div>
                 </li>
               );
             })}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CAPABILITY_REGISTRY,
   ENGINEERING_MILESTONES,
@@ -76,6 +76,36 @@ const SHORTCUTS = [
 export function ProductPage({ onNavigate }) {
   const [selectedId, setSelectedId] = useState(ALL_WORK_AREAS[0].id);
   const current = ALL_WORK_AREAS.find((item) => item.id === selectedId) ?? ALL_WORK_AREAS[0];
+  /*
+   * W12.6: /product is now the only place on the site with a full-resolution
+   * viewer. The homepage used to carry one inside its tabbed showcase; the
+   * section was removed as part of the reduction (four presentations of the
+   * same four captures), but the capability it offered — read a capture at
+   * 1:1, close with Escape, get focus back — is real and belongs here, beside
+   * the evidence it magnifies.
+   */
+  const [expanded, setExpanded] = useState(false);
+  const expandRef = useRef(null);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!expanded) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const timer = window.setTimeout(() => closeRef.current?.focus(), 30);
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setExpanded(false);
+        expandRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [expanded]);
 
   return (
     <main id="content">
@@ -141,15 +171,30 @@ export function ProductPage({ onNavigate }) {
                 <div className="lp-win-bar">
                   <span className="lp-win-dots" aria-hidden="true"><i /><i /><i /></span>
                   <span className="lp-mono lp-win-title">{current.windowTitle}</span>
+                  <button
+                    type="button"
+                    ref={expandRef}
+                    className="lp-win-expand"
+                    onClick={() => setExpanded(true)}
+                  >
+                    Full resolution
+                  </button>
                 </div>
                 <div className={`lp-win-viewport ${current.frame === 'paper' ? 'is-paper-inset' : ''}`}>
-                  <img
-                    src={current.src}
-                    width={current.width}
-                    height={current.height}
-                    alt={current.alt}
-                    className="lp-win-img"
-                  />
+                  <button
+                    type="button"
+                    className="lp-win-open"
+                    onClick={() => setExpanded(true)}
+                    aria-label={`Open the ${current.label} capture at full resolution`}
+                  >
+                    <img
+                      src={current.src}
+                      width={current.width}
+                      height={current.height}
+                      alt={current.alt}
+                      className="lp-win-img"
+                    />
+                  </button>
                 </div>
                 <div className="lp-win-meta">
                   <div className="lp-win-meta__copy">
@@ -162,6 +207,19 @@ export function ProductPage({ onNavigate }) {
                 <span className="lp-mono lp-provenance__tag">PROVENANCE</span>
                 <span>{MEDIA_PROVENANCE.shortDisclosure}. Replacement target: {current.replaceWith}</span>
               </p>
+              {expanded ? (
+                <div className="lp-lightbox" role="dialog" aria-modal="true" aria-label={`${current.label} capture at full resolution`}>
+                  <div className="lp-lightbox__box">
+                    <div className="lp-lightbox__head">
+                      <span className="lp-mono">{current.windowTitle}</span>
+                      <button type="button" ref={closeRef} className="lp-lightbox__close" onClick={() => setExpanded(false)}>
+                        Close
+                      </button>
+                    </div>
+                    <img src={current.src} width={current.width} height={current.height} alt={current.alt} />
+                  </div>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>
