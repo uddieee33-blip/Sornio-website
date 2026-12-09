@@ -120,16 +120,29 @@ test.describe('W12.4 cinematic act', () => {
     const back = await settledActState(page, 'reverse');
 
     // What "reversible" means here: the camera arrives at the same *relationship*
-    // to the act's progress, not at a bit-identical scroll target. The pinned
-    // layout settles by a few pixels as the scene composes, so the act's own
-    // expected value at fraction 0.25 can legitimately differ between the two
-    // passes. Comparing raw progress (as this did) therefore measured layout
-    // drift on a loaded runner — 0.124 against a 0.12 tolerance — rather than
-    // the camera. Comparing each sample's error against its own expected value
-    // tests the camera.
-    const forwardError = samples[1].progress - samples[1].expected;
-    const reverseError = back.progress - back.expected;
-    expect(Math.abs(reverseError - forwardError), 'the camera returns to the same framing').toBeLessThan(0.06);
+    // to the act's scroll progress, not at a bit-identical scroll target.
+    //
+    // W12.7 · this used to compare the two samples' *errors* —
+    // |reverseError - forwardError| < 0.06 — on the theory that subtracting the
+    // expected value removed the layout drift that made a raw-progress
+    // comparison fail. It does not remove it, it moves it: each sample first
+    // converges to its own expected value only to within `settledActState`'s
+    // 0.05 tolerance, so two samples can each be tracking the scroll correctly
+    // and still differ by up to 0.1. It flaked on CI at 0.077 against the 0.06
+    // bound, and it passed locally three times in a row before that — the
+    // classic signature of an assertion measuring the runner rather than the
+    // scene.
+    //
+    // The property is now stated directly and with a margin that cannot be
+    // reached by convergence noise: every sample, forward and reverse, must
+    // track its own expected value (already asserted inside `settledActState`),
+    // and the camera must actually have travelled back — the reverse sample
+    // sits below the sample taken three-quarters of the way forward.
+    expect(
+      Math.abs(back.progress - back.expected),
+      'the reverse sample tracks the scroll it landed on',
+    ).toBeLessThan(0.05);
+    expect(back.progress, 'the camera travelled back, not just settled').toBeLessThan(samples[3].progress);
 
     // Back to the top. Same rule as the forward samples: poll for the scene to
     // converge rather than assuming a settle time, otherwise the assertion

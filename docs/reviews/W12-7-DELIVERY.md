@@ -99,6 +99,19 @@ at 1024 / 0.0124 at 1440 at the start of the pass. Two fixed rows instead:
 **0.0043 / 0.0032 now**, and CLS at 1440 is essentially the browser's default
 box shift at load.
 
+### 2.5 A test that was measuring the runner
+
+Not a site defect, but found the same way: CI failed on `tests/w12-4.spec.js`
+"the camera rail follows the narrative and is reversible" with 0.077 against a
+0.06 bound, while the same test passed locally three times in a row. The
+assertion compared two samples' *errors* on the theory that subtracting the
+expected value removed layout drift. It does not remove it — each sample
+converges to its own expected value only to within the settle tolerance, so two
+correctly-tracked samples can differ by up to double that. The property is now
+stated directly: the reverse sample tracks its own scroll, and the camera
+actually travelled back (below the three-quarter-forward sample). Re-run clean,
+and the check no longer depends on how fast a runner eased a scroll.
+
 ---
 
 ## 3. Numbers
