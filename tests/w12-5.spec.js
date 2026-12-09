@@ -368,6 +368,43 @@ test.describe('W12.5 accessibility', () => {
     ).not.toThrow();
   });
 
+  /**
+   * W12.7 — the legal routes join the visual system.
+   *
+   * /privacy and /terms held the site's honesty commitments but rendered as an
+   * unstyled column: no eyebrow, no register, no monospace labels. A page that
+   * says "no policy is in force" should not itself look like an afterthought.
+   */
+  test('the legal routes read as part of the site, not a pasted document', async ({ page }) => {
+    for (const route of ['/privacy', '/terms']) {
+      await page.goto(route);
+      const title = await families(page, '.lp-page-hero__title');
+      expect(title, `${route} title`).toMatch(/Newsreader/i);
+      const eyebrow = await families(page, '.lp-eyebrow');
+      expect(eyebrow, `${route} eyebrow`).not.toMatch(/Newsreader/i);
+      // Each clause carries a numbered rail so the page has structure, not prose.
+      const clauses = page.locator('.lp-notice__clause');
+      expect(await clauses.count(), `${route} clause count`).toBeGreaterThanOrEqual(3);
+      const index = await families(page, '.lp-notice__index');
+      expect(index, `${route} clause index`).toMatch(/IBM Plex Mono/i);
+    }
+  });
+
+  test('the legal routes keep their honesty commitments verbatim in substance', async ({ page }) => {
+    await page.goto('/privacy');
+    const privacy = await page.locator('.lp-notice').innerText();
+    expect(privacy).toContain('sets no advertising cookies');
+    expect(privacy).toContain('SQLCipher-encrypted');
+    expect(privacy).toContain('Digital Personal Data Protection Act');
+    expect(privacy).not.toMatch(/we (collect|store|share) your data/i);
+
+    await page.goto('/terms');
+    const terms = await page.locator('.lp-notice').innerText();
+    expect(terms).toContain('Nothing on this site constitutes a commercial offer');
+    expect(terms).toContain('₹1,129.80');
+    expect(terms).toMatch(/Governing law and jurisdiction/i);
+  });
+
   test('the product contents list is keyboard operable', async ({ page }) => {
     await page.goto('/product');
     const row = page.locator('.lp-hero-index__row').nth(2);

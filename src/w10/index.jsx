@@ -111,9 +111,9 @@ export function LuminousApp() {
       case '/early-access':
         return <DownloadsPage />;
       case '/privacy':
-        return <PrivacyPage />;
+        return <PrivacyPage onNavigate={navigate} />;
       case '/terms':
-        return <TermsPage />;
+        return <TermsPage onNavigate={navigate} />;
       default:
         return <NotFoundPage onNavigate={navigate} />;
     }

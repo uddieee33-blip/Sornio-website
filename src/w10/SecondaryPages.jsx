@@ -864,8 +864,63 @@ export function DownloadsPage() {
 
 /* ============================================================================
    /privacy & /terms — Honest "Awaiting legal review" (zero fabricated clauses)
+
+   W12.7 · These two routes were the last pages still rendering as a bare column
+   of prose: no eyebrow line, no numbered structure, no monospace labels. That
+   read as unfinished next to /reliability and /whats-new, which is the wrong
+   impression for the pages that carry the site's honesty commitments.
+
+   The layout is now the site's register: a numbered rail of monospace clauses
+   with the statement itself in the serif. The clause text is unchanged — every
+   sentence still says only what is true today, and the third clause of each page
+   is still a list of what legal counsel must supply before launch.
    ============================================================================ */
-export function PrivacyPage() {
+
+function LegalNotice({ clauses, closing }) {
+  return (
+    <>
+      <section className="lp-section">
+        <div className="lp-wrap lp-notice">
+          {clauses.map((clause, index) => (
+            <article key={clause.title} className="lp-notice__clause">
+              <div className="lp-notice__rail">
+                <span className="lp-mono lp-notice__index">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="lp-mono lp-notice__tag">{clause.tag}</span>
+              </div>
+              <div className="lp-notice__body">
+                <h2>{clause.title}</h2>
+                {clause.body ? <p>{clause.body}</p> : null}
+                {clause.items ? (
+                  <ul className="lp-plain-list">
+                    {clause.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="lp-section lp-section--tinted">
+        <div className="lp-wrap lp-callout-row">
+          <div>
+            <span className="lp-mono lp-provenance__tag">{closing.tag}</span>
+            <p>{closing.body}</p>
+          </div>
+          <AppLink className="lp-text-link" href={closing.href} onNavigate={closing.onNavigate}>
+            {closing.label} <ArrowIcon size={15} />
+          </AppLink>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function PrivacyPage({ onNavigate }) {
   return (
     <main id="content">
       <PageHero
@@ -875,38 +930,46 @@ export function PrivacyPage() {
         lede="No official Privacy Policy has been published yet. Rather than printing placeholder or AI-generated legal clauses, this page states exactly what is true today."
         meta={
           <span className="lp-mono lp-tier-pill is-pending_qualification">
-            Awaiting legal counsel & founder approval
+            Awaiting legal counsel &amp; founder approval
           </span>
         }
       />
 
-      <section className="lp-section">
-        <div className="lp-wrap lp-essay">
-          <h2>What this preview website does</h2>
-          <p>
-            This static development preview sets no advertising cookies, loads no third-party
-            analytics or tracking scripts, and uses self-hosted fonts bundled with the site. The
-            early-access form on the Downloads page does not send or store any submission.
-          </p>
-          <h2>What the desktop software does (engineering design)</h2>
-          <p>
-            The in-development Sornio Windows application stores shop records locally inside a
-            SQLCipher-encrypted database on the user’s computer and works offline without sending
-            invoices to a remote server.
-          </p>
-          <h2>Required before commercial launch</h2>
-          <ul className="lp-plain-list">
-            <li>Legal entity name, registered Indian business address and grievance officer details</li>
-            <li>Review under the Digital Personal Data Protection Act (India) before collecting emails or support inquiries</li>
-            <li>Explicit policy covering any future optional cloud backup or multi-device sync features</li>
-          </ul>
-        </div>
-      </section>
+      <LegalNotice
+        clauses={[
+          {
+            tag: 'This website',
+            title: 'What this preview website does',
+            body: 'This static development preview sets no advertising cookies, loads no third-party analytics or tracking scripts, and uses self-hosted fonts bundled with the site. The early-access form on the Downloads page does not send or store any submission.',
+          },
+          {
+            tag: 'Desktop app',
+            title: 'What the desktop software does (engineering design)',
+            body: 'The in-development Sornio Windows application stores shop records locally inside a SQLCipher-encrypted database on the user’s computer and works offline without sending invoices to a remote server.',
+          },
+          {
+            tag: 'Not yet supplied',
+            title: 'Required before commercial launch',
+            items: [
+              'Legal entity name, registered Indian business address and grievance officer details',
+              'Review under the Digital Personal Data Protection Act (India) before collecting emails or support inquiries',
+              'Explicit policy covering any future optional cloud backup or multi-device sync features',
+            ],
+          },
+        ]}
+        closing={{
+          tag: 'NO POLICY IS IN FORCE',
+          body: 'This page is a statement of current status, not a privacy policy. Nothing above should be read as a commitment we have not yet been able to have reviewed by counsel. The reviewed policy will replace this page before any email address is collected.',
+          href: '/support',
+          label: 'Where to raise a question',
+          onNavigate,
+        }}
+      />
     </main>
   );
 }
 
-export function TermsPage() {
+export function TermsPage({ onNavigate }) {
   return (
     <main id="content">
       <PageHero
@@ -916,34 +979,42 @@ export function TermsPage() {
         lede="Official Terms of Use and desktop software licensing terms are not yet published. They will be reviewed by qualified legal counsel and approved by the founder before public release."
         meta={
           <span className="lp-mono lp-tier-pill is-pending_qualification">
-            Awaiting legal counsel & founder approval
+            Awaiting legal counsel &amp; founder approval
           </span>
         }
       />
 
-      <section className="lp-section">
-        <div className="lp-wrap lp-essay">
-          <h2>Current website status</h2>
-          <p>
-            This website is a pre-release development preview of Sornio. Nothing on this site
-            constitutes a commercial offer, pricing commitment, download release, warranty, or
-            statutory tax-compliance certification.
-          </p>
-          <h2>Illustrative content notice</h2>
-          <p>
-            Sample bill figures (such as ₹1,129.80), shop names and customer accounts are
-            illustrative. Desktop captures reflect running development software backed by synthetic
-            test data.
-          </p>
-          <h2>Required before commercial launch</h2>
-          <ul className="lp-plain-list">
-            <li>Approved desktop software license agreement and support terms</li>
-            <li>Statutory GST invoice liability and accounting responsibility disclosures</li>
-            <li>Refund, billing and subscription terms if commercial pricing is introduced</li>
-            <li>Governing law and jurisdiction approved by legal counsel</li>
-          </ul>
-        </div>
-      </section>
+      <LegalNotice
+        clauses={[
+          {
+            tag: 'Status',
+            title: 'Current website status',
+            body: 'This website is a pre-release development preview of Sornio. Nothing on this site constitutes a commercial offer, pricing commitment, download release, warranty, or statutory tax-compliance certification.',
+          },
+          {
+            tag: 'Evidence',
+            title: 'Illustrative content notice',
+            body: 'Sample bill figures (such as ₹1,129.80), shop names and customer accounts are illustrative. Desktop captures reflect running development software backed by synthetic test data.',
+          },
+          {
+            tag: 'Not yet supplied',
+            title: 'Required before commercial launch',
+            items: [
+              'Approved desktop software license agreement and support terms',
+              'Statutory GST invoice liability and accounting responsibility disclosures',
+              'Refund, billing and subscription terms if commercial pricing is introduced',
+              'Governing law and jurisdiction approved by legal counsel',
+            ],
+          },
+        ]}
+        closing={{
+          tag: 'NO TERMS ARE IN FORCE',
+          body: 'No licence, warranty or service commitment exists today because no software has been released. These terms will be published here, with a revision date, only after counsel review and founder approval.',
+          href: '/product',
+          label: 'What Sornio actually is today',
+          onNavigate,
+        }}
+      />
     </main>
   );
 }
