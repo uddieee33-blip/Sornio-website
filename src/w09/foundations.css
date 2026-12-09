@@ -6,13 +6,12 @@
    *instrument*, never a mood board.
    ============================================================ */
 
-@font-face {
-  font-family: 'Schibsted Grotesk Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 900;
-  src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2-variations');
-}
+/* W12.6 · the Schibsted Grotesk @font-face is gone, and so is its package.
+   W12.5 stopped the public routes pointing at it but left the declaration and
+   the dependency in place, pointing at a woff2 that was never bundled. A face
+   declared and never loaded is exactly the trap the type contract exists to
+   catch, and an unused package is a dependency that can only rot. The archived
+   W09 concept routes now use Instrument Sans like everything else. */
 @font-face {
   font-family: 'Instrument Sans Variable';
   font-style: normal;
@@ -56,7 +55,7 @@
   --w09-ease-out: cubic-bezier(.16, .84, .24, 1);
 
   /* Type roles — display, text, numeral, label */
-  --type-display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --type-display: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
   --type-text: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
   --type-num: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
   --type-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;

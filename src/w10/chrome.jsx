@@ -1,8 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
+import {
+  SYMBOL_PATH,
+  WORDMARK_PATH,
+  LOCKUP_VIEWBOX,
+  LOCKUP_SYMBOL_TRANSFORM,
+  LOCKUP_WORDMARK_TRANSFORM,
+} from '../w12/identity';
 
 /**
- * Temporary Sornio brand mark (documented as temporary in public/brand/asset-guide.md).
- * Kept visually consistent with approved W09 Concept A until founder approves final artwork.
+ * The Sornio symbol: the folded-plane S from `public/brand/w12-3/`.
+ *
+ * W09 → W12.5 the chrome drew three rotated rounded bars, which read as a
+ * generic glyph at 20 px and had nothing to do with the wordmark beside it.
+ * This is the same geometry as the identity masters — the path is imported, not
+ * redrawn — so the header, the favicon and the app icon cannot drift apart.
+ *
+ * Still provisional: `public/brand/asset-guide.md` and the footer say so, and
+ * the brief for this milestone explicitly forbids presenting it as final.
  */
 export function SornioMark({ size = 21, className = '' }) {
   return (
@@ -10,15 +24,36 @@ export function SornioMark({ size = 21, className = '' }) {
       className={className}
       width={size}
       height={size}
-      viewBox="0 0 28 28"
+      viewBox="2.55 4 42.9 40"
       fill="none"
       aria-hidden="true"
       focusable="false"
     >
-      <g transform="rotate(-27 14 14)" fill="currentColor">
-        <rect x="5" y="7" width="4" height="14" rx="2" />
-        <rect x="12" y="3" width="4" height="22" rx="2" />
-        <rect x="19" y="10" width="4" height="11" rx="2" />
+      <path d={SYMBOL_PATH} fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * Symbol plus wordmark, drawn as one path set from the same identity module.
+ * Used where the brand has room: the footer and the mobile menu.
+ */
+export function SornioLockup({ height = 22, className = '' }) {
+  return (
+    <svg
+      className={className}
+      height={height}
+      viewBox={LOCKUP_VIEWBOX}
+      fill="none"
+      role="img"
+      aria-label="Sornio"
+      focusable="false"
+    >
+      <g fill="currentColor">
+        <g transform={LOCKUP_SYMBOL_TRANSFORM}>
+          <path d={SYMBOL_PATH} />
+        </g>
+        <path transform={LOCKUP_WORDMARK_TRANSFORM} d={WORDMARK_PATH} />
       </g>
     </svg>
   );
@@ -292,8 +327,11 @@ export function SiteFooter({ onNavigate }) {
       <div className="lp-wrap lp-footer__grid">
         <div className="lp-footer__brand">
           <AppLink className="lp-brand" href="/" onNavigate={onNavigate} aria-label="Sornio home">
-            <SornioMark size={20} className="lp-brand__mark" />
-            <span>sornio</span>
+            {/* W12.6 · the footer carries the drawn lockup rather than the mark
+                plus typeset text. The lockup is the identity master's own
+                spacing, so this is the one place on the site where the symbol
+                and the wordmark are shown at their real relationship. */}
+            <SornioLockup height={19} className="lp-brand__lockup" />
           </AppLink>
           <p className="lp-footer__tag">
             Powering possibilities. Offline-first desktop retail software for Indian shops, in development.

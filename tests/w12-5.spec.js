@@ -55,11 +55,20 @@ test.describe('W12.5 editorial system', () => {
     expect(kicker).not.toMatch(/Newsreader/i);
   });
 
-  test('the site is set in exactly two voices: a serif and one sans', async ({ page }) => {
+  test('the site is set in exactly three roles: a serif voice, one sans and a numeric face', async ({ page }) => {
     // W12.5 shipped with a third family still in the display slot: small
     // headings on /about, /reliability and /downloads resolved to Schibsted
     // Grotesk while the body was Instrument Sans — two humanist grotesks on
     // one page. Both were declared, so the loaded-family contract passed.
+    //
+    // W12.6 renamed this test to say what it actually guards. The brief calls
+    // for a two-family system — Newsreader for the voice, Instrument Sans for
+    // everything else. Archivo is a standing, deliberate exception declared in
+    // W09 and kept for a single role: tabular figures in the transaction
+    // evidence, where proportional digits make a column of rupee amounts jump.
+    // Removing it would mean setting money in the same face as body copy, which
+    // is a worse outcome than a third face used only for numbers. It is not an
+    // unexamined extra, which is what the old name implied.
     const allowed = [/^Newsreader/, /^Instrument Sans/, /^Archivo/, /^IBM Plex Mono/, /^Newsreader Fallback/];
     for (const path of ['/', '/product', '/reliability', '/about', '/downloads']) {
       await page.goto(path);
