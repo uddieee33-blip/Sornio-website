@@ -131,7 +131,8 @@ removed `@fontsource-variable/schibsted-grotesk`, which was still declared in th
 archived W09 sheet pointing at a woff2 that was never bundled.
 
 **Pass 4 — the one that mattered most.** Rendered the chapter at 390 and 768 with
-WebGL disabled. The fallback was three skewed bars: after the identity pass,
+WebGL disabled (`artifacts/w12-6/sculpture-fallback-390-before-after.png` is the
+pair, phone width, left = before). The fallback was three skewed bars: after the identity pass,
 indistinguishable from the retired three-bar mark, at 340 px, on a phone. It was
 the first thing a phone visitor saw. Replaced with a poster captured from the
 live canvas (`npm run poster:operations`), one crop per breakpoint, faded out
@@ -140,6 +141,9 @@ had silently dropped the leading dot from `.w11-product-intro`, disabling a
 132 px rhythm rule; the build looked fine and the section spacing was wrong.
 
 ## 6. Identity
+
+Rendered evidence: `artifacts/w12-6/identity-header-1440.png`,
+`identity-header-390.png`, `identity-footer-1440.png`, `identity-footer-390.png`.
 
 Symbol, wordmark, lockup, favicon and app icon come from the W12.3 masters via
 `src/w12/identity.js`. The chrome imports the path data rather than redrawing it,
