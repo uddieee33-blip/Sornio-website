@@ -75,6 +75,7 @@ const SHORTCUTS = [
 
 export function ProductPage({ onNavigate }) {
   const [selectedId, setSelectedId] = useState(ALL_WORK_AREAS[0].id);
+  const railRef = useRef(null);
   const current = ALL_WORK_AREAS.find((item) => item.id === selectedId) ?? ALL_WORK_AREAS[0];
   /*
    * W12.6: /product is now the only place on the site with a full-resolution
@@ -145,7 +146,7 @@ export function ProductPage({ onNavigate }) {
       <section className="lp-section">
         <div className="lp-wrap">
           <div className="lp-dir-layout">
-            <aside className="lp-dir-rail" aria-label="Workspace directory">
+            <aside className="lp-dir-rail" aria-label="Workspace directory" ref={railRef}>
               <span className="lp-mono lp-dir-rail__head">DESKTOP SCREENS ({ALL_WORK_AREAS.length})</span>
               {ALL_WORK_AREAS.map((item) => (
                 <button
@@ -153,7 +154,14 @@ export function ProductPage({ onNavigate }) {
                   type="button"
                   className={`lp-dir-btn ${selectedId === item.id ? 'is-active' : ''}`}
                   aria-pressed={selectedId === item.id}
-                  onClick={() => setSelectedId(item.id)}
+                  onClick={(event) => {
+                    setSelectedId(item.id);
+                    // On a phone the rail is a horizontal strip that overflows;
+                    // choosing a workspace further along it must bring the
+                    // button into view. `block: 'nearest'` keeps the page where
+                    // it is, so the capture underneath does not jump.
+                    event.currentTarget.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+                  }}
                 >
                   <strong>{item.label}</strong>
                   <span>{item.windowTitle.replace('Sornio · ', '')}</span>
@@ -334,6 +342,10 @@ function TierLedger() {
 
 export function ReliabilityPage() {
   const [filter, setFilter] = useState('all');
+  const counts = CAPABILITY_REGISTRY.reduce((acc, entry) => {
+    acc[entry.tier] = (acc[entry.tier] ?? 0) + 1;
+    return acc;
+  }, {});
   const visibleRows =
     filter === 'all'
       ? CAPABILITY_REGISTRY
@@ -356,55 +368,81 @@ export function ReliabilityPage() {
         }
       />
 
-      {/* Filterable 6-tier Capability Registry */}
+      {/*
+        * W12.6 · The registry, rebuilt as a verifiable record rather than a list
+        * of cards.
+        *
+        * W12.5 rendered fifteen identical bordered boxes, each with a heading,
+        * a paragraph, a boundary sentence, a file list and a run list at the
+        * same weight. Read top to bottom, nothing was more important than
+        * anything else, and the page read as a transcript. The composition now
+        * is a table with one visible spine: a running index, the claim, the
+        * tier, the summary, then the boundary and the proof as indented
+        * appendix lines. The boundary keeps its own label because a claim
+        * without its limit is the thing this page exists to prevent.
+        */}
       <section className="lp-section" id="registry" aria-labelledby="lp-reg-heading">
         <div className="lp-wrap">
           <div className="lp-head lp-head--tight">
             <span className="lp-eyebrow">Capability registry</span>
             <h2 id="lp-reg-heading" className="lp-h2">Six verification tiers.</h2>
+            <p className="lp-lede">
+              Every row states what has been verified, in which tier, and where the evidence stops.
+              Nothing appears in a higher tier than its proof.
+            </p>
           </div>
 
           <div className="lp-filter-bar" role="group" aria-label="Filter capabilities by verification tier">
-            {TIER_FILTERS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={filter === item.id}
-                className={`lp-filter-btn ${filter === item.id ? 'is-active' : ''}`}
-                onClick={() => setFilter(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="lp-registry-list">
-            {visibleRows.map((entry) => {
-              const tier = STATUS_TIERS[entry.tier];
+            {TIER_FILTERS.map((item) => {
+              const count = item.id === 'all' ? CAPABILITY_REGISTRY.length : counts[item.id] ?? 0;
               return (
-                <article
-                  key={entry.id}
-                  className={`lp-reg-item ${entry.noneYet ? 'is-empty-tier' : ''}`}
-                  data-tier={entry.tier}
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={filter === item.id}
+                  className={`lp-filter-btn ${filter === item.id ? 'is-active' : ''}`}
+                  onClick={() => setFilter(item.id)}
                 >
-                  <div className="lp-reg-item__top">
-                    <h3>{entry.area}</h3>
-                    <span className={`lp-mono lp-tier-pill is-${entry.tier}`}>
-                      {entry.noneYet ? 'None publicly released' : tier.shortLabel}
-                    </span>
-                  </div>
-                  <p className="lp-reg-item__summary">{entry.summary}</p>
-                  <p className="lp-reg-item__boundary">
-                    <strong>Boundary:</strong> {entry.boundary}
-                  </p>
-                  <div className="lp-reg-item__meta">
-                    <span className="lp-mono">{entry.sources.join(' · ')}</span>
-                    <span className="lp-mono lp-reg-item__ev">{entry.evidence}</span>
-                  </div>
-                </article>
+                  {item.label}
+                  <span className="lp-filter-btn__count">{count}</span>
+                </button>
               );
             })}
           </div>
+
+          <ol className="lp-register">
+            {visibleRows.map((entry, index) => {
+              const tier = STATUS_TIERS[entry.tier];
+              return (
+                <li
+                  key={entry.id}
+                  className={`lp-register__row ${entry.noneYet ? 'is-empty-tier' : ''}`}
+                  data-tier={entry.tier}
+                >
+                  <span className="lp-register__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="lp-register__body">
+                    <div className="lp-register__claim">
+                      <h3>{entry.area}</h3>
+                      <span className={`lp-mono lp-register__tier is-${entry.tier}`}>
+                        {entry.noneYet ? 'None publicly released' : tier.shortLabel}
+                      </span>
+                    </div>
+                    <p className="lp-register__summary">{entry.summary}</p>
+                    <p className="lp-register__boundary">
+                      <span className="lp-mono lp-register__label">Boundary</span>
+                      {entry.boundary}
+                    </p>
+                    <div className="lp-register__proof">
+                      <span className="lp-register__sources">{entry.sources.join('  ·  ')}</span>
+                      <span className="lp-register__evidence">{entry.evidence}</span>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
@@ -544,14 +582,17 @@ export function AboutPage({ onNavigate }) {
             <span className="lp-eyebrow">Principles</span>
             <h2 className="lp-h2">Four rules we build by.</h2>
           </div>
-          <div className="lp-principles">
-            {PRINCIPLES.map((item) => (
-              <div key={item.title} className="lp-principle">
+          <ol className="lp-principles">
+            {PRINCIPLES.map((item, index) => (
+              <li key={item.title} className="lp-principle">
+                <span className="lp-principle__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -645,6 +686,9 @@ export function SupportPage({ onNavigate }) {
    /whats-new — Verified engineering timeline (merged vs open draft PRs)
    ============================================================================ */
 export function WhatsNewPage() {
+  const merged = ENGINEERING_MILESTONES.filter((item) => item.merged).length;
+  const inReview = ENGINEERING_MILESTONES.length - merged;
+
   return (
     <main id="content">
       <PageHero
@@ -656,9 +700,31 @@ export function WhatsNewPage() {
 
       <section className="lp-section">
         <div className="lp-wrap">
+          {/*
+            * W12.6 · A log needs a schema before it needs cards. The count line
+            * says how much has actually landed versus how much is only proposed,
+            * which is the distinction a changelog usually blurs.
+            */}
+          <div className="lp-log-head">
+            <div className="lp-log-head__count">
+              <span className="lp-log-head__figure">{merged}</span>
+              <span className="lp-log-head__label">merged to main</span>
+            </div>
+            <div className="lp-log-head__count">
+              <span className="lp-log-head__figure">{inReview}</span>
+              <span className="lp-log-head__label">in review, not merged</span>
+            </div>
+            <p className="lp-log-head__note">
+              Entries are listed newest first. A commit hash is shown so any claim can be checked
+              against the product repository directly.
+            </p>
+          </div>
           <ol className="lp-timeline">
             {ENGINEERING_MILESTONES.map((item) => (
-              <li key={item.id} className="lp-timeline__item">
+              <li
+                key={item.id}
+                className={`lp-timeline__item ${item.merged ? 'is-merged' : 'is-review'}`}
+              >
                 <div className="lp-timeline__date">
                   <span>{item.date}</span>
                   <span className={`lp-mono lp-tier-pill ${item.merged ? 'is-installed_windows_verified' : 'is-implemented'}`}>

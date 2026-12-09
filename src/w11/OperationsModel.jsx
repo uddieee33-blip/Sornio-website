@@ -1,31 +1,105 @@
 import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
 
-// A layered register: plates represent a transaction, stock, payment and records.
-// It is a visual metaphor, not a rendering of the Sornio interface.
+/**
+ * W12.6 · three.js is loaded on demand, not with the module.
+ *
+ * W12.5 imported three at the top of this file, so the sculpture's chunk
+ * carried the whole library on the critical path. Measured on a 1440 viewport
+ * with a CPU profile, first load produced an 882 ms long task, 860 ms of it
+ * inside this module and almost all of that parsing and evaluating three.js
+ * before a single shader was compiled. Nothing here needs three.js until the
+ * sculpture is about to be seen, so the library is imported when the host is
+ * one viewport away, and the shader program is compiled asynchronously through
+ * KHR_parallel_shader_compile where the driver exposes it. The static
+ * fallback stays visible throughout: no layout depends on the canvas.
+ */
 export default function OperationsModel() {
   const host = useRef(null);
   useEffect(() => {
     const el = host.current;
     if (!el || !window.WebGLRenderingContext) return undefined;
-    // Ask the browser for a context before handing a canvas to three.js. When
-    // WebGL is blocked (a strict policy, a software-renderer fallback that has
-    // been switched off, a locked-down GPU) `new WebGLRenderer()` logs a
-    // console error of its own before throwing, so a caught exception is not
-    // enough: the static fallback would be correct but the page would still
-    // report an error a visitor's console should never contain. Probe first,
-    // release the probe context, and leave the fallback untouched if it fails.
-    let probe;
-    try {
-      const canvas = document.createElement('canvas');
-      probe = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    } catch {
-      probe = null;
-    }
-    if (!probe) return undefined;
-    probe.getExtension('WEBGL_lose_context')?.loseContext();
-    let renderer;
-    try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' }); } catch { return undefined; }
+    let cancelled = false;
+    let teardown;
+
+    const start = async () => {
+      let THREE;
+      try {
+        THREE = await import('three');
+      } catch {
+        return;
+      }
+      if (cancelled) return;
+      teardown = await mount(THREE, el);
+    };
+
+    // Wait for the section to approach the viewport before paying for the
+    // library. An observer rather than a timer: the chapter is inside the
+    // homepage, so on a fast scroll the import starts sooner and on a bounce
+    // it never starts at all.
+    const arm = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          arm.disconnect();
+          start();
+        }
+      },
+      { rootMargin: '100% 0px' },
+    );
+    arm.observe(el);
+
+    return () => {
+      cancelled = true;
+      arm.disconnect();
+      teardown?.();
+    };
+  }, []);
+  return <div ref={host} className="w11-operations-model" data-testid="operations-model" aria-hidden="true" />;
+}
+
+// A layered register: plates represent a transaction, stock, payment and records.
+// It is a visual metaphor, not a rendering of the Sornio interface.
+const CONTEXT_ATTRIBUTES = {
+  alpha: true,
+  antialias: true,
+  depth: true,
+  stencil: false,
+  premultipliedAlpha: true,
+  preserveDrawingBuffer: false,
+  powerPreference: 'low-power',
+  failIfMajorPerformanceCaveat: false,
+};
+
+async function mount(THREE, el) {
+
+  // One context, created here and handed to three.js.
+  //
+  // W12.5 constructed `new THREE.WebGLRenderer()` directly. When WebGL is
+  // unavailable (a strict policy, a disabled software rasteriser, a locked-down
+  // GPU) three logs a console error of its own before throwing, so a try/catch
+  // left a page error behind. The W12.6 first pass fixed that by probing with a
+  // throwaway canvas and releasing it with WEBGL_lose_context — correct, but it
+  // tore down the driver process only to initialise a second one immediately
+  // after: measured 966 ms for the renderer after a 7 ms probe.
+  //
+  // Getting the context from the canvas we are about to use removes both
+  // problems. There is no error path for three to log, because the renderer
+  // never calls getContext itself; there is no second initialisation, because
+  // there is no second context. If the context is null we return early and the
+  // static fallback stays, which is the intended behaviour.
+  const canvas = document.createElement('canvas');
+  let context;
+  try {
+    context = canvas.getContext('webgl2', CONTEXT_ATTRIBUTES) || canvas.getContext('webgl', CONTEXT_ATTRIBUTES);
+  } catch {
+    context = null;
+  }
+  if (!context) return undefined;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true, powerPreference: 'low-power' });
+  } catch {
+    return undefined;
+  }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -57,11 +131,23 @@ export default function OperationsModel() {
     const resize = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
     const scroll = () => { const r = el.getBoundingClientRect(); progress = THREE.MathUtils.clamp((window.innerHeight - r.top) / (window.innerHeight + r.height), 0, 1); };
     const draw = () => { frame = 0; if (!visible || document.hidden || disposed) return; group.rotation.y = -.22 + progress * .7; group.rotation.x = .08 + progress * .12; plates.forEach((p,i) => { p.position.y = (i - 1.5) * (.35 + progress * .17); }); renderer.render(scene, camera); frame = requestAnimationFrame(draw); };
-    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible && !frame) draw(); else if (!visible && frame) { cancelAnimationFrame(frame); frame = 0; } });
+    // `ready` gates the first frame on the shader program being compiled, so the
+    // frame that becomes visible is not also the frame that blocks for compile.
+    let ready = false;
+    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible && ready && !frame) draw(); else if (!visible && frame) { cancelAnimationFrame(frame); frame = 0; } });
     const ro = new ResizeObserver(resize); io.observe(el); ro.observe(el);
     const visibility = () => { if (!document.hidden && visible && !frame) draw(); };
     window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('visibilitychange', visibility); resize(); scroll();
-    return () => { disposed = true; cancelAnimationFrame(frame); io.disconnect(); ro.disconnect(); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', visibility); group.traverse(o => o.geometry?.dispose()); dark.dispose(); edge.dispose(); inset.dispose(); renderer.dispose(); renderer.domElement.remove(); };
-  }, []);
-  return <div ref={host} className="w11-operations-model" data-testid="operations-model" aria-hidden="true" />;
+    // KHR_parallel_shader_compile lets the driver compile while the main thread
+    // keeps painting. Only used when the context actually reports it: calling
+    // compileAsync without the extension makes three.js log a warning of its
+    // own, and a warning a visitor cannot act on is still noise in the console.
+    // Without it, the first render compiles synchronously — measured 24 ms here.
+    if (context.getExtension('KHR_parallel_shader_compile')) {
+      try { await renderer.compileAsync(scene, camera); } catch { /* fall through to sync compile */ }
+    }
+    if (disposed) return undefined;
+    ready = true;
+    if (visible && !frame) draw();
+    return () => { disposed = true; cancelAnimationFrame(frame); io.disconnect(); ro.disconnect(); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', visibility); group.traverse((o) => o.geometry?.dispose()); dark.dispose(); edge.dispose(); inset.dispose(); renderer.dispose(); renderer.domElement.remove(); };
 }

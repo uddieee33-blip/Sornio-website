@@ -15,7 +15,8 @@
     "measure:production": "node scripts/measure-production.mjs",
     "evidence:w12-4": "node scripts/capture-w12-4.mjs",
     "compare:w12-4": "python3 scripts/w12-4-compare.py /tmp",
-    "evidence:w12-5": "node scripts/capture-w12-5.mjs"
+    "evidence:w12-5": "node scripts/capture-w12-5.mjs",
+    "measure:height": "node scripts/measure-home-height.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

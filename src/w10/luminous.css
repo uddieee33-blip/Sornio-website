@@ -2378,6 +2378,16 @@ code {
     overflow-x: auto;
     padding-bottom: 6px;
   }
+  /* W12.6 · the rail is a horizontal strip on small screens; without a width
+     floor the flex children shrink to one character per line and the strip
+     reads as an unreadable column of words. */
+  .lp-dir-rail > * { flex: 0 0 auto; }
+  /* On the phone the strip is a tab bar: names only. The sub-caption is
+     dropped rather than squeezed, since every entry already names its workspace
+     and the caption underneath the capture repeats it. */
+  .lp-dir-btn { width: auto; min-width: 0; white-space: nowrap; }
+  .lp-dir-btn span { display: none; }
+  .lp-dir-rail__head { white-space: nowrap; }
   .lp-dir-rail__head { display: none; }
   .lp-dir-btn { flex: 0 0 auto; min-width: 150px; }
   .lp-close__inner { grid-template-columns: 1fr; gap: 12px; }
@@ -2653,7 +2663,7 @@ code {
 }
 
 .lp-hero-index__num {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--lp-text-mute);
 }
@@ -2744,7 +2754,7 @@ code {
 
 .lp-tier-ledger__head {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--lp-text-mute);
@@ -2912,6 +2922,19 @@ code {
   padding: 0 clamp(20px, 2.4vw, 28px) clamp(20px, 2.4vw, 28px);
   margin-top: -6px;
 }
+
+/* W12.6 · every step reserves the room its own detail needs.
+   The detail is only in the DOM for the active step, so the list still changed
+   height as the reader scrolled (840 → 864 px) even after the stage was fixed.
+   Each step now carries the height of the tallest detail at its width, off the
+   measurement below, so switching steps never moves the page.
+   Measured detail heights at 1440: 0 → 95, 1 → 192, 2 → 140, 3 → 134,
+   4 → 111, 5 → 122. At ≤960 px they are shorter; the single override covers
+   the difference without a second set of magic numbers per step. */
+/* Reserve inside the detail, not the row: a row-level floor made every card
+   196 px tall (the page grew 400 px). The detail is only visible for the active
+   step, so a floor there gives one predictable height and nothing else moves. */
+@media (min-width: 961px) { .lp-flow__step-detail { min-height: 200px; } }
 .lp-flow__step-detail[hidden] { display: none; }
 .lp-flow__step-more {
   font-size: 12.5px;
@@ -2949,7 +2972,7 @@ code {
 .lp-win-expand {
   margin-left: auto;
   font-family: var(--lp-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--lp-text-soft);
   background: transparent;
@@ -2983,3 +3006,217 @@ code {
 }
 .lp-lightbox__close:hover { border-color: var(--lp-text-soft); }
 .lp-lightbox__box img { display: block; width: 100%; height: auto; overflow: auto; }
+
+/* W12.6 · the transaction stage holds one height across all six steps.
+   Each step renders a different visual (three line items, a split tender, a
+   stock ledger, the day position). Measured inner heights: 318–450 px at 1440,
+   280–438 at 768, 335–591 at 390. Without a floor the section grew and shrank
+   as the reader scrolled, which moved everything below it by up to 300 px on a
+   phone — a real layout shift, not a theoretical one. The floor is the tallest
+   step at that width rounded up. The visual is centred inside it, so the extra
+   space reads as margin rather than as a hole. */
+.lp-flow__stage-body { min-height: 460px; }
+@media (max-width: 960px) { .lp-flow__stage-body { min-height: 470px; } }
+@media (max-width: 768px) { .lp-flow__stage-body { min-height: 600px; } }
+
+/* W12.6 · /reliability: the capability registry as a record.
+   One spine, one reading column, and a clear separation between the claim,
+   its boundary and its proof. Fifteen bordered boxes at equal weight read as a
+   transcript; a ruled register reads as an audited document, which is what
+   this page is. */
+.lp-filter-btn__count {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  margin-left: 7px;
+  color: var(--lp-text-mute);
+  font-variant-numeric: tabular-nums;
+}
+.lp-filter-btn.is-active .lp-filter-btn__count { color: var(--lp-teal); }
+
+.lp-register {
+  list-style: none;
+  margin: 42px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--lp-line-2);
+}
+.lp-register__row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 22px;
+  padding: 30px 0 28px;
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-register__row.is-empty-tier { background: rgba(236, 232, 224, 0.015); }
+.lp-register__index {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--lp-text-mute);
+  font-variant-numeric: tabular-nums;
+  padding-top: 6px;
+}
+.lp-register__body { min-width: 0; display: grid; gap: 12px; }
+.lp-register__claim {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.lp-register__claim h3 {
+  font-family: var(--lp-serif);
+  font-weight: 380;
+  font-size: clamp(22px, 1.9vw, 28px);
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+  color: var(--lp-head);
+}
+.lp-register__tier {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lp-text-soft);
+  border: 1px solid var(--lp-line-2);
+  border-radius: 999px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+.lp-register__tier.is-installed_windows_verified { border-color: rgba(63, 214, 196, 0.4); color: #a9e8de; }
+.lp-register__tier.is-technically_verified { border-color: rgba(236, 232, 224, 0.28); }
+.lp-register__tier.is-planned,
+.lp-register__tier.is-publicly_released { border-style: dashed; color: var(--lp-text-mute); }
+.lp-register__summary {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--lp-text-soft);
+  max-width: 78ch;
+}
+.lp-register__boundary {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--lp-text-soft);
+  border-left: 2px solid rgba(236, 232, 224, 0.18);
+  padding-left: 14px;
+  max-width: 78ch;
+}
+.lp-register__label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-text-mute);
+  margin-bottom: 3px;
+}
+.lp-register__proof {
+  display: grid;
+  gap: 4px;
+  padding-top: 2px;
+}
+.lp-register__sources,
+.lp-register__evidence {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--lp-text-mute);
+  overflow-wrap: anywhere;
+}
+.lp-register__sources { color: #8d8880; }
+
+@media (max-width: 768px) {
+  .lp-register__row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+  .lp-register__index { padding-top: 0; }
+  .lp-register__claim h3 { font-size: 22px; }
+  .lp-register__summary,
+  .lp-register__boundary { font-size: 15px; }
+}
+
+/* W12.6 · /about: principles as numbered editorial columns. */
+.lp-principles {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 72px;
+  row-gap: 0;
+}
+.lp-principle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  padding: 26px 0 28px;
+  border-top: 1px solid var(--lp-line);
+}
+.lp-principle > h3,
+.lp-principle > p { grid-column: 2; }
+.lp-principle__num {
+  grid-row: 1 / span 2;
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--lp-text-mute);
+  font-variant-numeric: tabular-nums;
+  padding-top: 5px;
+}
+.lp-principle h3 {
+  font-family: var(--lp-serif);
+  font-weight: 380;
+  font-size: clamp(21px, 1.7vw, 25px);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--lp-head);
+  margin-bottom: 8px;
+}
+.lp-principle p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--lp-text-soft);
+  max-width: 46ch;
+}
+
+/* W12.6 · /whats-new: the log gets a schema line and a state spine. */
+.lp-log-head {
+  display: grid;
+  grid-template-columns: 190px 260px minmax(0, 1fr);
+  align-items: end;
+  gap: 28px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--lp-line-2);
+}
+.lp-log-head__count { display: grid; gap: 4px; }
+.lp-log-head__figure {
+  font-family: var(--lp-serif);
+  font-weight: 320;
+  font-size: 54px;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--lp-head);
+  font-variant-numeric: tabular-nums;
+}
+.lp-log-head__label {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-text-mute);
+}
+.lp-log-head__note {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--lp-text-soft);
+  max-width: 46ch;
+  justify-self: end;
+}
+.lp-timeline__item.is-review .lp-timeline__date { border-left-color: transparent; }
+.lp-timeline__item.is-review h2 { color: var(--lp-text-soft); }
+
+@media (max-width: 900px) {
+  .lp-principles { grid-template-columns: 1fr; }
+  .lp-log-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-log-head__note { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 768px) {
+  .lp-log-head__figure { font-size: 44px; }
+}

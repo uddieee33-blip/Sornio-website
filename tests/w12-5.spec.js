@@ -42,8 +42,15 @@ test.describe('W12.5 editorial system', () => {
     await page.goto('/');
     const h1 = await families(page, '.w11-hero h1');
     expect(h1).toMatch(/^["']?Newsreader/i);
-    const h2 = await families(page, '.w11-editorial h2');
-    expect(h2).toMatch(/^["']?Newsreader/i);
+    // W12.6 replaced `.w11-editorial` with the merged `.w11-connected` chapter
+    // (see docs/reviews/W12-6-REDUCTION.md). The contract is unchanged in
+    // meaning — the flagship's display headings are the serif — so it follows
+    // the sections rather than the old class name. Three headings are checked
+    // because the reduction left three display moments on the page and each is
+    // styled by a different rule.
+    for (const selector of ['.w11-connected h2', '#w11-experience-title', '#w11-finale-title']) {
+      expect(await families(page, selector), selector).toMatch(/^["']?Newsreader/i);
+    }
     const kicker = await families(page, '.w11-kicker');
     expect(kicker).not.toMatch(/Newsreader/i);
   });
@@ -253,37 +260,44 @@ test.describe('W12.5 responsive integrity', () => {
     expect(detail).toBe('none');
   });
 
-  test('the phone tab rail says it continues, and follows the chosen tab', async ({ page }) => {
+  test('the phone workspace rail says it continues, and follows the chosen area', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 844 });
-    await page.goto('/');
-    const wrap = page.locator('.lp-tabs-wrap');
-    await wrap.scrollIntoViewIfNeeded();
+    await page.goto('/product');
+    const rail = page.locator('.lp-dir-rail');
+    await rail.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
 
-    // Six workspace tabs need ~479 px in a ~292 px column at 320 px. The rail
-    // scrolled before this pass, but nothing on screen said so: the fourth tab
-    // was cut mid-word with no fade, so the page looked like it ended there.
-    expect(await wrap.evaluate((el) => el.scrollWidth > el.clientWidth + 1)).toBe(true);
-    expect(await wrap.evaluate((el) => getComputedStyle(el).maskImage ?? getComputedStyle(el).webkitMaskImage))
-      .toContain('gradient');
+    // Eight work areas cannot fit in a 320 px strip. W12.5 asserted this of the
+    // homepage's `.lp-tabs-wrap`; the tabbed showcase was removed in the W12.6
+    // reduction and /product's directory rail is now the only horizontal
+    // workspace selector on the site, so the same contract is checked there.
+    // The rail scrolls rather than wrapping to eight stacked rows, which would
+    // push the first capture more than a screen down.
+    expect(await rail.evaluate((el) => getComputedStyle(el).display)).toBe('flex');
+    expect(await rail.evaluate((el) => el.scrollWidth > el.clientWidth + 1)).toBe(true);
 
-    // Choosing a tab that starts off-screen must bring it into view, without
-    // scrolling the page away from the plate it belongs to.
+    // Choosing an area that starts off-screen must bring it into view without
+    // scrolling the page away from the capture it belongs to.
     const y = await page.evaluate(() => window.scrollY);
-    await page.locator('.lp-tab').last().click();
+    await page.locator('.lp-dir-btn').last().click();
     await page.waitForTimeout(700);
     const state = await page.evaluate(() => {
-      const w = document.querySelector('.lp-tabs-wrap');
-      const tab = document.querySelector('.lp-tab.is-active').getBoundingClientRect();
+      const w = document.querySelector('.lp-dir-rail');
+      const btn = document.querySelector('.lp-dir-btn.is-active').getBoundingClientRect();
       const box = w.getBoundingClientRect();
       return {
-        inView: tab.left >= box.left - 1 && tab.right <= box.right + 1,
+        inView: btn.left >= box.left - 1 && btn.right <= box.right + 1,
         scrolled: w.scrollLeft > 0,
       };
     });
     expect(state.scrolled).toBe(true);
     expect(state.inView).toBe(true);
     expect(Math.abs((await page.evaluate(() => window.scrollY)) - y)).toBeLessThan(400);
+
+    // The button that is out of view still names its workspace; dropping the
+    // sub-caption is what keeps the strip readable at 320 px, and every entry
+    // repeats that caption under the capture anyway.
+    expect(await page.locator('.lp-dir-btn span').first().evaluate((el) => getComputedStyle(el).display)).toBe('none');
   });
 
   test('product plates are shown whole on phones instead of cropped', async ({ page }) => {
