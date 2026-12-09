@@ -208,8 +208,20 @@ export function SiteHeader({ currentPath, onNavigate }) {
             aria-label="Sornio home"
             aria-current={normalized === '/' ? 'page' : undefined}
           >
-            <SornioMark size={21} className="lp-brand__mark" />
-            <span>sornio</span>
+            {/*
+              * W12.7 · one wordmark, not two.
+              *
+              * W12.6 used the drawn lockup in the footer but kept a typeset
+              * <span>sornio</span> in the header, on the argument that the
+              * header's baseline has to agree with the nav text beside it. That
+              * argument buys a half-pixel of alignment and costs the brand its
+              * consistency: the header and the footer showed the company name in
+              * two different drawings, one typeset and one constructed, with
+              * different letterforms, weights and letterfit. The drawn lockup at
+              * 19px sits on the same optical baseline and is what every other
+              * application of the mark uses. There is now exactly one wordmark.
+              */}
+            <SornioLockup height={19} className="lp-brand__lockup" />
           </AppLink>
 
           <nav className="lp-nav__desktop" aria-label="Primary navigation">

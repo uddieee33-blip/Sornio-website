@@ -1,0 +1,10 @@
+{
+  "source": "src/w11/OperationsModel.jsx",
+  "sourceHash": "c1e97a559a99ccdb",
+  "generatedBy": "scripts/render-operations-poster.mjs",
+  "files": [
+    "operations-poster-desktop.webp",
+    "operations-poster-tablet.webp",
+    "operations-poster-phone.webp"
+  ]
+}

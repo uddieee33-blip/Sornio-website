@@ -17,7 +17,11 @@
     "compare:w12-4": "python3 scripts/w12-4-compare.py /tmp",
     "evidence:w12-5": "node scripts/capture-w12-5.mjs",
     "measure:height": "node scripts/measure-home-height.mjs",
-    "poster:operations": "node scripts/render-operations-poster.mjs"
+    "poster:operations": "node scripts/render-operations-poster.mjs",
+    "identity": "python3 scripts/generate-w12-3-identity.py && node scripts/rasterise-identity.mjs",
+    "identity:raster": "node scripts/rasterise-identity.mjs",
+    "identity:check": "node scripts/rasterise-identity.mjs --check",
+    "poster:check": "node scripts/render-operations-poster.mjs --check"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

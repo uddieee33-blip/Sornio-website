@@ -16,8 +16,46 @@
 import { chromium as pw } from 'playwright';
 import chromium, { inflate } from '@sparticuz/chromium';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const base = process.argv[2] ?? 'http://127.0.0.1:4173';
+const check = process.argv.includes('--check');
+const MANIFEST = 'public/w11/operations-poster.manifest.json';
+const SOURCE = 'src/w11/OperationsModel.jsx';
+
+/**
+ * Drift guard. The poster is a capture of `OperationsModel`'s geometry; W12.6
+ * regenerated it by hand and nothing stopped a later geometry edit from leaving
+ * a stale still in the build. The manifest records the hash of the source that
+ * produced the current posters, so `--check` can fail when they disagree.
+ */
+const sourceHash = createHash('sha256').update(readFileSync(SOURCE)).digest('hex').slice(0, 16);
+/**
+ * `--check`: compare the manifest against the current sculpture source without
+ * rendering. Fast enough to run on every CI build.
+ */
+if (check) {
+  if (!existsSync(MANIFEST)) {
+    console.error(`missing ${MANIFEST} — run: npm run poster:operations`);
+    process.exit(1);
+  }
+  const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8'));
+  if (manifest.sourceHash !== sourceHash) {
+    console.error(
+      `sculpture posters are stale.\n  rendered from: ${manifest.sourceHash}\n  current source: ${sourceHash}\n  run: npm run poster:operations`,
+    );
+    process.exit(1);
+  }
+  const missing = manifest.files.filter((f) => !existsSync(`public/w11/${f}`));
+  if (missing.length) {
+    console.error(`missing poster files: ${missing.join(', ')}`);
+    process.exit(1);
+  }
+  console.log(`posters match ${SOURCE} (${sourceHash}); ${manifest.files.length} files present`);
+  process.exit(0);
+}
+
 await inflate('node_modules/@sparticuz/chromium/bin/al2023.tar.br');
 const browser = await pw.launch({
   executablePath: await chromium.executablePath(),
@@ -69,3 +107,19 @@ const py = [
   '    print(name, im.size)',
 ].join('\n');
 execFileSync('python3', ['-c', py], { stdio: 'inherit' });
+
+// Record what produced these files so the check above has something to compare.
+writeFileSync(
+  MANIFEST,
+  JSON.stringify(
+    {
+      source: SOURCE,
+      sourceHash,
+      generatedBy: 'scripts/render-operations-poster.mjs',
+      files: ['operations-poster-desktop.webp', 'operations-poster-tablet.webp', 'operations-poster-phone.webp'],
+    },
+    null,
+    2,
+  ) + '\n',
+);
+console.log(`wrote ${MANIFEST} (source ${sourceHash})`);

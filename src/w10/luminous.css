@@ -438,6 +438,10 @@ code {
   flex: none;
 }
 .lp-brand__mark { color: var(--lp-teal); }
+/* The drawn lockup replaces the mark+typeset pair. The champagne tint is kept
+   because it is the header's one warm accent against the graphite ground; the
+   footer lockup stays ivory. */
+.lp-brand__lockup { color: var(--lp-teal); display: block; }
 
 .lp-nav__desktop {
   display: flex;

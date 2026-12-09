@@ -99,6 +99,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     sym, (sy0, sy1) = symbol()
     fav, _ = symbol(gap=2.6, h=8.2, fold=3.8)
+    # 16px cut: gaps widened again and the hairline folds lengthened so the five
+    # planes stay separate after rasterisation at a 16px box.
+    small, _ = symbol(gap=3.2, h=7.4, fold=4.6)
     wm, ww = wordmark()
     WM_TOP = -X-4.1-S*1.12-0.6
     wm_vb = f"{f(-0.6)} {f(WM_TOP)} {f(ww+1.2)} {f(-WM_TOP+OV+0.6)}"
@@ -113,6 +116,17 @@ def main():
     lock_w = sym_w-8.4*sc+gap+ww
     lock_vb = f"{f(-1)} {f(-X*1.42-1.2)} {f(lock_w+2)} {f(X*1.42+2.4)}"
 
+    # Vertical lockup: symbol centred above the wordmark, separated by 0.72 of
+    # the symbol height. Centred on the wordmark's optical centre rather than its
+    # bounding box, because the 's' has a wider left sidebearing than the final
+    # 'o', so a bounding-box centre reads a hair to the right.
+    vgap = X * 1.42 * 0.72
+    sym_h = X * 1.42
+    v_top = -(sym_h + vgap)
+    vert_body = (f'<g transform="translate({f(ww/2 - sym_w/2)} {f(v_top - sy1*sc + OV)}) scale({sc:.4f})"><path d="{sym}"/></g>'
+                 f'<path d="{wm}"/>')
+    vert_vb = f"{f(-0.6)} {f(v_top - 0.8)} {f(ww + 1.2)} {f(-v_top + X + OV + 1.4)}"
+
     files = {
         'symbol.svg': svg('0 0 48 48', f'<path d="{sym}"/>', 'Sornio symbol candidate — folded-plane S'),
         'symbol-on-dark.svg': svg('0 0 48 48', f'<path d="{sym}"/>', 'Sornio symbol candidate on dark', INK, PAPER),
@@ -121,6 +135,16 @@ def main():
         'lockup-horizontal.svg': svg(lock_vb, lock_body, 'Sornio horizontal lockup candidate'),
         'lockup-horizontal-on-dark.svg': svg(lock_vb, lock_body, 'Sornio horizontal lockup candidate on dark', INK, PAPER),
         'lockup-horizontal-on-light.svg': svg(lock_vb, lock_body, 'Sornio horizontal lockup candidate on light', PAPER, INK),
+        'lockup-vertical.svg': svg(vert_vb, vert_body, 'Sornio vertical lockup candidate'),
+        'lockup-vertical-on-dark.svg': svg(vert_vb, vert_body, 'Sornio vertical lockup candidate on dark', INK, PAPER),
+        'lockup-vertical-on-light.svg': svg(vert_vb, vert_body, 'Sornio vertical lockup candidate on light', PAPER, INK),
+        # Monochrome: one ink, no tone change. Same geometry as the primary.
+        'symbol-mono-black.svg': svg('0 0 48 48', f'<path d="{sym}"/>', 'Sornio symbol, monochrome black', '#000000'),
+        'symbol-mono-white.svg': svg('0 0 48 48', f'<path d="{sym}"/>', 'Sornio symbol, monochrome white', '#FFFFFF'),
+        # Small scale: the standard cut's fold gaps close below ~20px, so the
+        # symbol is redrawn with wider gaps for 16px and below. Same construction,
+        # different gap/hairline parameters, not a separate logo.
+        'symbol-small.svg': svg('0 0 48 48', f'<path d="{small}"/>', 'Sornio symbol, small-scale cut'),
         'favicon.svg': svg('0 0 48 48', f'<path d="{fav}"/>', 'Sornio favicon candidate'),
         'app-icon.svg': (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sornio app icon candidate">'
                          f'<title>Sornio app icon candidate</title><rect width="512" height="512" rx="112" fill="#14130F"/>'
@@ -137,10 +161,32 @@ def main():
           f"export const WORDMARK_VIEWBOX = {json.dumps(wm_vb)};\n"
           f"export const LOCKUP_VIEWBOX = {json.dumps(lock_vb)};\n"
           f"export const LOCKUP_SYMBOL_TRANSFORM = {json.dumps(f'translate({f(-4.2*sc)} {f(-sy1*sc+OV)}) scale({sc:.4f})')};\n"
-          f"export const LOCKUP_WORDMARK_TRANSFORM = {json.dumps(f'translate({f(sym_w-8.4*sc+gap)} 0)')};\n")
+          f"export const LOCKUP_WORDMARK_TRANSFORM = {json.dumps(f'translate({f(sym_w-8.4*sc+gap)} 0)')};\n"
+          f"export const VERTICAL_LOCKUP_VIEWBOX = {json.dumps(vert_vb)};\n"
+          f"export const VERTICAL_SYMBOL_TRANSFORM = {json.dumps(f'translate({f(ww/2 - sym_w/2)} {f(v_top - sy1*sc + OV)}) scale({sc:.4f})')};\n"
+          f"export const SMALL_SYMBOL_PATH = {json.dumps(small)};\n"
+          f"export const FAVICON_PATH = {json.dumps(fav)};\n")
     with open(os.path.join(ROOT, 'src', 'w12', 'identity.js'), 'w') as fh:
         fh.write(js)
-    print('wrote', len(files), 'SVGs and src/w12/identity.js; lockup', lock_vb)
+    # A machine-readable spec: the raster pipeline reads this rather than
+    # re-deriving scale factors, so exactly one place decides how large the
+    # symbol sits inside a 512px tile.
+    spec = {
+        '_generated_by': 'scripts/generate-w12-3-identity.py',
+        '_status': 'provisional, not founder-approved',
+        'ink': INK,
+        'paper': PAPER,
+        'rasters': [
+            {'file': 'app-icon-512.png', 'size': 512, 'geometry': 'app'},
+            {'file': 'app-icon-192.png', 'size': 192, 'geometry': 'app'},
+            {'file': 'app-icon-180.png', 'size': 180, 'geometry': 'app'},
+            {'file': 'favicon-32.png', 'size': 32, 'geometry': 'favicon'},
+            {'file': 'favicon-16.png', 'size': 16, 'geometry': 'small'},
+        ],
+    }
+    with open(os.path.join(OUT, 'identity-spec.json'), 'w') as fh:
+        json.dump(spec, fh, indent=2)
+    print('wrote', len(files), 'SVGs, identity-spec.json and src/w12/identity.js; lockup', lock_vb)
 
 if __name__ == '__main__':
     main()

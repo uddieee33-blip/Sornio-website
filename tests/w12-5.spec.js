@@ -345,6 +345,29 @@ test.describe('W12.5 accessibility', () => {
     }
   });
 
+  /**
+   * W12.7 — asset drift guard.
+   *
+   * Rasterised assets are generated, not hand-drawn, so the risk is a stale one:
+   * someone edits the SVG masters or the sculpture geometry, rebuilds, and the
+   * committed PNG/WebP still shows the old artwork. `identity:check` and
+   * `poster:check` compare hashes in well under a second, so they belong in the
+   * suite rather than in a reviewer's memory.
+   */
+  test('rasterised identity assets still match their masters', async () => {
+    const { execFileSync } = await import('node:child_process');
+    expect(() =>
+      execFileSync('node', ['scripts/rasterise-identity.mjs', '--check'], { stdio: 'pipe' }),
+    ).not.toThrow();
+  });
+
+  test('the sculpture posters were rendered from the current geometry', async () => {
+    const { execFileSync } = await import('node:child_process');
+    expect(() =>
+      execFileSync('node', ['scripts/render-operations-poster.mjs', '--check'], { stdio: 'pipe' }),
+    ).not.toThrow();
+  });
+
   test('the product contents list is keyboard operable', async ({ page }) => {
     await page.goto('/product');
     const row = page.locator('.lp-hero-index__row').nth(2);
