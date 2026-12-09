@@ -49,8 +49,11 @@
   font-family: var(--lp-mono);
   font-size: 12px;
   letter-spacing: 0.06em;
-  /* Warm mid-grey on the cream field: 4.6:1. */
-  color: #6d6458;
+  /* W12.7 · warm mid-grey on the cream field. It was #6d6458, which measured
+     4.38:1 against the row tint axe samples (#e2dcd1) — not the 4.6:1 the
+     original comment claimed — a real AA failure on three 12px numerals.
+     #665d51 measures 4.74:1 on that tint and 5.01:1 on the page field. */
+  color: #665d51;
   font-variant-numeric: tabular-nums;
 }
 .w11-scope__row h3 {

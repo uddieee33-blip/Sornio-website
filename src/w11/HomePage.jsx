@@ -79,7 +79,13 @@ export function HomePage({ reducedMotion = false, onNavigate }) {
         // The plate is a window onto the application; a scrubbed scale made the
         // capture sit inside its own frame like a letterboxed screenshot. Its
         // opening move is now a single short settle, not a scroll-linked zoom.
-        gsap.fromTo('.w11-plate', { y: 26, opacity: 0.72 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: '.w11-plate', start: 'top 88%', toggleActions: 'play none none none', once: true } });
+        //
+        // W12.7 · the settle no longer animates opacity. It began at 0.72 for as
+        // long as the plate sat below the fold, and 72% of #b3aea4 on #191715 is
+        // 4.48:1 — an AA failure on the capture's own title bar, on the one plate
+        // the page offers as evidence. Motion here is a 26px rise; the evidence
+        // is never dimmed to stage it.
+        gsap.fromTo('.w11-plate', { y: 26 }, { y: 0, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: '.w11-plate', start: 'top 88%', toggleActions: 'play none none none', once: true } });
       }, root);
       return () => ctx.revert();
     });

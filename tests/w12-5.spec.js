@@ -450,6 +450,83 @@ test.describe('W12.5 accessibility', () => {
     expect(overlap, 'gap between the title halves at 320px').toBeGreaterThan(2);
   });
 
+  /**
+   * W12.7 — small-type contrast, measured rather than trusted.
+   *
+   * Two AA failures survived W12.6 because the axe sweep in the suite reads a
+   * page once, and both of these live below the fold: the cream scope ledger's
+   * 12px numerals (commented as 4.6:1, actually 4.38:1 against the row tint)
+   * and the capture plate's title bar, which sat at 72% opacity for as long as
+   * the plate was below the fold because its entrance animation used opacity.
+   * The second one is the interesting one: the most evidential element on the
+   * homepage was the dimmest thing on it, for the whole time a reader was
+   * scrolling towards it.
+   *
+   * This computes the ratio from computed styles so it does not depend on when
+   * axe happens to sample a transition.
+   */
+  test('small type below the fold clears AA against its real background', async ({ page }) => {
+    const ratio = (fg, bg) => {
+      const lin = (c) => {
+        const v = c / 255;
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      };
+      const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+      const a = lum(fg);
+      const b = lum(bg);
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    };
+    const parse = (css) => css.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+
+    await page.goto('/');
+    await page.waitForTimeout(900);
+
+    // The cream ledger numerals.
+    const scope = await page.evaluate(() => {
+      const el = document.querySelector('.w11-scope__index');
+      return {
+        color: getComputedStyle(el).color,
+        bg: getComputedStyle(document.querySelector('.w11-scope')).backgroundColor,
+      };
+    });
+    expect(ratio(parse(scope.color), parse(scope.bg)), 'scope ledger numerals').toBeGreaterThanOrEqual(4.5);
+
+    // The capture plate's title bar, including any opacity on its ancestors:
+    // opacity is part of the rendered colour, so it has to be part of the sum.
+    const plate = await page.evaluate(() => {
+      const el = document.querySelector('.w11-plate__title');
+      let opacity = 1;
+      for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+        opacity *= Number(getComputedStyle(n).opacity);
+      }
+      return {
+        color: getComputedStyle(el).color,
+        opacity: Number(opacity.toFixed(3)),
+        bg: getComputedStyle(document.querySelector('.w11-plate__bar')).backgroundColor,
+      };
+    });
+    expect(plate.opacity, 'the plate is not dimmed while it waits below the fold').toBe(1);
+    const blended = parse(plate.color).map((c, i) => c * plate.opacity + parse(plate.bg)[i] * (1 - plate.opacity));
+    expect(ratio(blended, parse(plate.bg)), 'plate title bar').toBeGreaterThanOrEqual(4.5);
+  });
+
+  test('every route holds AA contrast after a full scroll, not just above the fold', async ({ page }) => {
+    for (const route of ['/', '/product', '/reliability']) {
+      await page.goto(route);
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < height; y += 700) {
+        await page.evaluate((v) => window.scrollTo(0, v), y);
+        await page.waitForTimeout(45);
+      }
+      await page.waitForTimeout(700);
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      const serious = violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+      expect(serious.map((v) => `${route} ${v.id}`)).toEqual([]);
+    }
+  });
+
   test('the product contents list is keyboard operable', async ({ page }) => {
     await page.goto('/product');
     const row = page.locator('.lp-hero-index__row').nth(2);
