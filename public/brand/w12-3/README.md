@@ -104,8 +104,14 @@ W12.6 additions to that review:
 - The 512 px app icon was checked as rendered: the tile is `#0D0C0B` with a 3 px `#ECE8E0` hairline at
   10% opacity, and the symbol occupies 75% of the tile's inner square. At 180 px the fold gaps still
   separate; at 120 px they begin to close, so 180 px is the practical floor for this cut.
-- The header still typesets the wordmark in Instrument Sans rather than drawing `wordmark.svg`. That
-  is deliberate — the header's baseline has to agree with the nav text beside it, and the drawn
-  wordmark has its own optical spacing. The footer carries the drawn lockup instead, which is where
-  the true symbol-to-wordmark relationship is shown.
-- Rendered screenshots of the header and footer at 1440 and 390 are in `artifacts/w12-6/`.
+- **W12.7 changed the header.** W12.6 typeset the wordmark in Instrument Sans in the header while the
+  footer drew `lockup-horizontal.svg`, which put two different wordmarks on every page. The header now
+  draws the same lockup at 19 px (`SornioLockup height={19}`). The reason given for typesetting it —
+  that the header baseline has to agree with the nav text — turned out not to be a real constraint:
+  at 19 px the lockup's optical baseline sits on the same line as the nav labels without adjustment.
+- **Size honesty.** The drawn wordmark reads cleanly at 14–64 px, which covers every place the site
+  uses it. At display size (100 px and above) it shows two genuine construction defects — a spur at
+  the `r` terminal and a notch where the `s` band arc closes — so it is not used above 64 px
+  anywhere, and a display-size lockup would need a redraw before it could be.
+- Rendered screenshots of the header and footer at 1440 and 390 are in `artifacts/w12-6/`; the W12.7
+  renders of every route at every width are in `artifacts/w12-7/`.
