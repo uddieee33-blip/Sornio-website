@@ -241,23 +241,25 @@ browsers to execute.
 
 | | |
 | --- | --- |
-| Head commit | **`62f656f9021753aa1f4356551e988fde27447fcf`** |
-| CI | run **`48413421251`**, **success**, 117 passed in 7.2 minutes |
-| PR checks | `Lint, build, browser and accessibility checks` **pass**, `Vercel` **pass**, `Vercel Preview Comments` **pass** |
-| Vercel deployment | **success** for `62f656f` (`deployment 48413407252` is the same commit) — preview `jdc-3390`, **auth-protected** |
+| Last commit that changes application code | **`62f656f9021753aa1f4356551e988fde27447fcf`** |
+| CI on that commit | run **`48413421251`** — **success**, 117 passed in 7.2 min |
+| Branch head | one commit later; **`docs/` only**. CI `48415047842` — success, 117 passed in 5.4 min |
+| PR checks on the head | `Lint, build, browser and accessibility checks` **pass**, `Vercel` **pass**, `Vercel Preview Comments` **pass** |
+| Vercel deployment | **success** for the head SHA, from the commit status API: `context: Vercel`, `state: success`, `description: Deployment has completed` (`deployment 48413407252`) |
+| Preview | `jdc-3390`, **auth-protected**. Protection was not weakened to make it easier to look at |
 | Production | **not deployed, not merged, no domain change** |
 
-The preview protection was not weakened to make the preview easier to look at.
-Deployment ↔ commit correspondence is established from the commit status API
-(`context: Vercel`, `state: success`, `description: Deployment has completed`),
-not inferred from the branch.
+Every commit after `62f656f` touches only `docs/` and `artifacts/`, so the built
+output a reviewer opens is byte-identical to the one CI tested. That is stated
+rather than left for a reader to assume.
 
-Earlier CI on this branch: `48408241275` green on `309b337` (117 passed); before
-that `48400562974` / `48400548130` green on `93e0e82`; `48349663849` green on
-`baf99bb`.
+Run history on this branch: `48415047842` (head) and `48415037033` green;
+`48413421251` / `48413407252` green on `62f656f`; `48408241275` green on
+`309b337`; `48400562974` / `48400548130` green on `93e0e82`; `48349663849` green
+on `baf99bb`.
 
-One CI run on this branch, `48409470024` for `c7ed3c0`, recorded **1 flaky**:
-the W12.4 camera test. It is fixed in `62f656f` — see §2.5.
+One run, `48409470024` on `c7ed3c0`, recorded **1 flaky**: the W12.4 camera test.
+It is fixed in `62f656f` — see §2.5. Recorded here rather than omitted.
 
 ## 9. What is still weak
 

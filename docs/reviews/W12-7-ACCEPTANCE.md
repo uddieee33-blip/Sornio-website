@@ -61,7 +61,7 @@ Two columns of status are used deliberately:
 | 5.2 | Concept routes `/w12/a\|b\|c`, W09 set | Routable, each with its own CSS chunk | Keep as archive, or retire |
 | 5.3 | `src/w10/ProductShowcase.jsx` | On disk, off every route | Delete, or keep |
 | 5.4 | Build chunk-size warning | Present, inherited | Split the vendor bundle |
-| 5.5 | Merge this branch | **Not merged. Draft PR #9, open.** Head `62f656f`, CI `48413421251` green | Review, then merge |
+| 5.5 | Merge this branch | **Not merged. Draft PR #9, open.** Code at `62f656f`, CI green | Review, then merge |
 
 ## 6. What is already verified, so it does not need a decision
 
