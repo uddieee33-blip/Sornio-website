@@ -516,9 +516,11 @@ code {
   position: fixed;
   inset: 62px 0 0 0;
   z-index: 85;
-  background: rgba(7, 9, 11, 0.98);
-  -webkit-backdrop-filter: blur(22px);
-  backdrop-filter: blur(22px);
+  /* W12.6 · was rgba(7,9,11,.98) plus a 22px backdrop blur. At 98% opacity the
+     blur cost a compositing layer to change almost nothing, and a translucent
+     blurred sheet over content is exactly the glass treatment this brand avoids.
+     Opaque panel, no filter. */
+  background: #0A0908;
   overflow-y: auto;
   border-top: 1px solid var(--lp-line);
 }
