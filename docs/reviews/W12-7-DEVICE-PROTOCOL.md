@@ -15,14 +15,13 @@ not.
 | | |
 | --- | --- |
 | Branch | `arena/5dc5cac9-sornio-website` |
-| Commit | **`86a34a03540cd1dcb4107b2fa60f422e55c8722f`** — the last commit that changes application code. The branch head is one commit later and changes only review documents, so the build is identical |
+| Commit | **`62f656f9021753aa1f4356551e988fde27447fcf`** (current head; CI `48413421251` green, Vercel `success`) |
 | PR | #9 (draft, open) |
 | Preview | the Vercel preview for that commit — **auth-protected; sign in with the founder's Vercel account.** Do not disable protection to test it |
 | Local alternative | `npm ci && npm run build && npm run preview -- --port 4173`, then open `http://<your-machine>:4173` |
 
-Record the commit you actually tested. If it is not `86a34a0` (or a later head
-differing only in `docs/` and `artifacts/`), the results are for a different
-build.
+Record the commit you actually tested. If it is not `62f656f`, the results are
+for a different build.
 
 ## 2. Devices that would close the largest gaps
 

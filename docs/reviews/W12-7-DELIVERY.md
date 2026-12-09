@@ -237,18 +237,27 @@ browsers to execute.
 
 ---
 
-## 8. CI and preview
+## 8. CI and preview — exact commit
 
-- Branch head when the code was last changed: **`86a34a0`**. The commits after
-  it change only `docs/` and `artifacts/`, so the built output is identical.
-- CI run **`48408241275`** is green on **`309b337`** — 117 passed in 5.3 minutes.
-  Runs `48400562974` and `48400548130` were green on `93e0e82`; earlier runs on
-  `b179396` are in the PR history.
-- Vercel: preview deployment is auth-protected. Its status is reported as
-  observed; it is not claimed as a production approval.
-- Nothing is merged, nothing is deployed to production, no domain change.
+| | |
+| --- | --- |
+| Head commit | **`62f656f9021753aa1f4356551e988fde27447fcf`** |
+| CI | run **`48413421251`**, **success**, 117 passed in 7.2 minutes |
+| PR checks | `Lint, build, browser and accessibility checks` **pass**, `Vercel` **pass**, `Vercel Preview Comments` **pass** |
+| Vercel deployment | **success** for `62f656f` (`deployment 48413407252` is the same commit) — preview `jdc-3390`, **auth-protected** |
+| Production | **not deployed, not merged, no domain change** |
 
----
+The preview protection was not weakened to make the preview easier to look at.
+Deployment ↔ commit correspondence is established from the commit status API
+(`context: Vercel`, `state: success`, `description: Deployment has completed`),
+not inferred from the branch.
+
+Earlier CI on this branch: `48408241275` green on `309b337` (117 passed); before
+that `48400562974` / `48400548130` green on `93e0e82`; `48349663849` green on
+`baf99bb`.
+
+One CI run on this branch, `48409470024` for `c7ed3c0`, recorded **1 flaky**:
+the W12.4 camera test. It is fixed in `62f656f` — see §2.5.
 
 ## 9. What is still weak
 
