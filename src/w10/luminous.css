@@ -1188,12 +1188,15 @@ code {
   box-shadow: 0 38px 88px -64px #000;
 }
 
+/* W12.7 · the badge and the signal used to share a flex row that wrapped once
+   the step label and its figure together outgrew the stage. At 1024 that pushed
+   the whole stage down 28px the first time the reader reached it — the largest
+   single layout shift on the page (0.075 at 1024, 0.012 at 1440) and one that
+   depended on which step happened to be active. Two fixed rows remove the
+   dependence on text length instead of adding a min-height guess. */
 .lp-flow__stage-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 14px;
+  display: grid;
+  gap: 3px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--lp-line);
 }
@@ -1455,6 +1458,7 @@ code {
   max-width: 22ch;
   text-wrap: balance;
 }
+
 .lp-page-hero__lede {
   margin-top: 20px;
   font-size: clamp(16px, 1.18vw, 18.5px);
@@ -1906,7 +1910,7 @@ code {
 /* ============================================================================
    RESPONSIVE BREAKPOINTS (1024 / 820 / 768 / 430 / 390 / 375 / 320)
    ============================================================================ */
-@media (max-width: 960px) {
+@media (max-width: 640px) {
   .lp-nav__inner { height: 62px; }
   .lp-nav__desktop,
   .lp-nav__cta { display: none; }
@@ -2109,6 +2113,20 @@ code {
   font-weight: 300;
   letter-spacing: -0.03em;
   line-height: 1;
+}
+
+/* W12.7 · At 320-430px the hero title falls to 32px, and the leading that
+   reads as a tight inscription at 76px lets the descender of "published yet."
+   touch the soft second line beneath it. Opening the leading barely helps,
+   because the collision is between a descender and the next cap line rather
+   than between line boxes. So the soft second sentence is set as its own line
+   with its own space above it — the two halves of the title read as a
+   statement and its qualification, which is how they are meant to read.
+   This has to sit after the rule above, which sets leading: 1 for every page
+   title. */
+@media (max-width: 520px) {
+  .lp-page-hero__title { line-height: 1.1; }
+  .lp-page-hero__title .lp-h2__soft { display: block; margin-top: 0.32em; }
 }
 
 /* Inside dense product evidence the serif appears only where it earns its
@@ -2424,11 +2442,34 @@ code {
   max-width: 44ch;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
+  /* Between 640 and 960 px the ledger is still full width but wide enough for a
+     single row, so it needs a roomier label column rather than a stacked one —
+     stacking there wasted the width and left 600 px of bar to say "9". */
   .lp-tier-ledger li {
-    grid-template-columns: minmax(0, 13ch) minmax(0, 1fr) 2ch;
+    grid-template-columns: minmax(0, 20ch) minmax(0, 1fr) 3ch;
     font-size: 12.5px;
   }
+}
+
+/* W12.7 · Wherever the ledger is full-width on a narrow screen — a phone, or
+   the single-column stack between 640 and 960 px — it ran out of width and
+   truncated its own labels to "Windows CI veri…", "Technically veri…",
+   "Pending bench …". An evidence table where the evidence is the part that got
+   cut is not evidence. The label now takes the whole row and the bar sits
+   under it, so nothing is abbreviated at any width. */
+@media (max-width: 640px) {
+  .lp-tier-ledger li {
+    grid-template-columns: minmax(0, 1fr) 3ch;
+    grid-template-areas:
+      'label count'
+      'bar bar';
+    row-gap: 6px;
+    align-items: baseline;
+  }
+  .lp-tier-ledger__label { grid-area: label; overflow: visible; white-space: normal; text-overflow: clip; }
+  .lp-tier-ledger__count { grid-area: count; }
+  .lp-tier-ledger__bar { grid-area: bar; }
 }
 
 /* W12.5 · Phone-scale directory.

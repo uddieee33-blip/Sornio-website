@@ -405,6 +405,51 @@ test.describe('W12.5 accessibility', () => {
     expect(terms).toMatch(/Governing law and jurisdiction/i);
   });
 
+  /**
+   * W12.7 — two defects that only a rendered frame showed.
+   *
+   * The tier ledger on /reliability abbreviated its own labels on narrow
+   * screens ("Windows CI veri…"), which is the one table on the site whose
+   * entire job is to name the evidence. And on /downloads at 320px the
+   * descender of the title's first sentence collided with the soft second
+   * sentence beneath it.
+   */
+  test('the evidence ledger never abbreviates the evidence', async ({ page }) => {
+    for (const width of [320, 390, 768, 900]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/reliability');
+      await expect(page.locator('.lp-tier-ledger')).toBeVisible();
+      const clipped = await page.evaluate(() =>
+        [...document.querySelectorAll('.lp-tier-ledger__label')]
+          .filter((el) => el.scrollWidth > el.clientWidth + 1)
+          .map((el) => el.textContent),
+      );
+      expect(clipped, `truncated tier labels at ${width}px`).toEqual([]);
+    }
+  });
+
+  test('the page title keeps its second sentence clear of the first', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto('/downloads');
+    await expect(page.locator('.lp-page-hero__title')).toBeVisible();
+    const overlap = await page.evaluate(() => {
+      const title = document.querySelector('.lp-page-hero__title');
+      const soft = title.querySelector('.lp-h2__soft');
+      // The first text node's line box: compare the title's own content bottom
+      // against where the soft sentence begins.
+      const softTop = soft.getBoundingClientRect().top;
+      const range = document.createRange();
+      range.selectNodeContents(title);
+      const rects = [...range.getClientRects()].filter((r) => r.height > 0);
+      const firstHalf = rects.filter((r) => r.bottom <= softTop + 0.5);
+      return firstHalf.length ? Math.round(softTop - Math.max(...firstHalf.map((r) => r.bottom))) : null;
+    });
+    expect(overlap).not.toBeNull();
+    // 12px with the fix; the pre-fix layout measured -0.4px, i.e. the descender
+    // sat on the next cap line. A tolerance of 2px is well inside that difference.
+    expect(overlap, 'gap between the title halves at 320px').toBeGreaterThan(2);
+  });
+
   test('the product contents list is keyboard operable', async ({ page }) => {
     await page.goto('/product');
     const row = page.locator('.lp-hero-index__row').nth(2);
