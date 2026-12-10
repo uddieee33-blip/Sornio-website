@@ -38,3 +38,44 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  # W12.8. Every other suite in this repository runs on one engine: Chromium
+  # under SwiftShader. Firefox's scroll semantics and WebKit's compositing were
+  # never exercised, so "works in a browser" was an assumption. This job is the
+  # second and third opinion, and it is a separate job rather than a matrix on
+  # `verify` so that a Firefox-only layout difference is reported as a
+  # cross-browser finding and not as a broken build.
+  cross-browser:
+    name: Cross-browser checks (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Install ${{ matrix.browser }}
+        # The sandbox the site was developed in cannot reach Playwright's CDN,
+        # so no cross-browser capture has happened before this job.
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Build production site
+        run: npm run build
+      - name: Run cross-browser suite on ${{ matrix.browser }}
+        run: node scripts/run-cross-browser-tests.mjs --project=${{ matrix.browser }}
+      - name: Keep test output when checks fail
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cross-browser-${{ matrix.browser }}-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
