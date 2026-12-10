@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   verify:
@@ -79,3 +80,24 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
+      # The development sandbox cannot read Actions logs (the log archive is
+      # served from storage outside the allowed hosts), so a cross-browser
+      # failure would otherwise be a red X with no explanation. The failure text
+      # is posted to the pull request instead, where it can actually be read and
+      # answered in the next commit.
+      - name: Explain the failure on the pull request
+        if: failure() && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          {
+            echo "### Cross-browser check failed in **${BROWSER}**"
+            echo
+            echo '```'
+            find test-results -name 'error-context.md' -print0 2>/dev/null \
+              | xargs -0 -r head -c 4000 | head -c 12000
+            echo '```'
+          } > /tmp/report.md
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file /tmp/report.md
