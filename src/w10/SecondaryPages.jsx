@@ -430,14 +430,36 @@ export function ReliabilityPage() {
                       </span>
                     </div>
                     <p className="lp-register__summary">{entry.summary}</p>
+                    {/* W12.9 · Progressive disclosure for the proof trail only.
+                        What decides whether a claim can be trusted stays visible
+                        on the page: the claim, its verification tier, the
+                        summary, and the material limitation in full. What
+                        collapses is the file-and-run appendix — the thing a
+                        reader opens when they want to check us, not when they
+                        are scanning for what is real.
+                        Nothing is removed or shortened. The appendix is in the
+                        document and in the accessibility tree either way, and a
+                        native <details> is keyboard operable and announced as a
+                        disclosure with no JavaScript of ours. No content is put
+                        behind a control that a visitor is required to open. */}
                     <p className="lp-register__boundary">
                       <span className="lp-mono lp-register__label">Boundary</span>
                       {entry.boundary}
                     </p>
-                    <div className="lp-register__proof">
-                      <span className="lp-register__sources">{entry.sources.join('  ·  ')}</span>
-                      <span className="lp-register__evidence">{entry.evidence}</span>
-                    </div>
+                    <details className="lp-register__appendix">
+                      <summary>
+                        <span className="lp-mono lp-register__appendix-label">
+                          Sources &amp; evidence runs
+                        </span>
+                        <span className="lp-register__appendix-cue" aria-hidden="true" />
+                      </summary>
+                      <div className="lp-register__proof">
+                        <span className="lp-mono lp-register__label">Sources</span>
+                        <span className="lp-register__sources">{entry.sources.join('  ·  ')}</span>
+                        <span className="lp-mono lp-register__label">Evidence</span>
+                        <span className="lp-register__evidence">{entry.evidence}</span>
+                      </div>
+                    </details>
                   </div>
                 </li>
               );

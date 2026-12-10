@@ -155,3 +155,63 @@ test.describe('W12.8 cross-browser', () => {
     expect(box.height, `${browserName} mark height`).toBeGreaterThan(0);
   });
 });
+
+/**
+ * W12.9 — the evidence register's disclosure has to work in an engine, not just
+ * in a spec. A native `<details>` is the reason this contract is short: the
+ * behaviour is the platform's, and what is asserted is that the platform
+ * provides it and that nothing important was moved behind the control.
+ */
+test.describe('W12.9 evidence register disclosure', () => {
+  test('the limitation is readable without opening the appendix', async ({ page }) => {
+    await page.goto('/reliability', { waitUntil: 'load' });
+    const rows = page.locator('.lp-register__row');
+    // Wait for hydration before counting: the register is rendered by React, so
+    // a count taken on the load event can legitimately be zero.
+    await expect(rows.first()).toBeVisible();
+    const count = await rows.count();
+    expect(count).toBe(15);
+
+    // Every row shows its claim, its tier, its summary and its boundary with the
+    // appendix closed. This is the contract the disclosure exists to preserve.
+    for (let i = 0; i < count; i += 1) {
+      const row = rows.nth(i);
+      await expect(row.locator('h3')).toBeVisible();
+      await expect(row.locator('.lp-register__tier')).toBeVisible();
+      await expect(row.locator('.lp-register__summary')).toBeVisible();
+      await expect(row.locator('.lp-register__boundary')).toBeVisible();
+      await expect(row.locator('.lp-register__boundary')).toContainText(/./);
+      await expect(row.locator('.lp-register__appendix')).not.toHaveAttribute('open', '');
+    }
+  });
+
+  test('the appendix is keyboard operable and carries the same evidence', async ({ page }) => {
+    await page.goto('/reliability', { waitUntil: 'load' });
+    const appendix = page.locator('.lp-register__appendix').first();
+    const summary = appendix.locator('summary');
+    const proof = appendix.locator('.lp-register__proof');
+
+    await expect(proof).toBeHidden();
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(appendix).toHaveAttribute('open', '');
+    await expect(proof).toBeVisible();
+    await expect(appendix.locator('.lp-register__sources')).toContainText(/[/.].*\.(rs|json|rs|yml|toml|md)/);
+    await page.keyboard.press('Space');
+    await expect(appendix).not.toHaveAttribute('open', '');
+  });
+
+  test('no evidence text is lost to the disclosure', async ({ page }) => {
+    await page.goto('/reliability', { waitUntil: 'load' });
+    await expect(page.locator('.lp-register__row').first()).toBeVisible();
+    // Closed <details> content is still in the DOM and in the accessibility
+    // tree, so the page's evidence is complete before anyone clicks anything.
+    const hidden = await page.evaluate(() =>
+      [...document.querySelectorAll('.lp-register__proof')].filter((el) => el.textContent.trim().length === 0).length);
+    expect(hidden).toBe(0);
+    const sources = await page.locator('.lp-register__sources').count();
+    const evidence = await page.locator('.lp-register__evidence').count();
+    expect(sources).toBe(15);
+    expect(evidence).toBe(15);
+  });
+});
