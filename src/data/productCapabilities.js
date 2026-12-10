@@ -225,7 +225,12 @@ export const CAPABILITY_REGISTRY = [
       'packages/local-store/src/replication.rs',
       'apps/desktop/src-tauri/src/hub_server.rs',
     ],
-    evidence: 'PostgreSQL 16.2 RLS upgrade path passed in PR #217 & run 47664376179',
+    // W12.9 · was cited as "PR #217 & run 47664376179". The run belongs to PR
+    // #220 (unmerged draft, head 67597096) and its workflow is Replication
+    // PostgreSQL, not the Windows CI that PR #217 shipped. Naming #217 credited
+    // a merged change with an unmerged candidate's run — exactly the tier
+    // inflation this page exists to prevent, in the page's own copy.
+    evidence: 'PostgreSQL 16.2 RLS upgrade path passed on branch candidate 67597096 (PR #220, unmerged) — run 47664376179, Replication PostgreSQL',
   },
   {
     id: 'quiet-precision-ui',

@@ -31,6 +31,16 @@ jobs:
         run: npm run build
       - name: Run responsive, interaction and axe checks
         run: npm run test:browser
+      # The `/reliability` page cites commits, pull requests and CI runs from the
+      # application repository. Those citations are copied by hand, so they rot —
+      # and W12.9 found one that was wrong when it was typed. This re-derives them
+      # from the API. It is a separate step from the browser suite because it needs
+      # the network and that suite must run offline.
+      - name: Verify product claims against the application repository
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == 'uddieee33-blip/Sornio-website'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run claims:verify
       - name: Keep test output when checks fail
         if: failure()
         uses: actions/upload-artifact@v7

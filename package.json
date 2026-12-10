@@ -22,6 +22,7 @@
     "identity:raster": "node scripts/rasterise-identity.mjs",
     "identity:check": "node scripts/rasterise-identity.mjs --check",
     "wordmark:specimen": "node scripts/render-wordmark-specimen.mjs",
+    "claims:verify": "node scripts/verify-product-claims.mjs",
     "poster:check": "node scripts/render-operations-poster.mjs --check"
   },
   "dependencies": {
