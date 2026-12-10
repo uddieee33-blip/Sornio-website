@@ -77,7 +77,23 @@ jobs:
       - name: Install ${{ matrix.browser }}
         # The sandbox the site was developed in cannot reach Playwright's CDN,
         # so no cross-browser capture has happened before this job.
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+        #
+        # Retried: on W12.9's freeze commit this step failed at 34 s with no test
+        # having run — a transient failure downloading the browser or its apt
+        # dependencies, which the job then reported as "cross-browser checks
+        # failed". A red X that means "the CDN hiccuped" is worse than useless
+        # during a freeze, because it trains the reader to re-run instead of to
+        # read. Three attempts, backing off; a real breakage still fails all three.
+        run: |
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps ${{ matrix.browser }}; then
+              exit 0
+            fi
+            echo "attempt $attempt failed; retrying in $((attempt * 10))s"
+            sleep $((attempt * 10))
+          done
+          echo "::error::could not install ${{ matrix.browser }} after 3 attempts"
+          exit 1
       - name: Build production site
         run: npm run build
       - name: Run cross-browser suite on ${{ matrix.browser }}
