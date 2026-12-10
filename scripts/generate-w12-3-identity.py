@@ -65,20 +65,56 @@ def ring(cx, cy, rxo, ryo, tx, ty):
             f"M{f(cx+rxi)} {f(cy)}A{f(rxi)} {f(ryi)} 0 1 0 {f(cx-rxi)} {f(cy)}A{f(rxi)} {f(ryi)} 0 1 0 {f(cx+rxi)} {f(cy)}Z"]
 def rect(x0, y0, x1, y1): return [poly(cw([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]))]
 
-def L_s(x):
-    # Single-spine construction: the top loop's lower stroke is the bottom loop's upper stroke.
-    t = S*0.9; ry = (X+2*OV+t)/4; rx = 6.95
-    yt = -X-OV+ry; yb = yt+2*ry-t
-    return arc_band(x+rx, yt, rx, ry, S, t, 36, 282)+arc_band(x+rx, yb, rx, ry, S, t, 102, -144), 2*rx
+def _spine(cx, cy, rx, ry, a0, a1, step=5.0):
+    """Sample an elliptical spine clockwise, carrying a forward tangent at each point."""
+    n = max(2, int(abs(a0-a1)/step + 0.5)); pts = []
+    for i in range(n+1):
+        a = math.radians(a0+(a1-a0)*i/n)
+        dx, dy = -rx*math.sin(a), -ry*math.cos(a)
+        d = math.hypot(dx, dy)
+        pts.append((cx+rx*math.cos(a), cy-ry*math.sin(a), dx/d, dy/d))
+    return pts
+
+def _ribbon(pts, w):
+    """Offset a sampled spine by +-w/2 along its normal -> one closed outline.
+    Both ends are therefore cut exactly perpendicular to the path, at any
+    curvature: a true butt cap. arc_band cannot do this on an ellipse (its cut is
+    radial, which twists the face into a needle) and a horizontal cut curls the
+    terminal; offsetting the spine is the construction that stays correct."""
+    left, right, hw = [], [], w/2
+    for px, py, tx, ty in pts:
+        nx, ny = -ty, tx
+        left.append((px+nx*hw, py+ny*hw)); right.append((px-nx*hw, py-ny*hw))
+    return left+right[::-1]
+
+def L_s(x, at=36, ab=-144):
+    # One spine through both loops. Terminal angles are chosen so the cuts sit at
+    # roughly 45 deg to the horizontal on both ends - the optical convention for
+    # a monoline s, and what stops the ends reading as either a needle or a curl.
+    rx = 6.95; ry = (X+2*OV+S)/4
+    rxs, rys = rx-S/2, ry-S/2
+    c1, c2 = -X-OV+ry, -X-OV+2*ry-S+ry
+    pts = _spine(x+rx, c1, rxs, rys, at, 270)+_spine(x+rx, c2, rxs, rys, 90, ab)
+    return poly(cw(_ribbon(pts, S))), 2*rx
 def L_o(x):
     rx, ry = 10.35, 10+OV
     return ring(x+rx, -10, rx, ry, S*1.02, S*0.9), 2*rx
 def L_n(x, W=18.0):
-    ry = 9.0+OV; cy = -X-OV+ry
-    return rect(x, -X, x+S, 0)+rect(x+W-S, cy, x+W, 0)+arc_band(x+W/2, cy, W/2, ry, S, S*0.9, 180, 0), W
-def L_r(x, W=12.6):
-    ry = 9.0+OV; cy = -X-OV+ry
-    return rect(x, -X, x+S, 0)+arc_band(x+W/2, cy, W/2, ry, S, S*0.9, 180, 58), W
+    # Circular, not elliptical, arch: at rx == ry == W/2 the band's end faces land
+    # exactly on the stems' own edges (x .. x+S and x+W-S .. x+W) at every angle,
+    # so the stem-to-arch junction is a true tangent join with no notch.
+    r = W/2; cy = -X-OV+r
+    return rect(x, cy, x+S, 0)+rect(x+W-S, cy, x+W, 0)+arc_band(x+r, cy, r, r, S, S, 180, 0), W
+def L_r(x, W=12.6, R=6.5):
+    # The arm is a quarter annulus plus a horizontal bar, not an arc cut part-way
+    # down. Cutting an ellipse before its apex leaves a radial face that is nearly
+    # tangent to the outer curve, and the thin wedge that results reads as a spur
+    # pointing away from the stem. Stopping at the apex (90 deg) puts a horizontal,
+    # full-thickness face there, and the bar closes the arm with a square terminal.
+    cy = -X-OV+R; y0 = cy-R
+    return (rect(x, cy, x+S, 0)
+            + arc_band(x+R, cy, R, R, S, S, 180, 90)
+            + rect(x+R, y0, x+W, y0+S)), W
 def L_i(x):
     d = S*1.12
     return rect(x, -X, x+S, 0)+rect(x+S/2-d/2, -X-4.1-d, x+S/2+d/2, -X-4.1), S
