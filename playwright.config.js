@@ -27,15 +27,25 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   /**
-   * Chromium is the default and the only project the pinned run selects. The
-   * two extra projects exist so `--project=firefox` / `--project=webkit` can
-   * select them explicitly from the cross-browser CI job, where Playwright's
-   * own browser builds are installed; they are never run in the sandbox.
+   * Chromium is the only project an ordinary run selects: the pinned
+   * SwiftShader build is the one this environment can actually launch, and
+   * `npm run test:browser` must never fail because Playwright's own Firefox and
+   * WebKit builds are absent.
+   *
+   * The other two projects exist only when `scripts/run-cross-browser-tests.mjs`
+   * sets PW_CROSS_BROWSER — that is the CI job that runs
+   * `npx playwright install`, and it selects them with `--project=firefox` and
+   * `--project=webkit`. They are restricted to the cross-browser spec so the
+   * three-engine run stays the small, meaningful one described in that file.
    */
   projects: [
     { name: 'chromium' },
-    { name: 'firefox', use: { browserName: 'firefox', launchOptions: {} } },
-    { name: 'webkit', use: { browserName: 'webkit', launchOptions: {} } },
+    ...(process.env.PW_CROSS_BROWSER
+      ? [
+          { name: 'firefox', testMatch: /cross-browser\.spec\.js/, use: { browserName: 'firefox', launchOptions: {} } },
+          { name: 'webkit', testMatch: /cross-browser\.spec\.js/, use: { browserName: 'webkit', launchOptions: {} } },
+        ]
+      : []),
   ],
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',

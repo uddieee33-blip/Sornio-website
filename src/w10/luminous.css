@@ -2767,12 +2767,45 @@ code {
 }
 .lp-register__sources { color: #8d8880; }
 
+/*
+ * W12.8 — the phone version of the evidence register.
+ *
+ * At 390px /reliability measured 12 408px against 7 908px on a desktop, and the
+ * register of 15 claims was 7 470px of that: every claim took 428–506px of a
+ * 844px screen. The cause was the old phone rule, which collapsed the row to one
+ * column and set the claim to a fixed 22px, so the tier chip — `white-space:
+ * nowrap` and ~168px wide — could never fit beside a 228px heading and dropped
+ * onto a line of its own. Six of the fifteen tier labels need two lines. So each
+ * row paid ~55px for a badge floating alone, and then 12px gaps across four
+ * stacked blocks.
+ *
+ * The index column stays, at 30px rather than 58px: the numbers are the only
+ * per-row position cue the register has, and dropping them to save 30px would
+ * trade an argument for space. Nothing is hidden and no text is cut.
+ *
+ * The `Boundary:` label goes inline with its sentence instead of sitting on its
+ * own line, because the two contain the same number of words either way and the
+ * stacking was costing a line in all fifteen rows.
+ *
+ * Measured at 390px: page 12 408 → 11 306, register 7 470 → 6 368, first row
+ * 428 → 343. The residue is the copy itself: at ≤390px a 14.5px line holds about
+ * 42 characters, so five blocks of ~200 words cannot compact further without
+ * deleting evidence or shrinking type below a legible size. Reported honestly in
+ * docs/reviews/W12-8-PERFORMANCE.md rather than closed by cutting claims.
+ */
 @media (max-width: 768px) {
-  .lp-register__row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
-  .lp-register__index { padding-top: 0; }
-  .lp-register__claim h3 { font-size: 22px; }
+  .lp-register__row { grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 20px 0; }
+  .lp-register__index { font-size: 11px; padding-top: 5px; }
+  .lp-register__body { gap: 8px; }
+  .lp-register__claim { gap: 4px; align-items: center; }
+  .lp-register__claim h3 { font-size: 20.5px; line-height: 1.1; }
+  .lp-register__tier { font-size: 10px; letter-spacing: 0.04em; line-height: 1.55; padding: 1px 7px; }
   .lp-register__summary,
-  .lp-register__boundary { font-size: 15px; }
+  .lp-register__boundary { font-size: 14.5px; line-height: 1.5; }
+  .lp-register__label { display: inline; margin: 0 6px 0 0; }
+  .lp-register__proof { gap: 2px; }
+  .lp-register__sources,
+  .lp-register__evidence { line-height: 1.45; }
 }
 
 /* W12.6 · /about: principles as numbered editorial columns. */

@@ -17,6 +17,8 @@ const args = process.argv.slice(2);
 const result = spawnSync(
   process.execPath,
   [fileURLToPath(new URL('../node_modules/@playwright/test/cli.js', import.meta.url)), 'test', ...args],
-  { stdio: 'inherit', env: { ...process.env } },
+  // Enables the firefox/webkit projects, which an ordinary `npm run test:browser`
+  // must not select: that run has no Playwright-managed browsers to launch.
+  { stdio: 'inherit', env: { ...process.env, PW_CROSS_BROWSER: '1' } },
 );
 process.exit(result.status ?? 1);
