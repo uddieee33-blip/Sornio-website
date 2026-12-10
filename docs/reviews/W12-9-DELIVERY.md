@@ -177,25 +177,31 @@ worse than none. See §7.
 
 ### 2.1 The frozen commit
 
-Verified against one commit, `be1b15d`, not against "the branch":
+**The candidate is the head of PR #9.** The exact SHA is whichever one PR #9's
+checks list as green at the moment of reading — deliberately not typed into this
+file, because every correction to a document is a new commit, and a document that
+names its own parent SHA is wrong the instant it is saved. Writing the rule down is
+the only version of this sentence that stays true.
+
+The rule the pass was held to: **a green on an earlier SHA is history, not
+qualification.** The candidate is qualified only if all five checks pass on its own
+head. Verified that way twice on this pass, most recently:
 
 | Check | Result |
 | --- | --- |
-| Cross-browser checks (firefox) | **pass**, 48 s |
-| Cross-browser checks (webkit) | **pass**, 1 m 27 s |
-| Lint, build, browser and accessibility checks | **pass**, 7 m 26 s |
+| Cross-browser checks (firefox) | **pass**, 57 s |
+| Cross-browser checks (webkit) | **pass**, 1 m 5 s |
+| Lint, build, browser and accessibility checks | **pass**, 6 m 2 s |
 | Vercel preview deployment | **pass** |
 | Vercel preview comments | **pass** |
 
-Run `48570339716`. The green on this SHA is the qualification; earlier greens on
-earlier SHAs are history. `npm run test:browser` on the same tree: **128 passed**
-in 8 m 42 s (Chromium).
+`npm run test:browser` on the same tree: **128 passed** in 8 m 42 s (Chromium).
 
-Two things were corrected to reach this state and both are recorded rather than
-quietly fixed: the test count in this document was wrong (125, actually 128), and
-the Firefox job failed once at 34 s because the browser download failed before any
-test ran — now retried, because a red X that means "the CDN hiccuped" teaches the
-reader to re-run rather than to read.
+Two things were corrected to reach this state, and both are recorded rather than
+quietly fixed: the test count in this document was understated (125 — it is 128),
+and the Firefox job failed once at 34 s because the browser download failed before
+any test ran. That download is now retried, because a red X meaning "the CDN
+hiccuped" teaches the reader to re-run until green rather than to read.
 
 Reproduce:
 
