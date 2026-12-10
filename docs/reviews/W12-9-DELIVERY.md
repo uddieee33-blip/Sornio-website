@@ -163,7 +163,7 @@ worse than none. See §7.
 
 | Metric | Value |
 | --- | --- |
-| Tests | **125 passing** — 121 inherited, 4 added; none weakened, skipped or relaxed |
+| Tests | **128 passing** — 121 inherited, 7 added (3 disclosure, 4 identity board); none weakened, skipped or relaxed |
 | Engines | **Chromium, Firefox, WebKit** — cross-browser jobs green in CI |
 | Overflow | **0** across 30 review captures (10 routes × 3 device classes) |
 | Console errors | **0** in the same 30 captures |
@@ -179,7 +179,7 @@ Reproduce:
 
 ```sh
 npm run build && npm run preview -- --port 4173 &
-npm run test:browser          # 125 tests, Chromium
+npm run test:browser          # 128 tests, Chromium
 npm run claims:verify         # needs gh auth; re-derives every citation
 npm run measure:height        # eight widths, heights + LCP/CLS
 npm run identity:check        # rasters still match the masters
@@ -321,7 +321,7 @@ git checkout arena/5dc5cac9-sornio-website
 git log --oneline -1                     # record the exact SHA in the merge commit
 gh pr checks 9                           # all five must pass on this SHA
 npm ci && npm run build && npm run lint  # reproduce locally
-npm run test:browser                     # 125 must pass
+npm run test:browser                     # 128 must pass
 npm run claims:verify                     # citations still true today
 npm run identity:check && npm run poster:check
 ```
