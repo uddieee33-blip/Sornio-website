@@ -109,9 +109,19 @@ W12.6 additions to that review:
   draws the same lockup at 19 px (`SornioLockup height={19}`). The reason given for typesetting it —
   that the header baseline has to agree with the nav text — turned out not to be a real constraint:
   at 19 px the lockup's optical baseline sits on the same line as the nav labels without adjustment.
-- **Size honesty.** The drawn wordmark reads cleanly at 14–64 px, which covers every place the site
-  uses it. At display size (100 px and above) it shows two genuine construction defects — a spur at
-  the `r` terminal and a notch where the `s` band arc closes — so it is not used above 64 px
-  anywhere, and a display-size lockup would need a redraw before it could be.
+- **Size honesty (W12.7).** The drawn wordmark read cleanly at 14–64 px, which covers every place the
+  site uses it. At display size (100 px and above) it showed two genuine construction defects — a
+  spur at the `r` terminal and a notch where the `s` band arc closes — so it was not used above 64 px
+  anywhere, and a display-size lockup needed a redraw first.
+- **W12.8 did that redraw.** The three defects were traced to construction, not tweaking: `arc_band`
+  cuts an ellipse on a *radial* face, which is only a butt cap on a circle. On the `r` shoulder and
+  the `s` terminals the face was near-tangent to the stroke, so a 3.2-unit band collapsed to a needle;
+  on `n` the elliptical arch met vertical stems at one angle only, leaving a notch. Now `n` and `r`
+  arch on circles (`r = W/2`), so the band's end faces coincide with the stems' edges at every angle;
+  `r`'s arm is a quarter annulus plus a horizontal bar, ending on a square terminal; and `s` is
+  offset from a single sampled spine, which makes both ends perpendicular butt caps at any curvature.
+  The display-size cap is lifted: the mark now reads at 1180 px, and `npm run wordmark:specimen`
+  writes the 1180 px specimen plus 18/20/24/28/32/48/64 px downscales to `artifacts/w12-8/`, with
+  `--before <rev>` producing the same specimen from any earlier commit.
 - Rendered screenshots of the header and footer at 1440 and 390 are in `artifacts/w12-6/`; the W12.7
   renders of every route at every width are in `artifacts/w12-7/`.

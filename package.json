@@ -21,6 +21,7 @@
     "identity": "python3 scripts/generate-w12-3-identity.py && node scripts/rasterise-identity.mjs",
     "identity:raster": "node scripts/rasterise-identity.mjs",
     "identity:check": "node scripts/rasterise-identity.mjs --check",
+    "wordmark:specimen": "node scripts/render-wordmark-specimen.mjs",
     "poster:check": "node scripts/render-operations-poster.mjs --check"
   },
   "dependencies": {
