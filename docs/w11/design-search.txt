@@ -1,0 +1,616 @@
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: Sornio W11 - RECOMMENDED DESIGN SYSTEM                                         ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── DESIGN DIALS ────────────────────────────────────────────────────────────────────────┤
+│  Variance: 6/10 — Balanced / Modern                                                     │
+│  Motion:   9/10 — Complex                                                               │
+│  Density:  2/10 — Spacious                                                              │
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: App Shell (Sidebar + Filterable Data Table + Detail Panel)                       │
+│     Conversion: Internal application workflow — optimize for scan speed, keyboard       │
+│     navigation, and data density rather than marketing conversion.                      │
+│     CTA: Toolbar action buttons (no marketing hero or trial CTA)                        │
+│     Sections:                                                                           │
+│       1. Sidebar / Top Navigation                                                       │
+│       2. Filter & Search Bar                                                            │
+│       3. KPI / Status Strip                                                             │
+│       4. Primary Data Table                                                             │
+│       5. Detail Panel                                                                   │
+├─── STYLE ───────────────────────────────────────────────────────────────────────────────┤
+│  Name: Data-Dense Dashboard                                                             │
+│     Mode Support: Light supported | Dark supported                                      │
+│     Keywords: Multiple charts/widgets, data tables, KPI cards, minimal padding, grid    │
+│     layout, space-efficient, maximum data visibility                                    │
+│     Best For: Business intelligence dashboards, financial analytics, enterprise         │
+│     reporting, operational dashboards, data warehousing                                 │
+│     Performance: cost:low|drivers:none | Accessibility:                                 │
+│     risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion           │
+├─── COLORS ──────────────────────────────────────────────────────────────────────────────┤
+│     Primary:           #1C1917    (--color-primary)                                     │
+│     On Primary:        #FFFFFF    (--color-on-primary)                                  │
+│     Secondary:         #44403C    (--color-secondary)                                   │
+│     On Secondary:      #FFFFFF    (--color-on-secondary)                                │
+│     Accent/CTA:        #A16207    (--color-accent)                                      │
+│     On Accent/CTA:     #FFFFFF    (--color-on-accent)                                   │
+│     Background:        #FAFAF9    (--color-background)                                  │
+│     Foreground:        #0C0A09    (--color-foreground)                                  │
+│     Card:              #FFFFFF    (--color-card)                                        │
+│     Card Foreground:   #0C0A09    (--color-card-foreground)                             │
+│     Muted:             #E8ECF0    (--color-muted)                                       │
+│     Muted Foreground:  #475569    (--color-muted-foreground)                            │
+│     Border:            #D6D3D1    (--color-border)                                      │
+│     Destructive:       #DC2626    (--color-destructive)                                 │
+│     On Destructive:    #FFFFFF    (--color-on-destructive)                              │
+│     Ring:              #1C1917    (--color-ring)                                        │
+│     Notes: Premium black + gold accent [Accent adjusted from #CA8A04]                   │
+├─── TYPOGRAPHY ──────────────────────────────────────────────────────────────────────────┤
+│  Cormorant / Montserrat                                                                 │
+│     Mood: luxury, high-end, fashion, elegant, refined, premium                          │
+│     Best For: Fashion brands, luxury e-commerce, jewelry, high-end services             │
+│     Google Fonts:                                                                       │
+│     https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Mon  │
+│     tserrat:wght@300;400;500;600;700&display=swap                                       │
+│     CSS Import: @import url('https://fonts.googleapis.com/css2?family=Cormorant:wgh...  │
+├─── KEY EFFECTS ─────────────────────────────────────────────────────────────────────────┤
+│     Hover tooltips, chart zoom on click, row highlighting on hover, smooth filter       │
+│     animations, data loading spinners                                                   │
+├─── MOTION ──────────────────────────────────────────────────────────────────────────────┤
+│  Page Transition (Complex)                                                              │
+│     Trigger: route change | Duration: 500-800ms | Easing: expo.inOut                    │
+│     GSAP: const state = Flip.getState('.hero-image'); navigate(); Flip.from(state, {    │
+│     duration: 0.6, ease: 'expo.inOut', absolute: true, zIndex: 100 });                  │
+│     Framework: Requires the GSAP Flip plugin; the 'from' and 'to' route must render     │
+│     the same element with a shared data-flip-id; Use                                    │
+│     matchMedia('(prefers-reduced-motion: reduce)') to skip non-essential motion and     │
+│     render the final state immediately                                                  │
+├─── AVOID ───────────────────────────────────────────────────────────────────────────────┤
+│     Cheap visuals + Fast animations                                                     │
+├─── PRE-DELIVERY CHECKLIST ──────────────────────────────────────────────────────────────┤
+│     [ ] No emojis as icons (use SVG: Heroicons/Lucide)                                  │
+│     [ ] cursor-pointer on all clickable elements                                        │
+│     [ ] Hover states with smooth transitions (150-300ms)                                │
+│     [ ] Light mode: text contrast 4.5:1 minimum                                         │
+│     [ ] Focus states visible for keyboard nav                                           │
+│     [ ] prefers-reduced-motion respected                                                │
+│     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────┘
+
+============================================================
+✅ Design system persisted to /home/user/Sornio-website/design-system/sornio-w11/
+   📄 /home/user/Sornio-website/design-system/sornio-w11/MASTER.md
+   📄 /home/user/Sornio-website/design-system/sornio-w11/pages/homepage.md
+
+📖 Usage: When building a page, check /home/user/Sornio-website/design-system/sornio-w11/pages/[page].md first.
+   If it exists, its rules override MASTER.md. Otherwise, use MASTER.md.
+============================================================
+
+### dark premium SaaS (style)
+## UI Pro Max Search Results
+**Domain:** style | **Query:** dark premium SaaS
+**Source:** styles.csv | **Found:** 3 results
+
+### Result 1
+- **Style ID:** dark-mode-oled
+- **Style Category:** Dark Mode (OLED)
+- **Aliases:** Dark Mode
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Dark theme, low light, high contrast, deep black, midnight blue, eye-friendly, OLED, night mode, power efficient
+- **Primary Colors:** Deep Black #000000, Dark Grey #121212, Midnight Blue #0A0E27
+- **Effects & Animation:** Minimal glow (text-shadow: 0 0 10px), dark-to-light transitions, low white emission, high readability, visible focus
+- **Best For:** Night-mode apps, coding platforms, entertainment, eye-strain prevention, OLED devices, low-light
+- **Light Mode ✓:** not-recommended
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** tailwind|mui|chakra
+- **Complexity:** Low
+- **AI Prompt Keywords:** Create an OLED-optimized dark interface with deep black (#000000), dark grey (#121212), midnight blue accents. Use minimal glow effects, vibrant neon accents (green, blue, gold, purple), high contrast text. Optimize for eye comfort and OLED power saving.
+- **CSS/Technical Keywords:** background: #000000 or #121212, color: #FFFFFF or #E0E0E0, text-shadow: 0 0 10px neon-color (sparingly), filter: brightness(0.8) if needed, color-scheme: dark
+- **Implementation Checklist:** ☐ Deep black #000000 or #121212, ☐ Vibrant neon accents used, ☐ Text contrast 7:1+, ☐ Minimal glow effects, ☐ OLED power optimization, ☐ No white (#FFFFFF) background
+- **Design System Variables:** --bg-black: #000000, --bg-dark-grey: #121212, --text-primary: #FFFFFF, --accent-neon: neon colors, --glow-effect: minimal, --oled-optimized: true
+- **rtl_level:** full
+
+### Result 2
+- **Style ID:** aurora-ui
+- **Style Category:** Aurora UI
+- **Aliases:** 
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Vibrant gradients, smooth blend, Northern Lights effect, mesh gradient, luminous, atmospheric, abstract
+- **Primary Colors:** Complementary: Blue-Orange, Purple-Yellow, Electric Blue #0080FF, Magenta #FF1493, Cyan #00FFFF
+- **Effects & Animation:** Large flowing CSS/SVG gradients, subtle 8-12s animations, depth via color layering, smooth morph
+- **Best For:** Modern SaaS, creative agencies, branding, music platforms, lifestyle, premium products, hero sections
+- **Light Mode ✓:** supported
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:conditional|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** tailwind|css-in-js
+- **Complexity:** Medium
+- **AI Prompt Keywords:** Create a vibrant gradient interface inspired by Northern Lights with mesh gradients, smooth color blends, flowing animations. Use complementary color pairs (blue-orange, purple-yellow), flowing background gradients, subtle continuous animations (8-12s loops), iridescent effects.
+- **CSS/Technical Keywords:** background: conic-gradient or radial-gradient with multiple stops, animation: @keyframes gradient (8-12s), background-size: 200% 200%, filter: saturate(1.2), blend-mode: screen or multiply
+- **Implementation Checklist:** ☐ Mesh/flowing gradients applied, ☐ 8-12s animation loop, ☐ Complementary colors used, ☐ Smooth color transitions, ☐ Iridescent effect subtle, ☐ Text contrast verified
+- **Design System Variables:** --gradient-colors: complementary pairs, --animation-duration: 8-12s, --blend-mode: screen, --color-saturation: 1.2, --effect: iridescent, --loop-smooth: true
+- **rtl_level:** full
+
+### Result 3
+- **Style ID:** skeuomorphism
+- **Style Category:** Skeuomorphism
+- **Aliases:** 
+- **Status:** active
+- **Parent Style ID:** 
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Realistic, texture, depth, 3D appearance, real-world metaphors, shadows, gradients, tactile, detailed, material
+- **Primary Colors:** Rich realistic: wood, leather, metal colors, detailed gradients (8-12 stops), metallic effects
+- **Effects & Animation:** Realistic shadows (layers), depth (perspective), texture details (noise, grain), realistic animations (300-500ms)
+- **Best For:** Legacy apps, gaming, immersive storytelling, premium products, luxury, realistic simulations, education
+- **Light Mode ✓:** conditional
+- **Dark Mode ✓:** conditional
+- **Performance:** cost:high|drivers:animation,large-images
+- **Accessibility:** risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** css-in-js|custom
+- **Complexity:** High
+- **AI Prompt Keywords:** Design a realistic, textured interface with 3D depth, real-world metaphors (leather, wood, metal), complex gradients (8-12 stops), realistic shadows, grain/texture overlays, tactile press animations. Perfect for premium/luxury products.
+- **CSS/Technical Keywords:** background: complex gradient (8-12 stops), box-shadow: realistic multi-layer, background-image: texture overlay (noise, grain), filter: drop-shadow, transform: scale on press (300-500ms)
+- **Implementation Checklist:** ☐ Realistic textures applied, ☐ Complex gradients 8-12 stops, ☐ Multi-layer shadows, ☐ Texture overlays present, ☐ Tactile animations smooth, ☐ Depth effect pronounced
+- **Design System Variables:** --gradient-stops: 8-12, --texture-overlay: noise+grain, --shadow-layers: 3+, --animation-duration: 300-500ms, --depth-effect: pronounced, --tactile: true
+- **rtl_level:** full
+
+
+### editorial product storytelling (landing)
+## UI Pro Max Search Results
+**Domain:** landing | **Query:** editorial product storytelling
+**Source:** landing.csv | **Found:** 0 results
+
+No matches. This is not a match with an empty value -- the query did not hit the database. Retry with broader/different keywords before falling back to general defaults, and say explicitly that no database match was found if you do fall back.
+**Closest known terms:** Storytelling + Data, Storytelling + Trust, Storytelling-Driven, Data-Dense + Storytelling, Interactive Product Demo, Product Demo + Features
+
+### luxury technology editorial (typography)
+## UI Pro Max Search Results
+**Domain:** typography | **Query:** luxury technology editorial
+**Source:** typography.csv | **Found:** 3 results
+
+### Result 1
+- **Font Pairing Name:** Classic Elegant
+- **Category:** Serif + Sans
+- **Heading Font:** Playfair Display
+- **Body Font:** Inter
+- **Mood/Style Keywords:** elegant, luxury, sophisticated, timeless, premium, editorial
+- **Best For:** Luxury brands, fashion, spa, beauty, editorial, magazines, high-end e-commerce
+- **Google Fonts URL:** https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap
+- **CSS Import:** @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+- **Tailwind Config:** fontFamily: { serif: ['Playfair Display', 'serif'], sans: ['Inter', 'sans-serif'] }
+- **Notes:** High contrast between elegant heading and clean body. Perfect for luxury/premium.
+
+### Result 2
+- **Font Pairing Name:** Minimalist Monochrome Editorial
+- **Category:** Serif + Serif + Mono (Triple Stack)
+- **Heading Font:** Playfair Display
+- **Body Font:** Source Serif 4
+- **Mood/Style Keywords:** monochrome, editorial, austere, typographic, pocket manifesto, luxury, high contrast, brutalist mobile
+- **Best For:** Luxury fashion mobile apps, editorial publications, digital exhibitions, portfolio apps, high-contrast e-reader aesthetics
+- **Google Fonts URL:** https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300
+- **CSS Import:** @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+- **Tailwind Config:** fontFamily: { display: ['Playfair Display', 'serif'], body: ['Source Serif 4', 'serif'], mono: ['JetBrains Mono', 'monospace'] }
+- **Notes:** Triple stack: Playfair Display 900 tracking-tighter leading-[0.9] for heroes (text-5xl–text-6xl breaks words graphically). Source Serif 4 300–600 for body legibility. JetBrains Mono 400–500 uppercase tracking-widest for tags/dates/labels. NO UI sans-serif — 100% serif/mono.
+
+### Result 3
+- **Font Pairing Name:** Bold Typography Mobile (Inter Poster)
+- **Category:** Sans + Serif (Display) + Mono
+- **Heading Font:** Inter
+- **Body Font:** Playfair Display
+- **Mood/Style Keywords:** bold typography, editorial, poster, near-black, vermillion, luxury, type-as-hero, manifesto, high-contrast
+- **Best For:** Creative brand flagships, reading platforms, event apps, flash pages, luxury mobile experiences
+- **Google Fonts URL:** https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital@1
+- **CSS Import:** @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital@1&display=swap');
+- **Tailwind Config:** fontFamily: { display: ['Inter', 'sans-serif'], quote: ['Playfair Display', 'serif'], mono: ['JetBrains Mono', 'monospace'] }
+- **Notes:** Tri-stack: Inter 600–800 for UI and display type (letterSpacing -1.5px heroes, -0.5px subheads). Playfair Display Italic only for pull quotes. JetBrains Mono for labels and stats. Suggested scale: 12px labels, 16px body, 22px subhead, 32px section, 40px H2, 56px H1, 72px hero statement. Use lineHeig...
+
+
+### dark SaaS (color)
+## UI Pro Max Search Results
+**Domain:** color | **Query:** dark SaaS
+**Source:** colors.csv | **Found:** 3 results
+
+### Result 1
+- **Product Type:** Micro SaaS
+- **Primary:** #6366F1
+- **On Primary:** #000000
+- **Secondary:** #818CF8
+- **On Secondary:** #0F172A
+- **Accent:** #059669
+- **On Accent:** #000000
+- **Background:** #F5F3FF
+- **Foreground:** #1E1B4B
+- **Card:** #FFFFFF
+- **Card Foreground:** #1E1B4B
+- **Muted:** #EBEFF9
+- **Muted Foreground:** #475569
+- **Border:** #E0E7FF
+- **Destructive:** #DC2626
+- **On Destructive:** #FFFFFF
+- **Ring:** #6366F1
+- **Notes:** Indigo primary + emerald CTA [Accent adjusted from #10B981]
+
+### Result 2
+- **Product Type:** SaaS (General)
+- **Primary:** #2563EB
+- **On Primary:** #FFFFFF
+- **Secondary:** #3B82F6
+- **On Secondary:** #000000
+- **Accent:** #EA580C
+- **On Accent:** #000000
+- **Background:** #F8FAFC
+- **Foreground:** #1E293B
+- **Card:** #FFFFFF
+- **Card Foreground:** #1E293B
+- **Muted:** #E9EFF8
+- **Muted Foreground:** #475569
+- **Border:** #E2E8F0
+- **Destructive:** #DC2626
+- **On Destructive:** #FFFFFF
+- **Ring:** #2563EB
+- **Notes:** Trust blue + orange CTA contrast [Accent adjusted from #F97316]
+
+### Result 3
+- **Product Type:** Podcast Platform
+- **Primary:** #1E1B4B
+- **On Primary:** #FFFFFF
+- **Secondary:** #312E81
+- **On Secondary:** #FFFFFF
+- **Accent:** #F97316
+- **On Accent:** #0F172A
+- **Background:** #0F0F23
+- **Foreground:** #F8FAFC
+- **Card:** #1B1B30
+- **Card Foreground:** #F8FAFC
+- **Muted:** #27273B
+- **Muted Foreground:** #94A3B8
+- **Border:** #4338CA
+- **Destructive:** #EF4444
+- **On Destructive:** #000000
+- **Ring:** #FFFFFF
+- **Notes:** Dark audio + warm accent
+
+
+### scroll pin scrub (gsap)
+## UI Pro Max Search Results
+**Domain:** gsap | **Query:** scroll pin scrub
+**Source:** motion.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Scroll Reveal
+- **Intensity Tier:** Complex
+- **Trigger:** scroll (continuous scrub)
+- **Duration:** tied to scroll position
+- **Easing:** none (scrub-driven)
+- **GSAP Snippet:** gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=150%', scrub: 1, pin: true } }).from('.headline', { opacity: 0, y: 40 }).to('.bg-layer', { yPercent: -20 }, '<');
+- **Framework Notes:** Pinning needs the section to have deterministic height; recalc ScrollTrigger.refresh() after images/fonts load; Use matchMedia('(prefers-reduced-motion: reduce)') to skip non-essential motion and render the final state immediately
+- **Do:** Use scrub: true or a small number (0.5-1.5) instead of instant jumps so it feels tied to the scrollbar
+- **Don't:** Don't pin more than 1-2 sections per page; excessive pinning fights native scroll feel and hurts mobile UX
+- **Performance Notes:** Pinning forces layout reflow; test on mid-tier mobile devices, not just desktop
+
+### Result 2
+- **Category:** Scroll Reveal
+- **Intensity Tier:** Subtle
+- **Trigger:** scroll (viewport enter)
+- **Duration:** 300-400ms
+- **Easing:** power1.out
+- **GSAP Snippet:** gsap.from(el, { opacity: 0, y: 12, duration: 0.35, ease: 'power1.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' } });
+- **Framework Notes:** Requires the ScrollTrigger plugin registered once via gsap.registerPlugin(ScrollTrigger); Use matchMedia('(prefers-reduced-motion: reduce)') to skip non-essential motion and render the final state immediately
+- **Do:** Keep the y offset small (8-16px) so it reads as a fade, not a slide
+- **Don't:** Don't reveal below-the-fold content needed for SEO/crawlers as invisible-by-default without a no-JS fallback
+- **Performance Notes:** toggleActions 'play none none reverse' avoids re-triggering on every scroll direction change
+
+### Result 3
+- **Category:** Parallax Scroll
+- **Intensity Tier:** Subtle
+- **Trigger:** scroll (continuous)
+- **Duration:** tied to scroll position
+- **Easing:** linear (scrub)
+- **GSAP Snippet:** gsap.to('.bg-layer', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: section, scrub: true } });
+- **Framework Notes:** Apply parallax to background/decorative layers only, never to text or interactive controls; Use matchMedia('(prefers-reduced-motion: reduce)') to skip non-essential motion and render the final state immediately
+- **Do:** Keep the yPercent delta small (5-15) so foreground and background never desync distractingly
+- **Don't:** Don't parallax body copy; it hurts reading comfort and can trigger motion sickness
+- **Performance Notes:** will-change: transform on the parallax layer only; remove it after scroll settles to free GPU memory
+
+
+### reduced motion accessibility (ux)
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** reduced motion accessibility
+**Source:** ux-guidelines.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Animation
+- **Issue:** Reduced Motion
+- **Platform:** All
+- **Description:** Respect user's motion preferences
+- **Do:** Check prefers-reduced-motion media query
+- **Don't:** Ignore accessibility motion settings
+- **Code Example Good:** @media (prefers-reduced-motion: reduce)
+- **Code Example Bad:** No motion query check
+- **Severity:** High
+
+### Result 2
+- **Category:** Accessibility
+- **Issue:** Motion Sensitivity
+- **Platform:** All
+- **Description:** Parallax/Scroll-jacking causes nausea
+- **Do:** Honor prefers-reduced-motion and present the final readable state without parallax or scroll-jacking
+- **Don't:** Force scroll effects
+- **Code Example Good:** @media (prefers-reduced-motion)
+- **Code Example Bad:** ScrollTrigger.create()
+- **Severity:** High
+
+### Result 3
+- **Category:** Maps
+- **Issue:** Map Camera Reduced Motion
+- **Platform:** Web
+- **Description:** Animated map camera moves such as flyTo tours, spinning globes and looping map animations can trigger vestibular symptoms
+- **Do:** Keep MapLibre and Mapbox camera moves non-essential so the library skips them under prefers-reduced-motion; check prefers-reduced-motion yourself for custom loops (globe spin, Leaflet flyTo, deck.gl or Cesium flights) and jump instead of fly; give continuous map animation a pause control
+- **Don't:** Mark decorative flights essential: true or start a requestAnimationFrame camera loop regardless of the motion setting
+- **Code Example Good:** if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(spinGlobe); map.flyTo({center, zoom})
+- **Code Example Bad:** map.flyTo({center, zoom, essential: true}); requestAnimationFrame(spinGlobe)
+- **Severity:** Medium
+
+
+### mobile touch targets (ux)
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** mobile touch targets
+**Source:** ux-guidelines.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Touch
+- **Issue:** Touch Spacing
+- **Platform:** Mobile
+- **Description:** Adjacent touch targets need adequate spacing
+- **Do:** Minimum 8px gap between touch targets
+- **Don't:** Tightly packed clickable elements
+- **Code Example Good:** gap-2 between buttons
+- **Code Example Bad:** gap-0 or gap-1
+- **Severity:** Medium
+
+### Result 2
+- **Category:** Responsive
+- **Issue:** Touch Friendly
+- **Platform:** Web
+- **Description:** Mobile layouts need touch-sized targets
+- **Do:** Increase touch targets on mobile
+- **Don't:** Same tiny buttons on mobile
+- **Code Example Good:** Larger buttons on mobile
+- **Code Example Bad:** Desktop-sized targets on mobile
+- **Severity:** High
+
+### Result 3
+- **Category:** Touch
+- **Issue:** Touch Target Size
+- **Platform:** Mobile
+- **Description:** Touch target guidance depends on platform and web context
+- **Do:** Use 44pt on iOS and 48dp on Android; for web use the separate WCAG Target Size rule
+- **Don't:** Treat one unit or minimum as universal across platforms
+- **Code Example Good:** iOS 44pt; Android 48dp; Web 24 CSS px plus WCAG exceptions
+- **Code Example Bad:** w-6 h-6 buttons
+- **Severity:** High
+
+
+### responsive layout (ux)
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** responsive layout
+**Source:** ux-guidelines.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Responsive
+- **Issue:** Horizontal Scroll
+- **Platform:** Web
+- **Description:** Avoid horizontal scrolling
+- **Do:** Ensure content fits viewport width
+- **Don't:** Content wider than viewport
+- **Code Example Good:** max-w-full overflow-x-hidden
+- **Code Example Bad:** Horizontal scrollbar on mobile
+- **Severity:** High
+
+### Result 2
+- **Category:** Responsive
+- **Issue:** Viewport Meta
+- **Platform:** Web
+- **Description:** Set viewport for mobile devices
+- **Do:** Use width=device-width initial-scale=1
+- **Don't:** Missing or incorrect viewport
+- **Code Example Good:** <meta name='viewport'...>
+- **Code Example Bad:** No viewport meta tag
+- **Severity:** High
+
+### Result 3
+- **Category:** Responsive
+- **Issue:** Table Handling
+- **Platform:** Web
+- **Description:** Tables can overflow on mobile
+- **Do:** Use horizontal scroll or card layout
+- **Don't:** Wide tables breaking layout
+- **Code Example Good:** overflow-x-auto wrapper
+- **Code Example Bad:** Table overflows viewport
+- **Severity:** Medium
+
+
+### conversion clarity (ux)
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** conversion clarity
+**Source:** ux-guidelines.csv | **Found:** 1 results
+
+### Result 1
+- **Category:** Typography
+- **Issue:** Heading Clarity
+- **Platform:** All
+- **Description:** Headings should stand out from body
+- **Do:** Clear size/weight difference
+- **Don't:** Headings similar to body text
+- **Code Example Good:** Bold + larger size
+- **Code Example Bad:** Same size as body
+- **Severity:** Medium
+
+
+### performance lazy loading (react)
+## UI Pro Max Stack Guidelines
+**Stack:** react | **Query:** performance lazy loading
+**Source:** stacks/react.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Performance
+- **Guideline:** Lazy load components
+- **Description:** Use React.lazy for code splitting
+- **Do:** lazy() for routes and heavy components
+- **Don't:** Import everything upfront
+- **Code Good:** const Page = lazy(() => import('./Page'))
+- **Code Bad:** import Page from './Page'
+- **Severity:** Medium
+- **Docs URL:** https://react.dev/reference/react/lazy
+- **Applies To:** react 19.2.x
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 2
+- **Category:** Performance
+- **Guideline:** Use React DevTools Profiler
+- **Description:** Profile to identify performance bottlenecks
+- **Do:** Profile before optimizing
+- **Don't:** Optimize without measuring
+- **Code Good:** React DevTools Profiler
+- **Code Bad:** Guessing at bottlenecks
+- **Severity:** Medium
+- **Docs URL:** https://react.dev/learn/react-developer-tools
+- **Applies To:** react 19.2.x
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 3
+- **Category:** Performance
+- **Guideline:** Virtualize long lists
+- **Description:** Use windowing for lists over 100 items
+- **Do:** react-window or react-virtual
+- **Don't:** Render thousands of DOM nodes
+- **Code Good:** <VirtualizedList items={items}/>
+- **Code Bad:** {items.map(i => <Item />)}
+- **Severity:** High
+- **Docs URL:** https://react.dev/learn/rendering-lists
+- **Applies To:** react 19.2.x
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+
+### performance rendering (threejs)
+## UI Pro Max Stack Guidelines
+**Stack:** threejs | **Query:** performance rendering
+**Source:** stacks/threejs.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Performance
+- **Guideline:** Tone Mapping and Output Color Space
+- **Description:** Three.js color management is enabled by default. Keep working colors in the linear-sRGB space and set the renderer output color space to SRGBColorSpace; choose tone mapping when rendering HDR lighting to a display.
+- **Do:** Use the default ColorManagement.enabled state and set renderer.outputColorSpace plus an appropriate toneMapping
+- **Don't:** Disable color management or use removed outputEncoding and sRGBEncoding properties
+- **Code Good:** THREE.ColorManagement.enabled = true; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+- **Code Bad:** renderer.outputEncoding = THREE.sRGBEncoding; // removed legacy properties
+- **Severity:** Medium
+- **Docs URL:** https://threejs.org/manual/en/color-management.html
+- **Applies To:** threejs 0.185.1
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 2
+- **Category:** Performance
+- **Guideline:** InstancedMesh for Repeated Objects
+- **Description:** Use THREE.InstancedMesh when rendering 50 or more identical objects. It submits all N transforms in one draw call instead of N draw calls and reduces CPU-GPU communication overhead dramatically.
+- **Do:** Use InstancedMesh for any group of 50+ meshes sharing the same geometry and material
+- **Don't:** Create 50+ separate Mesh objects with the same geometry and material
+- **Code Good:** const COUNT = 500; const iMesh = new THREE.InstancedMesh(geo, mat, COUNT); const matrix = new THREE.Matrix4(); for (let i = 0; i < COUNT; i++) { matrix.setPosition(Math.random()*10, Math.random()*10, Math.random()*10); iMesh.setMatrixAt(i, matrix); } iMesh.instanceMatrix.needsUpdate = true; scene.add(iMesh);
+- **Code Bad:** for (let i = 0; i < 500; i++) { scene.add(new THREE.Mesh(geo, mat)); } // 500 separate draw calls per frame
+- **Severity:** High
+- **Docs URL:** https://threejs.org/docs/#api/en/objects/InstancedMesh
+- **Applies To:** threejs 0.185.1
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 3
+- **Category:** Lighting
+- **Guideline:** Selective Shadow Casting
+- **Description:** Shadow map rendering redraws the entire scene from the light's perspective every frame. Enable castShadow only on the primary directional light and receiveShadow only on hero meshes and the ground plane.
+- **Do:** Enable shadows only on the key light and the most important meshes
+- **Don't:** Enable castShadow and receiveShadow on every object in the scene including particles
+- **Code Good:** renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; dirLight.castShadow = true; heroMesh.castShadow = true; ground.receiveShadow = true; // particles and background meshes: no shadow flags
+- **Code Bad:** for (const m of allMeshes) { m.castShadow = true; m.receiveShadow = true; } // shadow map pass over particle system — expensive with no visible gain
+- **Severity:** High
+- **Docs URL:** https://threejs.org/docs/#api/en/renderers/WebGLRenderer.shadowMap
+- **Applies To:** threejs 0.185.1
+- **Status:** active
+- **Verified At:** 2026-09-26
+
+
+## W11.1 follow-up queries
+## UI Pro Max Search Results
+**Domain:** gsap | **Query:** focus frame product imagery
+**Source:** motion.csv | **Found:** 1 results
+
+### Result 1
+- **Category:** Carousel / Auto-Rotation
+- **Intensity Tier:** Standard
+- **Trigger:** timer / focus / hover / visibility
+- **Duration:** user-controlled or stopped
+- **Easing:** none
+- **GSAP Snippet:** const reduced = matchMedia('(prefers-reduced-motion: reduce)'); let timer; let onscreen = true; const stop = () => { clearInterval(timer); timer = undefined; }; const start = () => { stop(); if (!reduced.matches && !document.hidden && onscreen) timer = setInterval(nextSlide, 5000); }; const sync = () => reduced.matches ? (stop(), showSlide(activeIndex)) : start(); const observer = new IntersectionObserver(([entry]) => { onscreen = entry.isIntersecting; onscreen ? sync() : stop(); }); const onVisibility = () => document.hidden ? stop() : sync(); observer.observe(root); root.addEventListener('focusin', stop); root.addEventListener('pointerenter', stop); document.addEventListener('visibilitychange', onVisibility); reduced.addEventListener('change', sync); sync(); return () => { stop(); observer.disconnect(); root.removeEventListener('focusin', stop); root.removeEventListener('pointerenter', stop); document.removeEventListener('visibilitychange', onVisibility); reduced.removeEventListener('change', sync); };
+- **Framework Notes:** Use one cancellable timer; pause on focus, hover, offscreen, or hidden visibility; remove every listener and clear the timer on unmount; reduced motion stops rotation and renders the active slide as the final state
+- **Do:** Provide previous/next and play/pause controls; announce the current slide without moving focus
+- **Don't:** Don't auto-advance without a visible stop control or continue while focus is inside
+- **Performance Notes:** IntersectionObserver stops animation offscreen; visibilitychange stops hidden-tab work; cleanup disconnects the observer and clears the timer and listeners
+
+## UI Pro Max Stack Guidelines
+**Stack:** threejs | **Query:** geometry disposal render performance
+**Source:** stacks/threejs.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Geometry
+- **Guideline:** Never Create Geometry Per Frame
+- **Description:** Creating a new geometry inside animate() allocates a fresh GPU buffer every frame and exhausts VRAM within seconds. Create all geometry exactly once before the loop starts. Use attribute mutation if positions must change per frame.
+- **Do:** Create all geometry before the animation loop; mutate BufferAttribute arrays in-place if needed
+- **Don't:** Call any new XxxGeometry() constructor inside the animation loop
+- **Code Good:** const geo = new THREE.SphereGeometry(1, 32, 32); // created once const mesh = new THREE.Mesh(geo, mat); scene.add(mesh); const timer = new THREE.Timer(); function animate(timestamp) { requestAnimationFrame(animate); timer.update(timestamp); mesh.rotation.y += timer.getDelta() * 0.8; // delta time renderer.render(scene, camera); }
+- **Code Bad:** function animate() { requestAnimationFrame(animate); const geo = new THREE.BoxGeometry(1, 1, 1); // NEW GPU buffer every frame — VRAM exhaustion }
+- **Severity:** Critical
+- **Docs URL:** https://threejs.org/docs/#api/en/core/BufferGeometry
+- **Applies To:** threejs 0.185.1
+- **Status:** active
+- **Verified At:** 2026-09-26
+
+### Result 2
+- **Category:** Performance
+- **Guideline:** InstancedMesh for Repeated Objects
+- **Description:** Use THREE.InstancedMesh when rendering 50 or more identical objects. It submits all N transforms in one draw call instead of N draw calls and reduces CPU-GPU communication overhead dramatically.
+- **Do:** Use InstancedMesh for any group of 50+ meshes sharing the same geometry and material
+- **Don't:** Create 50+ separate Mesh objects with the same geometry and material
+- **Code Good:** const COUNT = 500; const iMesh = new THREE.InstancedMesh(geo, mat, COUNT); const matrix = new THREE.Matrix4(); for (let i = 0; i < COUNT; i++) { matrix.setPosition(Math.random()*10, Math.random()*10, Math.random()*10); iMesh.setMatrixAt(i, matrix); } iMesh.instanceMatrix.needsUpdate = true; scene.add(iMesh);
+- **Code Bad:** for (let i = 0; i < 500; i++) { scene.add(new THREE.Mesh(geo, mat)); } // 500 separate draw calls per frame
+- **Severity:** High
+- **Docs URL:** https://threejs.org/docs/#api/en/objects/InstancedMesh
+- **Applies To:** threejs 0.185.1
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 3
+- **Category:** Production
+- **Guideline:** LOD for Distance-Based Detail
+- **Description:** Use THREE.LOD to automatically swap high-detail and low-detail geometry as objects move closer or farther from the camera. This maintains frame rate in scenes with many objects spread across a large depth range.
+- **Do:** Use THREE.LOD to reduce triangle count on distant objects automatically
+- **Don't:** Render the same high-polygon geometry for every object regardless of its distance from the camera
+- **Code Good:** const lod = new THREE.LOD(); lod.addLevel(highDetailMesh, 0); // used when < 15 units away lod.addLevel(medDetailMesh, 15); // 15–50 units lod.addLevel(lowDetailMesh, 50); // 50+ units scene.add(lod);
+- **Code Bad:** scene.add(highDetailMesh); // 64k-triangle mesh rendered at full cost whether 1 unit or 100 units from camera
+- **Severity:** Medium
+- **Docs URL:** https://threejs.org/docs/#api/en/objects/LOD
+- **Applies To:** threejs 0.185.1
+- **Status:** active
+- **Verified At:** 2026-08-13
+

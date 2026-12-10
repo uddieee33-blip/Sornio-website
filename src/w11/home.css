@@ -1,0 +1,261 @@
+.w11-home{--w11-bg:var(--lp-ink);--w11-ink:var(--lp-head);--w11-muted:var(--lp-text-soft);--w11-accent:var(--lp-teal);background:var(--w11-bg);color:var(--w11-ink);overflow-x:hidden;overflow:clip;font-family:'Instrument Sans Variable','Instrument Sans Fallback',system-ui,sans-serif}.w11-wrap{width:min(100% - 10vw,1440px);margin:auto}.w11-home h1,.w11-home h2,.w11-home h3,.w11-home p{margin:0}.w11-home h1,.w11-home h2{font-weight:450;letter-spacing:-.055em;line-height:1.02}.w11-home em{font-family:'Newsreader Variable','Newsreader Fallback',Georgia,serif;font-weight:400}.w11-home p{line-height:1.6}.w11-kicker{font-size:13px;letter-spacing:.04em;color:var(--lp-text-soft)}.w11-note,.w11-availability{font-size:12px;color:var(--lp-text-mute)}.w11-hero{min-height:calc(100svh - 70px);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(75px,10vw,150px) 0 25px;background:#121110}.w11-hero__inner{display:grid;grid-template-columns:1fr 1.06fr;gap:4%;align-items:center;position:relative;z-index:1}.w11-hero__copy{position:relative;z-index:2}.w11-hero h1{font-size:clamp(58px,5.6vw,90px);margin:28px 0}.w11-hero__lede{max-width:430px;color:var(--lp-text-soft);font-size:18px}.w11-actions{display:flex;align-items:center;gap:32px;margin:36px 0 26px}.w11-button{display:inline-flex;align-items:center;justify-content:space-between;gap:35px;min-height:54px;padding:0 20px;background:var(--lp-teal);color:#171412;text-decoration:none;font-size:14px;font-weight:650}.w11-button:hover{background:white}.w11-link{color:var(--lp-text);text-underline-offset:5px;font-size:14px}.w11-hero__image{perspective:1200px;position:relative;min-width:0}.w11-hero__image-inner{transform:rotateY(-9deg) rotateX(4deg);transform-origin:center;overflow:hidden;border:1px solid rgba(236, 232, 224, 0.18);background:#141312;box-shadow:0 30px 90px #0006}.w11-hero__image img,.w11-product-image img{display:block;width:100%;height:auto}.w11-hero__caption{display:flex;justify-content:space-between;margin-top:30px;color:var(--lp-text-mute);font-size:12px}.w11-hero__number{position:absolute;font-family:'Newsreader Variable','Newsreader Fallback',Georgia,serif;font-style:italic;font-size:75vw;line-height:.8;right:7%;top:0;color:#ffffff04;pointer-events:none}.w11-hero__bottom{display:flex;justify-content:space-between;gap:20px;padding-top:60px;font-size:12px;color:var(--lp-text-mute)}.w11-connected h2,.w11-section-heading h2,.w11-workflows h2,.w11-counterline h2{font-size:clamp(48px,5.8vw,90px);margin-top:25px}.w11-lines{font-family:'Newsreader Variable','Newsreader Fallback',Georgia,serif;font-size:clamp(31px,3vw,47px);line-height:1.18!important;letter-spacing:-.035em}.w11-lines .w11-line-mask{display:block;overflow:hidden;margin-bottom:.18em}.w11-lines .w11-line-mask>span{display:block}.w11-connected__copy>p:not(.w11-kicker):not(.w11-lines),.w11-section-heading>p:last-child,.w11-workflows__intro>p:last-child{font-size:17px;color:var(--w11-muted);max-width:420px;margin-top:40px}.w11-connected{background:#161513}.w11-connected__inner{min-height:640px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:6%;padding-top:100px;padding-bottom:100px}.w11-connected__copy .w11-note{display:block;margin-top:44px}.w11-model{height:550px;position:relative;overflow:hidden}.w11-model>div:not(.w11-model__fallback){position:absolute;inset:0}
+.w11-model>picture{position:absolute;inset:0;display:block}.w11-model canvas{width:100%;height:100%;display:block}.w11-model__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.92}.w11-product-intro{padding-top:132px}.w11-section-heading{display:grid;grid-template-columns:1fr 1.3fr;align-items:end;column-gap:10%}.w11-section-heading .w11-kicker{grid-column:1/-1}.w11-section-heading>p:last-child{margin-bottom:8px}.w11-product-image{max-width:1100px;margin:100px auto 20px;overflow:hidden;border:1px solid rgba(236, 232, 224, 0.18);background:#171614}.w11-product-intro>.w11-note{text-align:right}.w11-home .lp-showcase{padding-top:100px}.w11-workflows{display:grid;grid-template-columns:1fr 1fr;gap:10%;padding-top:132px;padding-bottom:96px}.w11-workflows__intro{position:sticky;top:130px;align-self:start}.w11-finale{padding:132px 0 88px;background:#e8e2d6;color:#171412}.w11-finale .w11-kicker{color:#6c6252}.w11-finale h2{font-size:clamp(76px,12vw,180px);margin:35px 0 70px}.w11-finale__bottom{display:flex;align-items:center;justify-content:space-between;gap:30px;border-top:1px solid #c9c0ae;padding-top:30px}.w11-finale__bottom p{font-size:20px}.w11-button--light{background:#1b1712;color:#fff}.w11-button--light:hover{background:#2a2419}.w11-finale .w11-note{color:#6c6252;margin-top:45px}.w11-home :focus-visible{outline:3px solid var(--lp-focus);outline-offset:4px}
+@media(max-width:768px){.w11-wrap{width:calc(100% - 40px)}.w11-hero{min-height:auto;padding-top:75px}.w11-hero__inner{grid-template-columns:1fr;gap:55px}.w11-hero h1{font-size:clamp(51px,12vw,80px);margin:22px 0}.w11-hero__lede{font-size:16px}.w11-hero__image{width:92%;margin:auto}.w11-hero__bottom{padding-top:55px}.w11-workflows__intro{position:static}.w11-connected__inner{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-top:100px;padding-bottom:60px}.w11-connected__copy .w11-note{margin-top:30px}.w11-model{height:340px}.w11-product-intro{padding-top:110px}.w11-section-heading{display:block}.w11-product-image{margin-top:55px}.w11-home .lp-showcase{padding-top:70px}.w11-scope{padding:110px 0}.w11-workflows{display:block;padding-top:110px;padding-bottom:110px}.w11-stack{margin-top:70px}.w11-finale{padding:110px 0 70px}.w11-finale h2{margin-bottom:50px}.w11-finale__bottom{align-items:flex-start;flex-direction:column}.w11-hero__number{top:25%;font-size:110vw}.w11-actions{gap:20px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){}
+.w11-model:has(canvas) .w11-model__poster{opacity:0;transition:opacity .5s ease}
+.w11-operations-model{position:absolute;inset:0}.w11-operations-model canvas{width:100%;height:100%;display:block}
+.w11-focus{padding-top:120px;padding-bottom:72px}.w11-focus__heading{display:flex;justify-content:space-between;align-items:end;gap:40px}.w11-focus h2{font-size:clamp(48px,5.8vw,90px);margin-top:25px}.w11-focus__heading>p{max-width:330px;color:var(--w11-muted);font-size:16px}.w11-focus__layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:7%;margin-top:80px}.w11-focus__controls{display:flex;flex-direction:column}.w11-focus__controls button{text-align:left;color:var(--lp-text);background:none;border:0;border-top:1px solid rgba(236, 232, 224, 0.14);padding:23px 0;cursor:pointer;display:grid;grid-template-columns:38px 1fr;gap:8px}.w11-focus__controls button[aria-pressed=true]{color:#fff}.w11-focus__controls span{font-size:12px;color:var(--lp-text-mute)}.w11-focus__controls strong{font-size:19px;font-weight:500}.w11-focus__controls small{grid-column:2;color:var(--lp-text-mute);font-size:14px;line-height:1.5}.w11-focus__frame{min-width:0}.w11-focus__viewport{position:relative;aspect-ratio:1.5;overflow:hidden;background:#1a1816;border:1px solid rgba(236, 232, 224, 0.16)}.w11-focus__viewport img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s ease,opacity .65s ease,object-position .8s ease}.w11-focus__caption{display:flex;justify-content:space-between;color:var(--lp-text-mute);font-size:12px;padding-top:16px}@media(max-width:768px){.w11-focus{padding-top:100px}.w11-focus__heading{display:block}.w11-focus__heading>p{margin-top:30px}.w11-focus__layout{display:flex;flex-direction:column-reverse;gap:40px;margin-top:45px}.w11-focus__viewport{aspect-ratio:1.2}.w11-focus__controls button{min-height:70px}}@media(prefers-reduced-motion:reduce){.w11-focus__viewport img{transition:none}}
+/* W12.6 · Closing chapter: a scope ledger.
+
+   This replaces the W11 sector carousel. The carousel put five industries on
+   the flagship, four of which the product does not serve, and asked a visitor
+   to page through them one at a time — an industry directory dressed as an
+   interaction. A three-row ledger states the same scope in one screen, with
+   the qualification attached to each claim instead of buried under it. */
+.w11-scope {
+  padding: 132px 0 104px;
+  background: #e8e2d6;
+  color: #171412;
+}
+.w11-scope .w11-kicker { color: #6c6252; }
+.w11-scope__head {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 6%;
+  align-items: end;
+}
+.w11-scope__intro {
+  max-width: 440px;
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: #514a40;
+  padding-bottom: 6px;
+}
+.w11-scope__ledger {
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.w11-scope__row {
+  display: grid;
+  grid-template-columns: 54px minmax(180px, 0.9fr) 168px 1.5fr;
+  align-items: baseline;
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid #ccc3b2;
+}
+.w11-scope__row:last-child { border-bottom: 1px solid #ccc3b2; }
+.w11-scope__index {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  /* W12.7 · warm mid-grey on the cream field. It was #6d6458, which measured
+     4.38:1 against the row tint axe samples (#e2dcd1) — not the 4.6:1 the
+     original comment claimed — a real AA failure on three 12px numerals.
+     #665d51 measures 4.74:1 on that tint and 5.01:1 on the page field. */
+  color: #665d51;
+  font-variant-numeric: tabular-nums;
+}
+.w11-scope__row h3 {
+  font-family: var(--lp-serif);
+  font-weight: 380;
+  font-size: clamp(26px, 2.3vw, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: #171412;
+}
+.w11-scope__state {
+  font-family: var(--lp-sans);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: #514a40;
+  border: 1px solid #b4a892;
+  border-radius: 999px;
+  padding: 5px 11px;
+  justify-self: start;
+  white-space: nowrap;
+}
+.w11-scope__state.is-built-and-tested {
+  border-color: #3f8f6a;
+  color: #235c42;
+  background: #e5e0d3;
+}
+.w11-scope__state.is-planned { border-style: dashed; }
+.w11-scope__state.is-not-claimed {
+  border-color: #b9ae9a;
+  color: #6c6252;
+}
+.w11-scope__row p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #514a40;
+  max-width: 460px;
+}
+.w11-scope__actions {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 34px;
+}
+.w11-scope .w11-note { color: #6c6252; }
+.w11-text-link {
+  font-family: var(--lp-sans);
+  font-size: 14px;
+  color: #171412;
+  text-decoration: none;
+  border-bottom: 1px solid #b4a892;
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+.w11-text-link:hover { border-bottom-color: #171412; }
+
+/* W12.6 · "One day, five movements" — a ledger, not a stack of cards.
+
+   The old five sticky cards occupied 1,760px to say five short things, and
+   each card restated its own heading over fifty words of body. A ruled list
+   reads faster, survives reduced motion and small screens with no special
+   case, and lets the sticky heading stay beside it as a margin note. */
+.w11-movements {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w11-movements__row {
+  display: grid;
+  grid-template-columns: 46px minmax(120px, 0.8fr) 1.4fr;
+  align-items: baseline;
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(236, 232, 224, 0.14);
+}
+.w11-movements__row:last-child { border-bottom: 1px solid rgba(236, 232, 224, 0.14); }
+.w11-movements__index {
+  font-family: var(--lp-sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--lp-text-mute);
+  font-variant-numeric: tabular-nums;
+}
+.w11-movements__row h3 {
+  font-family: var(--lp-serif);
+  font-weight: 340;
+  font-size: clamp(26px, 2.4vw, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: var(--lp-head);
+}
+.w11-movements__row p {
+  color: var(--lp-text-soft);
+  font-size: 16px;
+  line-height: 1.58;
+  max-width: 420px;
+}
+
+/* W12.5 headline scale for the flagship (kept; the dead selectors that used to
+   size the removed editorial, industry and stack sections are gone). */
+.w11-hero h1 { font-size: clamp(54px, 6.4vw, 108px); letter-spacing: -0.032em; }
+.w11-connected h2,
+.w11-section-heading h2,
+.w11-workflows h2,
+.w11-scope h2 { font-size: clamp(44px, 5.4vw, 86px); letter-spacing: -0.03em; }
+.w11-home em { font-weight: 300; letter-spacing: -0.022em; }
+.w11-finale h2 { font-size: clamp(64px, 10.5vw, 168px); letter-spacing: -0.035em; }
+.w11-kicker,
+.w11-note,
+.w11-availability,
+.w11-hero__caption,
+.w11-hero__bottom,
+.w11-movements__index { font-family: var(--lp-sans); }
+
+@media (max-width: 768px) {
+  .w11-hero h1 { font-size: clamp(46px, 12.4vw, 74px); }
+  .w11-scope { padding: 96px 0 84px; }
+  .w11-scope__head { display: block; }
+  .w11-scope__intro { margin-top: 28px; font-size: 16px; }
+  .w11-scope__ledger { margin-top: 44px; }
+  .w11-scope__row {
+    grid-template-columns: 34px 1fr auto;
+    gap: 8px 14px;
+    padding: 22px 0;
+  }
+  .w11-scope__row p { grid-column: 1 / -1; margin-top: 6px; }
+  .w11-scope__actions { flex-direction: column; gap: 18px; }
+  .w11-movements__row {
+    grid-template-columns: 34px 1fr;
+    gap: 6px 14px;
+    padding: 22px 0;
+  }
+  .w11-movements__row p { grid-column: 2; }
+}
+
+/* W12.6 · Product evidence as a framed plate.
+   The capture used to sit in the open with its provenance note ~900px below
+   it, so the sentence explaining what a visitor was looking at arrived after
+   they had scrolled past the thing it described. A window bar and a two-part
+   caption give the plate an edge and keep qualification attached to it — the
+   same language the hero already uses, so proof reads consistently wherever
+   it appears. */
+.w11-plate {
+  margin: 64px auto 0;
+  max-width: 1180px;
+  border: 1px solid rgba(236, 232, 224, 0.16);
+  background: #141312;
+  box-shadow: 0 40px 120px #00000066;
+  transform-origin: bottom center;
+}
+.w11-plate__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  height: 40px;
+  border-bottom: 1px solid rgba(236, 232, 224, 0.12);
+  background: #191715;
+}
+.w11-plate__dots { display: inline-flex; gap: 6px; }
+.w11-plate__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3d3833;
+}
+.w11-plate__title {
+  font-family: var(--lp-sans);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--lp-text-soft);
+}
+.w11-plate__rev {
+  margin-left: auto;
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  /* 4.5:1 on the plate bar; the muted token only reaches 3.3:1 at this size. */
+  color: #b8b1a8;
+}
+.w11-plate .w11-product-image {
+  margin: 0;
+  border: 0;
+  max-width: none;
+}
+.w11-plate__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid rgba(236, 232, 224, 0.12);
+  font-family: var(--lp-sans);
+  font-size: 12px;
+  color: #b8b1a8;
+}
+.w11-plate__caption span:first-child { color: var(--lp-text-soft); }
+.w11-plate__caption span:last-child { text-align: right; }
+@media (max-width: 768px) { .w11-plate__caption span:last-child { text-align: left; } }
+@media (max-width: 768px) {
+  .w11-plate { margin-top: 44px; }
+  .w11-plate__caption { flex-direction: column; gap: 6px; }
+}

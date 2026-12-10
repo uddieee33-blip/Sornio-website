@@ -1,0 +1,2954 @@
+/* ============================================================================
+   SORNIO — LUMINOUS PRECISION (W10), extending the W12.4 atmosphere
+
+   W12.4 brings the whole public site onto one atmosphere: the warm graphite
+   and champagne that W12.3 developed for the homepage, rather than a cool
+   slate field with a saturated teal accent. The structure, spacing and
+   typography of this stylesheet are unchanged; the palette tokens and the two
+   places that bypassed them (the accent button and focus rings) are the work.
+
+   Tokens:
+     Ink:               #0D0C0B  (warm obsidian, identical to /w12/a)
+     Surface:           #121110
+     Secondary surface: #181614
+     Tertiary:          #1F1C19
+     Headline:          #F2EEE6
+     Text:              #E6E1D8
+     Secondary text:    #B3AEA4
+     Muted text:        #8F8B82  (>= 5.4:1 on ink, >= 4.9:1 on the raised surface)
+     Accent (champagne): #C3A97C  (ink on accent #14100A, ~9.6:1)
+     Focus ring:        #E8D9B8  (3:1 against both ink and surface)
+   ============================================================================
+   Historical note: W10 was signed off with the cool palette below. W12.4
+   supersedes it for public routes by founder direction (unify the site with
+   the W12 atmosphere); the previous values remain in Git history.
+
+   Locked typography (4 faces only — zero extras):
+     Display: Newsreader Variable (see --lp-serif)
+     Body:    Instrument Sans Variable
+     Figures: Archivo Variable
+     Mono:    IBM Plex Mono (meaningful technical info only)
+   ============================================================================ */
+
+/* W12.5: the Schibsted Grotesk face is no longer declared in the public
+   bundle. It stays declared in src/w09/foundations.css for the archived W09
+   prototypes, which reference it by name, but no public route uses it — and a
+   face declared on every route and never used is exactly the trap that hid the
+   earlier --lp-sans defect. */
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2') format('woff2-variations');
+}
+/* W12.5: Newsreader joins the public typographic system as the editorial /
+   display serif. It is already a licensed (OFL) dependency of the concept
+   route, so no new family is introduced and no webfont is fetched from a
+   third-party host. Newsreader is the voice, Instrument Sans the worker,
+   Archivo the figures, Plex Mono the technical labels. */
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2') format('woff2-variations');
+}
+/* Metric-matched fallback for the display serif while it loads. */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia'), local('Times New Roman'), local('Liberation Serif'), local('Noto Serif'), local('DejaVu Serif');
+  size-adjust: 86%;
+  ascent-override: 85.47%;
+  descent-override: 30.81%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+}
+
+:root {
+  --lp-ink: #0d0c0b;
+  --lp-surface: #121110;
+  --lp-surface-2: #181614;
+  --lp-surface-3: #1f1c19;
+  --lp-line: rgba(236, 232, 224, 0.11);
+  --lp-line-2: rgba(236, 232, 224, 0.19);
+  --lp-line-strong: rgba(236, 232, 224, 0.3);
+
+  --lp-head: #f2eee6;
+  --lp-text: #e6e1d8;
+  --lp-text-soft: #b3aea4;
+  --lp-text-mute: #8f8b82;
+
+  /* The accent keep its variable names (they are used throughout this file and
+     in a handful of inline styles) but is now Sornio's champagne. */
+  --lp-teal: #c3a97c;
+  --lp-teal-bright: #d8c39b;
+  --lp-teal-deep: #7d6a49;
+  --lp-teal-ink: #14100a;
+  --lp-focus: #e8d9b8;
+
+  /* W12.5: the display slot used to be Schibsted Grotesk, a third sans mixed
+     with Instrument Sans on the same page — two humanist grotesks fighting for
+     the same job. The voice is Newsreader, the worker is Instrument Sans; the
+     small-heading and wordmark slot now uses the worker. The face declaration
+     is kept below only so the archived W09 prototypes can still resolve it. */
+  --lp-display: 'Instrument Sans Variable', 'Instrument Sans Fallback', 'Helvetica Neue', Arial, sans-serif;
+  /* Editorial serif: headlines that carry the brand's voice. */
+  --lp-serif: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
+  --lp-body: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --lp-num: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --lp-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --lp-ease: cubic-bezier(0.22, 0.61, 0.21, 1);
+  --lp-ease-out: cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+  background-color: var(--lp-ink);
+  color: var(--lp-text);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--lp-ink);
+  color: var(--lp-text);
+  font-family: var(--lp-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+.lp-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--lp-ink);
+  color: var(--lp-text);
+  overflow-x: clip;
+}
+
+.lp-shell main { flex: 1 0 auto; }
+
+/* Route entrance (W12.4). One shared, calm transition for every internal
+   navigation; the header and footer do not move. */
+.lp-page {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.lp-page main { flex: 1 0 auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-page { animation: lp-page-in 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@keyframes lp-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+.motion-reduced .lp-page { animation: none; }
+
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-weight: 500; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+code {
+  font-family: var(--lp-mono);
+  font-size: 0.9em;
+  color: var(--lp-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lp-focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lp-skip {
+  position: fixed;
+  z-index: 300;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: var(--lp-teal);
+  color: var(--lp-teal-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateY(-220%);
+  transition: transform 0.2s var(--lp-ease);
+}
+.lp-skip:focus { transform: translateY(0); }
+
+.lp-wrap {
+  width: min(1240px, 100% - 2 * clamp(18px, 4.6vw, 60px));
+  margin-inline: auto;
+}
+
+.lp-mono {
+  font-family: var(--lp-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-num {
+  font-family: var(--lp-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.lp-eyebrow {
+  display: inline-block;
+  font-family: var(--lp-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: var(--lp-teal);
+}
+
+.lp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--lp-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: var(--lp-text-mute);
+}
+.lp-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lp-teal);
+  box-shadow: 0 0 0 3px rgba(195, 169, 124, 0.16);
+  flex: none;
+}
+
+/* Shared section headlines */
+.lp-head { max-width: 680px; margin-bottom: clamp(32px, 4.2vw, 54px); }
+.lp-head--wide { max-width: 740px; }
+.lp-head--tight { margin-bottom: clamp(24px, 3vw, 38px); }
+
+.lp-h2 {
+  margin-top: 14px;
+  font-family: var(--lp-serif);
+  font-weight: 300;
+  font-size: clamp(30px, 3.9vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+  color: var(--lp-head);
+  text-wrap: balance;
+}
+/* The serif's optical sizing is the point: large settings close up, small
+   settings open out. Applied only to display sizes. */
+.lp-h2, .lp-page-hero__title, .lp-h1-serif { font-optical-sizing: auto; }
+.lp-h2 em, .lp-page-hero__title em, .lp-h1-serif em {
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.016em;
+}
+.lp-h2__soft { color: var(--lp-text-mute); }
+
+.lp-lede {
+  margin-top: 18px;
+  font-size: clamp(15.5px, 1.12vw, 17.5px);
+  line-height: 1.62;
+  color: var(--lp-text-soft);
+  max-width: 56ch;
+}
+
+/* Buttons & links */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: var(--lp-body);
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  cursor: pointer;
+  transition: background-color 0.24s var(--lp-ease), color 0.24s var(--lp-ease),
+    border-color 0.24s var(--lp-ease), transform 0.2s var(--lp-ease);
+}
+.lp-btn:active { transform: translateY(1px); }
+.lp-btn svg { transition: transform 0.28s var(--lp-ease); flex: none; }
+.lp-btn:hover svg { transform: translateX(2px); }
+
+.lp-btn--teal {
+  background: var(--lp-teal);
+  color: var(--lp-teal-ink);
+  box-shadow: 0 10px 28px -14px rgba(195, 169, 124, 0.5);
+}
+.lp-btn--teal:hover { background: var(--lp-teal-bright); }
+
+.lp-btn--light {
+  background: var(--lp-text);
+  color: var(--lp-ink);
+}
+.lp-btn--light:hover { background: #faf7f1; }
+
+.lp-btn--full { width: 100%; }
+
+.lp-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--lp-text);
+  padding-block: 6px;
+  border-bottom: 1px solid var(--lp-line-2);
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+.lp-text-link:hover { color: var(--lp-teal); border-color: rgba(195, 169, 124, 0.5); }
+.lp-text-link svg { transition: transform 0.24s var(--lp-ease); }
+.lp-text-link:hover svg { transform: translateX(2px); }
+
+.lp-btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 6px;
+  background: var(--lp-surface-2);
+  color: var(--lp-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+.lp-btn-quiet:hover:not(:disabled) {
+  border-color: var(--lp-line-strong);
+  background: var(--lp-surface-3);
+}
+.lp-btn-quiet:disabled { opacity: 0.42; cursor: not-allowed; }
+
+.lp-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 6px;
+  background: var(--lp-surface-2);
+  color: var(--lp-text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.lp-icon-btn:hover { border-color: var(--lp-line-strong); background: var(--lp-surface-3); }
+
+/* ============================================================================
+   NAVIGATION & MOBILE DRAWER
+   ============================================================================ */
+.lp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  border-bottom: 1px solid transparent;
+  background: rgba(7, 9, 11, 0.4);
+  transition: background-color 0.3s var(--lp-ease), border-color 0.3s var(--lp-ease),
+    backdrop-filter 0.3s var(--lp-ease);
+}
+.lp-nav.is-scrolled,
+.lp-nav.is-menu-open {
+  background: rgba(7, 9, 11, 0.88);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+  border-bottom-color: var(--lp-line);
+}
+
+.lp-nav__inner {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.8vw, 40px);
+}
+
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--lp-display);
+  font-size: 19.5px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--lp-head);
+  flex: none;
+}
+.lp-brand__mark { color: var(--lp-teal); }
+/* The drawn lockup replaces the mark+typeset pair. The champagne tint is kept
+   because it is the header's one warm accent against the graphite ground; the
+   footer lockup stays ivory. */
+.lp-brand__lockup { color: var(--lp-teal); display: block; }
+
+.lp-nav__desktop {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.3vw, 32px);
+  margin-left: auto;
+  font-size: 14.5px;
+}
+.lp-nav__desktop a {
+  position: relative;
+  padding-block: 8px;
+  color: var(--lp-text-soft);
+  transition: color 0.22s ease;
+}
+.lp-nav__desktop a:hover,
+.lp-nav__desktop a.is-active { color: var(--lp-head); }
+.lp-nav__desktop a.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--lp-teal);
+}
+
+.lp-nav__cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: var(--lp-teal);
+  color: var(--lp-teal-ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background-color 0.22s ease;
+}
+.lp-nav__cta:hover { background: var(--lp-teal-bright); }
+
+.lp-nav__toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  place-items: center;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 7px;
+  background: rgba(16, 20, 24, 0.7);
+  color: var(--lp-text);
+  cursor: pointer;
+}
+.lp-burger {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 9px;
+}
+.lp-burger i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.28s var(--lp-ease), top 0.28s var(--lp-ease);
+}
+.lp-burger i:first-child { top: 0; }
+.lp-burger i:last-child { top: 7.5px; }
+.lp-burger.is-open i:first-child { top: 3.75px; transform: rotate(45deg); }
+.lp-burger.is-open i:last-child { top: 3.75px; transform: rotate(-45deg); }
+
+.lp-drawer {
+  position: fixed;
+  inset: 62px 0 0 0;
+  z-index: 85;
+  /* W12.6 · was rgba(7,9,11,.98) plus a 22px backdrop blur. At 98% opacity the
+     blur cost a compositing layer to change almost nothing, and a translucent
+     blurred sheet over content is exactly the glass treatment this brand avoids.
+     Opaque panel, no filter. */
+  background: #0A0908;
+  overflow-y: auto;
+  border-top: 1px solid var(--lp-line);
+}
+.lp-drawer[hidden] { display: none; }
+.lp-drawer__inner {
+  padding-block: 24px 36px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.lp-drawer__status { margin-bottom: 18px; }
+.lp-drawer__links {
+  display: flex;
+  flex-direction: column;
+}
+.lp-drawer__links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--lp-line);
+  font-family: var(--lp-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--lp-text-soft);
+}
+.lp-drawer__links a.is-active { color: var(--lp-head); }
+.lp-drawer__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lp-teal);
+}
+.lp-drawer__action { margin-top: 26px; display: grid; gap: 10px; }
+.lp-drawer__note { font-size: 13.5px; color: var(--lp-text-mute); text-align: center; }
+.lp-drawer__secondary {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 14px;
+  color: var(--lp-text-mute);
+}
+.lp-drawer__secondary a:hover { color: var(--lp-text); }
+
+/* Signature 3D / static transaction stage */
+.lp-hero-stage { position: relative; }
+
+.lp-hero-stage__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.6;
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-hero-stage__canvas-host {
+  position: absolute;
+  inset: -12% -6%;
+  pointer-events: none;
+}
+.lp-hero-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lp-hero-stage__fallback {
+  position: relative;
+  width: 100%;
+}
+.lp-hero-stage__fallback.is-covered {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Razor-sharp static architectural plate (mobile / reduced motion / WebGL fallback) */
+.lp-plate-stack {
+  position: relative;
+  width: 100%;
+  display: grid;
+  gap: 0;
+}
+
+.lp-plate {
+  position: relative;
+  z-index: 3;
+  padding: clamp(20px, 2.8vw, 32px);
+  border: 1px solid var(--lp-line-2);
+  border-radius: 6px;
+  background:
+    linear-gradient(164deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 45%),
+    var(--lp-surface);
+  box-shadow: 0 36px 80px -56px #000, inset 0 1px 0 rgba(236, 232, 224, 0.1);
+}
+
+.lp-plate__head,
+.lp-plate__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--lp-text-mute);
+}
+.lp-plate__head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-plate__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lp-text-soft);
+  font-weight: 500;
+}
+.lp-plate__pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lp-teal);
+}
+.lp-plate__id { font-size: 12.5px; letter-spacing: 0.05em; }
+
+.lp-plate__body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: clamp(16px, 2.2vw, 24px);
+}
+.lp-plate__total {
+  display: flex;
+  align-items: baseline;
+  color: var(--lp-head);
+}
+.lp-plate__cur {
+  font-family: var(--lp-display);
+  font-size: clamp(24px, 2.4vw, 34px);
+  color: var(--lp-text-soft);
+  margin-right: 0.08em;
+}
+.lp-plate__int {
+  /* Figures are set in the grotesk's tabular numerals, not the serif: a
+     receipt total must read as measured, not as editorial decoration. */
+  font-family: var(--lp-sans);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  font-size: clamp(44px, 5.4vw, 76px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.lp-plate__frac {
+  font-family: var(--lp-sans);
+  font-variant-numeric: tabular-nums;
+}
+.lp-plate__frac {
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 500;
+  color: var(--lp-text-soft);
+  margin-left: 0.04em;
+}
+.lp-plate__meta {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+  padding-bottom: 6px;
+}
+.lp-plate__exact { color: var(--lp-teal); }
+
+.lp-plate__scale {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1.5px, 0.3vw, 3.5px);
+  height: 48px;
+  margin-top: clamp(18px, 2.2vw, 26px);
+  padding: 12px 10px 8px;
+  background: #050709;
+  border: 1px solid var(--lp-line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.lp-plate__scale i {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44%;
+  background: rgba(236, 232, 224, 0.28);
+  transition: height 0.55s var(--lp-ease-out), background-color 0.55s var(--lp-ease-out);
+  transition-delay: calc(var(--i) * 5ms);
+}
+.lp-plate__scale i.is-ten {
+  height: 100%;
+  background: var(--lp-teal);
+}
+.lp-plate__foot {
+  margin-top: 14px;
+  font-size: 12.5px;
+}
+
+/* Sub-record wafer layers underneath the static plate */
+.lp-plate-wafers {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  max-height: 16px;
+  overflow: hidden;
+  transition: max-height 0.42s var(--lp-ease-out), margin-top 0.35s ease;
+}
+.lp-plate-stack.is-expanded .lp-plate-wafers {
+  max-height: 180px;
+  margin-top: 10px;
+}
+.lp-wafer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid var(--lp-line);
+  border-radius: 5px;
+  background: var(--lp-surface-2);
+  font-size: 13px;
+}
+.lp-wafer--stock { border-color: rgba(63, 214, 196, 0.28); }
+.lp-wafer__tag {
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lp-teal);
+  flex: none;
+}
+.lp-wafer__text { color: var(--lp-text-soft); flex: 1 1 auto; }
+.lp-wafer__val { font-size: 12.5px; color: var(--lp-text); flex: none; }
+
+/* Stage control bar directly beneath the visual */
+.lp-hero-stage__bar {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.lp-seg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 6px;
+  background: var(--lp-surface);
+}
+.lp-seg__btn {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--lp-text-mute);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.lp-seg__btn:hover { color: var(--lp-text); }
+.lp-seg__btn.is-active {
+  background: var(--lp-surface-3);
+  color: var(--lp-teal);
+  box-shadow: inset 0 0 0 1px rgba(63, 214, 196, 0.32);
+}
+.lp-hero-stage__cap {
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+}
+
+/* ============================================================================
+   3. PRODUCT IN FOCUS (EXPERIENCE C)
+   ============================================================================ */
+.lp-showcase {
+  padding-block: clamp(68px, 8.5vw, 128px);
+  border-top: 1px solid var(--lp-line);
+  background: linear-gradient(180deg, #090c0f 0%, var(--lp-ink) 100%);
+}
+.lp-showcase__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+}
+.lp-showcase__top .lp-head { margin-bottom: 0; }
+.lp-showcase__link { padding-bottom: 6px; }
+
+.lp-tabs-wrap {
+  margin-top: clamp(28px, 3.6vw, 44px);
+  max-width: 1040px;
+  margin-inline: auto;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+.lp-tabs {
+  display: inline-flex;
+  min-width: 100%;
+  border-bottom: 1px solid var(--lp-line);
+  gap: 4px;
+}
+.lp-tab {
+  position: relative;
+  flex: 1 0 auto;
+  padding: 13px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--lp-text-mute);
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.lp-tab:hover { color: var(--lp-text); background: rgba(236, 232, 224, 0.025); }
+.lp-tab.is-active { color: var(--lp-head); }
+.lp-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--lp-teal);
+}
+.lp-tab__short { display: none; }
+
+.lp-stage-frame {
+  margin-top: 22px;
+  max-width: 1040px;
+  margin-inline: auto;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 7px;
+  background: var(--lp-surface);
+  overflow: hidden;
+  box-shadow: 0 42px 96px -68px #000;
+}
+
+.lp-win-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 6px 14px;
+  background: var(--lp-surface-2);
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-win-dots { display: inline-flex; gap: 6px; flex: none; }
+.lp-win-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(236, 232, 224, 0.18);
+}
+.lp-win-title {
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lp-win-controls {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.lp-win-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 5px;
+  background: var(--lp-surface);
+  color: var(--lp-text-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.lp-win-btn:hover { color: var(--lp-head); border-color: var(--lp-line-strong); }
+.lp-win-btn.is-active {
+  color: var(--lp-teal);
+  border-color: rgba(63, 214, 196, 0.45);
+  background: rgba(63, 214, 196, 0.08);
+}
+
+.lp-showcase,
+.lp-flow,
+.lp-india,
+.lp-continuity,
+.lp-closing {
+  scroll-margin-top: 76px;
+}
+
+.lp-win-viewport {
+  position: relative;
+  overflow: hidden;
+  background: #0d120f;
+  aspect-ratio: 1365 / 1000;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lp-win-viewport.is-paper-inset {
+  padding: clamp(20px, 4.5vw, 56px);
+  background:
+    radial-gradient(60% 70% at 50% 50%, rgba(195, 169, 124, 0.06), transparent 72%),
+    var(--lp-surface);
+}
+.lp-win-viewport.is-paper-inset .lp-win-img {
+  border-radius: 6px;
+  border: 1px solid rgba(236, 232, 224, 0.2);
+  box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.85);
+  max-height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.lp-win-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  will-change: transform;
+}
+
+.lp-win-callout {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(63, 214, 196, 0.4);
+  background: rgba(7, 9, 11, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 13.5px;
+  color: var(--lp-text);
+}
+.lp-win-callout i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lp-teal);
+  flex: none;
+}
+
+.lp-win-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: clamp(16px, 2.2vw, 24px);
+  border-top: 1px solid var(--lp-line);
+  background: var(--lp-surface-2);
+}
+.lp-win-meta__title {
+  font-family: var(--lp-display);
+  font-size: clamp(17.5px, 1.45vw, 21px);
+  letter-spacing: -0.02em;
+  color: var(--lp-head);
+}
+.lp-win-meta__desc {
+  margin-top: 5px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--lp-text-soft);
+  max-width: 66ch;
+}
+.lp-win-meta__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.lp-win-count { font-size: 12.5px; color: var(--lp-text-mute); min-width: 54px; text-align: center; }
+
+.lp-provenance {
+  margin-top: 14px;
+  /* Provenance reads as a caption, not a caption *card*: one line of small
+     type on its own baseline, no box, no stacking over the frame above. */
+  position: relative;
+  z-index: 4;
+  clear: both;
+  max-width: 1040px;
+  margin-inline: auto;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--lp-text-mute);
+}
+.lp-dir-viewer .lp-provenance { max-width: none; }
+.lp-provenance__tag {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--lp-teal);
+  border: 1px solid rgba(63, 214, 196, 0.34);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+/* Lightbox modal */
+.lp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  padding: clamp(12px, 3vw, 32px);
+  background: rgba(4, 6, 8, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  display: grid;
+  place-items: center;
+}
+.lp-lightbox__box {
+  width: min(1180px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 8px;
+  background: var(--lp-surface);
+  overflow: hidden;
+}
+.lp-lightbox__head,
+.lp-lightbox__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--lp-surface-2);
+}
+.lp-lightbox__head { border-bottom: 1px solid var(--lp-line); }
+.lp-lightbox__foot { border-top: 1px solid var(--lp-line); font-size: 14px; color: var(--lp-text-soft); }
+.lp-lightbox__kicker { font-size: 12.5px; color: var(--lp-head); }
+.lp-lightbox__sub { margin-top: 2px; font-size: 12.5px; color: var(--lp-text-mute); }
+.lp-lightbox__media {
+  overflow: auto;
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #06080a;
+}
+.lp-lightbox__media.is-paper-inset { padding: 28px; align-items: center; }
+
+/* ============================================================================
+   4. ONE TRANSACTION, AN ENTIRE BUSINESS (EXPERIENCE B)
+   ============================================================================ */
+.lp-flow {
+  padding-block: clamp(70px, 8.8vw, 132px);
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp-flow-mobile-tabs { display: none; }
+
+.lp-flow__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(28px, 4.4vw, 64px);
+  align-items: start;
+}
+
+.lp-flow__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lp-flow__step-btn {
+  width: 100%;
+  text-align: left;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--lp-line);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  gap: 9px;
+  transition: background-color 0.28s var(--lp-ease), border-color 0.28s var(--lp-ease);
+}
+.lp-flow__step-btn:hover { background: rgba(236, 232, 224, 0.025); border-color: var(--lp-line-2); }
+.lp-flow__step.is-active .lp-flow__step-btn {
+  background: var(--lp-surface);
+  border-color: rgba(63, 214, 196, 0.42);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.lp-flow__step.is-active {
+  border-radius: 6px;
+  border-bottom: 1px solid rgba(63, 214, 196, 0.42);
+  background: var(--lp-surface);
+}
+.lp-flow__step.is-active .lp-flow__step-btn { border-bottom-color: transparent; }
+.lp-flow__step-detail { background: var(--lp-surface); }
+
+.lp-flow__step-label {
+  font-size: 12.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--lp-text-mute);
+}
+.lp-flow__step.is-active .lp-flow__step-label { color: var(--lp-teal); }
+
+.lp-flow__step-title {
+  font-family: var(--lp-display);
+  font-size: clamp(19px, 1.55vw, 23px);
+  line-height: 1.24;
+  letter-spacing: -0.022em;
+  color: var(--lp-text);
+}
+.lp-flow__step.is-active .lp-flow__step-title { color: var(--lp-head); }
+
+.lp-flow__step-body {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--lp-text-soft);
+}
+.lp-flow__step-note {
+  font-size: 13px;
+  color: var(--lp-text-mute);
+}
+
+.lp-flow__stage-col {
+  position: sticky;
+  top: 96px;
+}
+
+.lp-flow__stage {
+  border: 1px solid var(--lp-line-2);
+  border-radius: 7px;
+  background: linear-gradient(180deg, #0d1115 0%, #090c0f 100%);
+  padding: clamp(18px, 2.4vw, 28px);
+  box-shadow: 0 38px 88px -64px #000;
+}
+
+/* W12.7 · the badge and the signal used to share a flex row that wrapped once
+   the step label and its figure together outgrew the stage. At 1024 that pushed
+   the whole stage down 28px the first time the reader reached it — the largest
+   single layout shift on the page (0.075 at 1024, 0.012 at 1440) and one that
+   depended on which step happened to be active. Two fixed rows remove the
+   dependence on text length instead of adding a min-height guess. */
+.lp-flow__stage-top {
+  display: grid;
+  gap: 3px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-flow__badge { font-size: 12.5px; letter-spacing: 0.06em; color: var(--lp-teal); }
+.lp-flow__signal { font-size: 12.5px; color: var(--lp-text-mute); }
+
+.lp-flow-rail {
+  margin-block: 16px 14px;
+  padding: 10px 8px 4px;
+  border: 1px solid var(--lp-line);
+  border-radius: 5px;
+  background: #06080b;
+}
+.lp-flow-rail svg { width: 100%; height: auto; }
+.lp-flow-rail__active {
+  transition: stroke-dashoffset 0.55s var(--lp-ease-out);
+}
+
+.lp-flow__mobile-copy { display: none; }
+
+.lp-flow__stage-body {
+  min-height: 318px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Inner transaction stage visuals */
+.lp-fv {
+  border: 1px solid var(--lp-line);
+  border-radius: 6px;
+  background: var(--lp-surface);
+  padding: clamp(16px, 2vw, 22px);
+}
+.lp-fv__head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-fv__accent { color: var(--lp-teal); }
+
+.lp-fv__rows { list-style: none; margin: 0; padding: 0; }
+.lp-fv__rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-fv__rows strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--lp-head);
+}
+.lp-fv__rows span.lp-mono {
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+}
+.lp-fv__right {
+  text-align: right;
+  display: grid;
+  gap: 2px;
+  flex: none;
+  color: var(--lp-head);
+}
+
+.lp-fv__totals {
+  margin-top: 10px;
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--lp-text-soft);
+}
+.lp-fv__totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lp-fv__totals .is-grand {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--lp-line-2);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--lp-head);
+}
+.lp-fv__totals .is-grand .lp-num { color: var(--lp-teal); font-size: 18px; }
+
+.lp-fv__stock {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  padding-block: 14px 8px;
+}
+.lp-fv__stock-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.lp-fv__stock-top strong { font-size: 15px; font-weight: 500; color: var(--lp-head); }
+.lp-fv__delta { font-size: 12.5px; color: var(--lp-text-mute); }
+.lp-fv__delta em { font-style: normal; color: var(--lp-teal); font-weight: 500; }
+.lp-fv__bar-track {
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+  background: #06080b;
+  border: 1px solid var(--lp-line);
+  overflow: hidden;
+}
+.lp-fv__bar-ghost {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(236, 232, 224, 0.14);
+}
+.lp-fv__bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--lp-teal);
+  transition: width 0.55s var(--lp-ease-out);
+}
+
+.lp-fv__split-bar {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  margin-top: 14px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.lp-fv__split-bar .is-cash { background: var(--lp-teal); }
+.lp-fv__split-bar .is-upi { background: #7da6bd; }
+.lp-fv__split-bar .is-credit { background: rgba(236, 232, 224, 0.36); }
+
+.lp-fv__journal { display: grid; gap: 0; }
+.lp-fv__jrow {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--lp-line);
+  font-size: 14px;
+}
+.lp-fv__side { font-size: 12.5px; color: var(--lp-text-mute); }
+.lp-fv__jrow.is-dr .lp-fv__side { color: var(--lp-teal); }
+.lp-fv__acc {
+  color: var(--lp-head);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.lp-fv__acc small { font-size: 12.5px; color: var(--lp-text-mute); }
+
+.lp-fv__kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 14px;
+  background: var(--lp-line);
+  border: 1px solid var(--lp-line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.lp-fv__kpi {
+  background: #0a0e12;
+  padding: 15px 14px;
+  display: grid;
+  gap: 5px;
+}
+.lp-fv__kpi-label { font-size: 13px; color: var(--lp-text-mute); }
+.lp-fv__kpi-val { font-size: clamp(18px, 1.7vw, 22px); color: var(--lp-head); }
+.lp-fv__kpi-delta { font-size: 12.5px; color: var(--lp-text-mute); }
+.lp-fv__kpi-delta em { font-style: normal; color: var(--lp-teal); }
+
+.lp-fv__foot {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--lp-text-mute);
+}
+
+.lp-flow__controls {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lp-flow__disc {
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+  text-align: center;
+}
+.lp-receipt__calc .is-total .lp-num { color: var(--lp-teal); font-size: 17.5px; }
+
+.lp-register { list-style: none; margin: 0; padding: 0; }
+.lp-register__row {
+  padding-block: 22px;
+  border-top: 1px solid var(--lp-line);
+}
+.lp-register__row:first-child { padding-top: 4px; border-top: 0; }
+.lp-register__row p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--lp-text-soft);
+}
+
+/* ============================================================================
+   SECONDARY PAGES (page-specific editorial layouts)
+   ============================================================================ */
+.lp-page-hero {
+  position: relative;
+  padding-block: clamp(56px, 8vw, 124px) clamp(44px, 5.6vw, 78px);
+  border-bottom: 1px solid var(--lp-line);
+  background:
+    radial-gradient(48% 62% at 82% 4%, rgba(195, 169, 124, 0.085), transparent 72%),
+    linear-gradient(180deg, #100f0d, var(--lp-ink));
+}
+/* One warm seam under the eyebrow keeps the inner pages in the same light as
+   the concept route without drawing a decorative rule across the page. */
+.lp-page-hero .lp-eyebrow {
+  position: relative;
+  padding-top: 14px;
+}
+.lp-page-hero .lp-eyebrow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 1px;
+  background: var(--lp-teal);
+}
+.lp-page-hero__title {
+  margin-top: 18px;
+  font-family: var(--lp-serif);
+  font-weight: 300;
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 0.99;
+  letter-spacing: -0.028em;
+  color: var(--lp-head);
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.lp-page-hero__lede {
+  margin-top: 20px;
+  font-size: clamp(16px, 1.18vw, 18.5px);
+  line-height: 1.62;
+  color: var(--lp-text-soft);
+  max-width: 58ch;
+}
+.lp-page-hero__meta { margin-top: 24px; }
+.lp-page-hero__code { font-size: 13px; color: var(--lp-text-mute); }
+
+.lp-section {
+  padding-block: clamp(50px, 6.5vw, 92px);
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-section--tinted { background: var(--lp-surface); }
+
+.lp-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(30px, 5vw, 72px);
+  align-items: start;
+}
+
+.lp-inline-link { margin-top: 24px; }
+
+/* Product directory viewer */
+.lp-dir-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+.lp-dir-rail {
+  display: grid;
+  gap: 6px;
+  position: sticky;
+  top: 94px;
+}
+.lp-dir-rail__head {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--lp-text-mute);
+  padding: 0 4px 8px;
+}
+.lp-dir-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--lp-line);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.lp-dir-btn:hover { background: var(--lp-surface); border-color: var(--lp-line-2); }
+.lp-dir-btn.is-active {
+  background: var(--lp-surface-2);
+  border-color: rgba(63, 214, 196, 0.45);
+}
+.lp-dir-btn strong { font-size: 14.5px; font-weight: 500; color: var(--lp-head); }
+.lp-dir-btn span { font-size: 12.5px; color: var(--lp-text-mute); }
+.lp-dir-viewer .lp-stage-frame { margin-top: 0; max-width: none; }
+
+/* Key-value lists */
+.lp-kv-list { margin: 0; display: grid; }
+.lp-kv-list > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 165px) 1fr;
+  gap: 16px;
+  padding-block: 16px;
+  border-top: 1px solid var(--lp-line);
+  align-items: baseline;
+}
+.lp-kv-list dt { font-size: 14.5px; font-weight: 500; color: var(--lp-head); }
+.lp-kv-list dd { margin: 0; font-size: 14.5px; line-height: 1.58; color: var(--lp-text-soft); }
+
+.lp-kbd {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 4px;
+  background: var(--lp-surface-2);
+  font-family: var(--lp-mono);
+  font-size: 12.5px;
+  color: var(--lp-teal);
+}
+
+.lp-plain-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--lp-text-soft);
+}
+.lp-plain-list li::marker { color: var(--lp-teal); }
+
+/* Capability registry (/reliability) */
+.lp-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.lp-filter-btn {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 5px;
+  background: var(--lp-surface);
+  color: var(--lp-text-soft);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.lp-filter-btn:hover { color: var(--lp-head); border-color: var(--lp-line-strong); }
+.lp-filter-btn.is-active {
+  background: rgba(63, 214, 196, 0.12);
+  border-color: rgba(63, 214, 196, 0.52);
+  color: var(--lp-teal);
+}
+.lp-reg-item.is-empty-tier { border-style: dashed; background: transparent; }
+.lp-tier-pill {
+  display: inline-block;
+  font-size: 12.5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--lp-line-2);
+  color: var(--lp-text-soft);
+  background: var(--lp-surface-2);
+}
+.lp-tier-pill.is-installed_windows_verified {
+  color: var(--lp-teal);
+  border-color: rgba(63, 214, 196, 0.38);
+  background: rgba(63, 214, 196, 0.08);
+}
+.lp-tier-pill.is-technically_verified {
+  color: #a9d1e8;
+  border-color: rgba(169, 209, 232, 0.34);
+}
+.lp-tier-pill.is-pending_qualification {
+  color: #e5c690;
+  border-color: rgba(229, 198, 144, 0.36);
+}
+
+/* W09 corrections table */
+.lp-corr-list { display: grid; }
+.lp-corr-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.55fr) 1fr 1.2fr;
+  gap: 18px 32px;
+  padding-block: 24px;
+  border-top: 1px solid var(--lp-line);
+  align-items: start;
+}
+.lp-corr-row h3 { font-family: var(--lp-display); font-size: 18px; color: var(--lp-head); }
+.lp-corr-row p { margin-top: 6px; font-size: 14.5px; line-height: 1.58; color: var(--lp-text-soft); }
+.lp-corr-tag {
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lp-text-mute);
+}
+.lp-corr-tag.is-verified { color: var(--lp-teal); }
+
+.lp-lineage-list { margin: 0; display: grid; }
+.lp-lineage-list > div {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr);
+  gap: 12px 36px;
+  padding-block: 20px;
+  border-top: 1px solid var(--lp-line);
+}
+.lp-lineage-list dt { display: grid; gap: 4px; }
+.lp-lineage-list dt strong { font-size: 15.5px; font-weight: 500; color: var(--lp-head); }
+.lp-lineage-list dt span { font-size: 12.5px; color: var(--lp-teal); }
+.lp-lineage-list dd { margin: 0; font-size: 14.5px; line-height: 1.58; color: var(--lp-text-soft); }
+
+/* Editorial essay (/about, /privacy, /terms) — aligned to left grid axis */
+.lp-essay { display: grid; gap: 20px; }
+.lp-essay > * { max-width: 66ch; }
+.lp-essay__lead { font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; color: var(--lp-head); }
+.lp-essay h2 {
+  margin-top: 14px;
+  font-family: var(--lp-display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--lp-head);
+}
+.lp-essay p { font-size: 15.5px; line-height: 1.68; color: var(--lp-text-soft); }
+
+/* Legal register (/privacy, /terms)
+   W12.7 · The legal pages had no structure of their own — a heading and a
+   paragraph, repeated. They now use the same numbered rail as the capability
+   register, so a visitor reads them as part of the site rather than a file
+   pasted in. The rail collapses above the text below 760px. */
+.lp-notice { display: grid; gap: 0; }
+.lp-notice__clause {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 0 clamp(24px, 4vw, 56px);
+  padding-block: clamp(28px, 3.4vw, 40px);
+  border-top: 1px solid var(--lp-line);
+}
+.lp-notice__clause:first-child { border-top: 0; padding-top: 4px; }
+.lp-notice__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+}
+.lp-notice__index {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--lp-text-mute);
+  font-variant-numeric: tabular-nums;
+}
+.lp-notice__tag {
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lp-teal);
+}
+.lp-notice__body { display: grid; gap: 14px; max-width: 68ch; }
+.lp-notice__body h2 {
+  font-family: var(--lp-serif);
+  font-size: clamp(21px, 2.1vw, 26px);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--lp-head);
+}
+.lp-notice__body p { font-size: 15.5px; line-height: 1.68; color: var(--lp-text-soft); }
+.lp-notice .lp-plain-list { margin-top: 2px; }
+@media (max-width: 760px) {
+  .lp-notice__clause { grid-template-columns: 1fr; gap: 12px; }
+  .lp-notice__rail { flex-direction: row; align-items: baseline; gap: 12px; padding-top: 0; }
+}
+
+.lp-principles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(28px, 4vw, 56px);
+}
+.lp-principle {
+  padding-block: 24px;
+  border-top: 1px solid var(--lp-line);
+}
+.lp-principle h3 { font-family: var(--lp-display); font-size: 19px; color: var(--lp-head); }
+.lp-principle p { margin-top: 8px; font-size: 15px; line-height: 1.62; color: var(--lp-text-soft); }
+
+.lp-callout-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+}
+.lp-callout-row p { margin-top: 10px; max-width: 58ch; font-size: 15px; color: var(--lp-text-soft); }
+
+/* Timeline (/whats-new) */
+.lp-timeline { list-style: none; margin: 0; padding: 0; display: grid; }
+.lp-timeline__item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 14px 40px;
+  padding-block: 28px;
+  border-top: 1px solid var(--lp-line);
+}
+.lp-timeline__date {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: start;
+  font-size: 14.5px;
+  color: var(--lp-text-mute);
+}
+.lp-timeline__tag { font-size: 12.5px; color: var(--lp-text-mute); }
+.lp-timeline__body h2 {
+  margin-top: 8px;
+  font-family: var(--lp-display);
+  font-size: clamp(20px, 1.8vw, 26px);
+  letter-spacing: -0.025em;
+  color: var(--lp-head);
+}
+.lp-timeline__body p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--lp-text-soft);
+  max-width: 64ch;
+}
+
+/* Downloads & Early access form */
+.lp-platform-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; }
+.lp-platform-list li {
+  padding-block: 18px;
+  border-top: 1px solid var(--lp-line);
+}
+.lp-platform-list__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lp-platform-list h3 { font-family: var(--lp-display); font-size: 18px; color: var(--lp-head); }
+.lp-platform-list p { margin-top: 6px; font-size: 14.5px; color: var(--lp-text-soft); line-height: 1.55; }
+
+.lp-access-card {
+  border: 1px solid var(--lp-line-2);
+  border-radius: 7px;
+  background: var(--lp-surface);
+  padding: clamp(22px, 2.8vw, 32px);
+}
+.lp-access-card__title {
+  margin-top: 14px;
+  font-family: var(--lp-display);
+  font-size: 24px;
+  letter-spacing: -0.025em;
+  color: var(--lp-head);
+}
+.lp-access-card__desc {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--lp-text-soft);
+}
+.lp-form { margin-top: 22px; display: grid; gap: 16px; }
+.lp-field-group { display: grid; gap: 6px; }
+.lp-field-group label { font-size: 13.5px; font-weight: 500; color: var(--lp-text); }
+.lp-field-group input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 6px;
+  background: var(--lp-ink);
+  color: var(--lp-head);
+  font-size: 15px;
+}
+.lp-field-group input::placeholder { color: #7e8a95; }
+.lp-field-group input:focus { border-color: var(--lp-teal); outline: 2px solid rgba(232, 217, 184, 0.3); outline-offset: 0; }
+.lp-form__note { font-size: 13px; color: var(--lp-text-mute); line-height: 1.5; }
+
+.lp-form-status {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(63, 214, 196, 0.42);
+  background: rgba(63, 214, 196, 0.08);
+  display: grid;
+  gap: 6px;
+}
+.lp-form-status strong { font-size: 15.5px; color: var(--lp-head); }
+.lp-form-status p { font-size: 14px; line-height: 1.55; color: var(--lp-text-soft); }
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+.lp-footer {
+  background: #050709;
+  border-top: 1px solid var(--lp-line);
+  padding-top: clamp(54px, 7vw, 84px);
+}
+.lp-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.55fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(36px, 4.8vw, 56px);
+}
+.lp-footer__tag {
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--lp-text-soft);
+  max-width: 32ch;
+}
+.lp-footer__mark-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--lp-text-mute);
+  max-width: 36ch;
+}
+.lp-footer__col { display: flex; flex-direction: column; gap: 10px; }
+.lp-footer__col h2 {
+  font-family: var(--lp-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lp-text-mute);
+  margin-bottom: 4px;
+}
+.lp-footer__col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: 14.5px;
+  color: var(--lp-text-soft);
+  padding-block: 3px;
+  transition: color 0.2s ease;
+}
+.lp-footer__col a:hover { color: var(--lp-head); }
+/* W12.7 · The "Pre-release" pill sat on the same baseline as "Early access",
+   and at 390px the two phrases each broke in half — a reader could not tell
+   whether "Pre-" was a link. The link stays on one line and the pill drops
+   beneath it where the column is narrow. */
+.lp-footer__col a { white-space: nowrap; flex-wrap: wrap; }
+.lp-footer__pill { white-space: nowrap; }
+.lp-footer__pill {
+  font-family: var(--lp-mono);
+  font-size: 12.5px;
+  color: var(--lp-teal);
+}
+.lp-footer__pending {
+  font-family: var(--lp-mono);
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+  margin-top: 2px;
+}
+
+.lp-footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-block: 20px 26px;
+  border-top: 1px solid var(--lp-line);
+  font-size: 13px;
+  color: var(--lp-text-mute);
+}
+.lp-footer__disclaimer { max-width: 58ch; }
+.lp-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lp-text-soft);
+  white-space: nowrap;
+}
+.lp-footer__top:hover { color: var(--lp-head); }
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS (1024 / 820 / 768 / 430 / 390 / 375 / 320)
+   ============================================================================ */
+@media (max-width: 640px) {
+  .lp-nav__inner { height: 62px; }
+  .lp-nav__desktop,
+  .lp-nav__cta { display: none; }
+  .lp-nav__toggle { display: grid; }
+
+  .lp-hero__grid { grid-template-columns: 1fr; gap: 32px; }
+  .lp-hero-stage__viewport { min-height: 280px; }
+
+  .lp-strip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
+  .lp-strip__item { border-left: 0; padding: 14px 0 0; border-top: 1px solid var(--lp-line); }
+  .lp-strip__item:first-child,
+  .lp-strip__item:nth-child(2) { border-top: 0; padding-top: 0; }
+
+  /* Independent mobile/tablet Experience B stepper — no tall sticky tunnel */
+  .lp-flow-mobile-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .lp-flow-mobile-tabs::-webkit-scrollbar { display: none; }
+  .lp-flow-pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--lp-line-2);
+    border-radius: 6px;
+    background: var(--lp-surface);
+    color: var(--lp-text-soft);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .lp-flow-pill.is-active {
+    border-color: rgba(63, 214, 196, 0.52);
+    background: rgba(63, 214, 196, 0.1);
+    color: var(--lp-teal);
+  }
+
+  .lp-flow__grid { grid-template-columns: 1fr; }
+  .lp-flow__steps { display: none; }
+  .lp-flow__stage-col { position: static; }
+  .lp-flow__mobile-copy {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .lp-flow__mobile-copy h3 {
+    font-family: var(--lp-display);
+    font-size: 20px;
+    line-height: 1.24;
+    color: var(--lp-head);
+  }
+  .lp-flow__mobile-copy p {
+    font-size: 14.5px;
+    line-height: 1.56;
+    color: var(--lp-text-soft);
+  }
+  .lp-flow__stage-body { min-height: 260px; }
+
+  /* Show full step list under reduced motion on mobile too so nothing is hidden */
+  .lp-shell.motion-reduced .lp-flow__steps { display: grid; margin-top: 20px; order: 2; }
+
+  .lp-india__split,
+  .lp-continuity__grid,
+  .lp-closing__inner,
+  .lp-two-col,
+  .lp-dir-layout,
+  .lp-corr-row,
+  .lp-lineage-list > div,
+  .lp-timeline__item {
+    grid-template-columns: 1fr;
+  }
+  .lp-dir-rail {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  /* W12.6 · the rail is a horizontal strip on small screens. Left as a plain
+     grid its children shrank to one character per line and ran off the right
+     edge; forced to a fixed width they overflowed the viewport instead. It is
+     now a tab bar: intrinsic width, no wrap, caption dropped because every
+     entry already names its workspace and the caption under the capture
+     repeats it. */
+  .lp-dir-rail > * { flex: 0 0 auto; }
+  .lp-dir-rail__head { display: none; }
+  .lp-dir-btn { width: auto; white-space: nowrap; }
+  .lp-dir-btn span { display: none; }
+  .lp-close__inner { grid-template-columns: 1fr; gap: 12px; }
+  .lp-principles { grid-template-columns: 1fr; }
+  .lp-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .lp-footer__brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 639px) {
+  .lp-hero__actions .lp-btn { width: 100%; }
+  .lp-hero-stage__viewport {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  .lp-plate__body { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .lp-plate__meta { text-align: left; display: flex; gap: 12px; flex-wrap: wrap; padding-bottom: 0; }
+  .lp-plate__scale { height: 40px; padding: 9px 7px 6px; }
+  .lp-wafer { flex-wrap: wrap; padding: 10px 12px; }
+
+  .lp-tab { padding: 11px 12px; font-size: 13.5px; }
+  .lp-tab__full { display: none; }
+  .lp-tab__short { display: inline; }
+
+  .lp-win-title { display: none; }
+  .lp-win-meta { flex-direction: column; align-items: flex-start; }
+  .lp-win-meta__nav { width: 100%; justify-content: space-between; }
+
+  .lp-flow__controls { flex-wrap: wrap; }
+  .lp-flow__disc { order: 3; width: 100%; }
+  .lp-fv__kpis { grid-template-columns: 1fr; }
+  .lp-closing__side .lp-btn { width: 100%; }
+  .lp-kv-list > div { grid-template-columns: 1fr; gap: 6px; }
+  .lp-footer__base { flex-direction: column; align-items: flex-start; }
+  .lp-footer__col a { white-space: normal; }
+  .lp-footer__pill { flex-basis: 100%; }
+}
+
+@media (max-width: 380px) {
+  .lp-wrap { width: calc(100% - 28px); }
+  .lp-plate { padding: 15px; }
+  .lp-plate__int { font-size: 40px; }
+  .lp-plate__frac { font-size: 17px; }
+  .lp-win-btn span { display: none; }
+  .lp-footer__grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================================
+   REDUCED MOTION — complete, immediate, legible static presentation
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.lp-shell.motion-reduced [data-lp-reveal],
+.lp-shell.motion-reduced [data-lp-hero] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.lp-shell.motion-reduced .lp-plate__scale i {
+  transition: none !important;
+}
+
+/* =====================================================================
+   W12.5 · Editorial voice
+   ---------------------------------------------------------------------
+   The rule of the site: the serif speaks, the grotesk works. Newsreader
+   is reserved for headings, pull-quotes, figures set as statements, and
+   the italic asides; everything else — navigation, labels, tables,
+   buttons, body copy — stays in the grotesk so dense product evidence
+   keeps its legibility. These overrides land after the component rules
+   so the hierarchy holds across every route without editing each file.
+   ===================================================================== */
+
+.lp-brand {
+  font-family: var(--lp-sans);
+  font-weight: 620;
+  font-size: 18.5px;
+  letter-spacing: -0.018em;
+  text-transform: lowercase;
+}
+
+.lp-rail__link,
+.lp-rail__cta,
+.lp-mobile-nav__link,
+.lp-eyebrow,
+.lp-kicker,
+.lp-meta,
+.lp-note,
+.lp-page-hero__eyebrow {
+  font-family: var(--lp-sans);
+}
+
+/* Page-level headings across every route: one serif register. The family is
+   named here rather than inherited, because the flagship's own stylesheet is
+   bundled after this one and would otherwise win the cascade. */
+.lp-page-hero__title,
+.lp-hero__title,
+.lp-closing__title,
+.lp-shell .lp-h2,
+.lp-shell .w11-home h1,
+.lp-shell .w11-home h2 {
+  font-family: var(--lp-serif);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* W12.7 · At 320-430px the hero title falls to 32px, and the leading that
+   reads as a tight inscription at 76px lets the descender of "published yet."
+   touch the soft second line beneath it. Opening the leading barely helps,
+   because the collision is between a descender and the next cap line rather
+   than between line boxes. So the soft second sentence is set as its own line
+   with its own space above it — the two halves of the title read as a
+   statement and its qualification, which is how they are meant to read.
+   This has to sit after the rule above, which sets leading: 1 for every page
+   title. */
+@media (max-width: 520px) {
+  .lp-page-hero__title { line-height: 1.1; }
+  .lp-page-hero__title .lp-h2__soft { display: block; margin-top: 0.32em; }
+}
+
+/* Inside dense product evidence the serif appears only where it earns its
+   place: screen titles, receipt store names, closing statements. */
+.lp-win-meta__title,
+.lp-flow__step-title,
+.lp-receipt__store,
+.lp-timeline__body h2,
+.lp-essay h2,
+.lp-access-card__title {
+  font-family: var(--lp-serif);
+  font-weight: 340;
+  letter-spacing: -0.018em;
+}
+
+/* Figures read as evidence, not decoration: the currency symbol recedes,
+   the amount holds. */
+.lp-plate__cur {
+  font-family: var(--lp-sans);
+  font-weight: 400;
+  font-size: 0.62em;
+  vertical-align: 0.12em;
+  letter-spacing: 0;
+  opacity: 0.72;
+}
+
+/* A pull-quote register used by the route intros. */
+.lp-pull {
+  font-family: var(--lp-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  color: var(--lp-text-soft);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------------
+   W12.5 · Route openings. Three registers instead of one template:
+   'spread' sets the title against the argument, 'index' sets it against a
+   numbered contents list, 'compact' starts utility pages higher. The title
+   always wins the left measure; nothing is centred, nothing is boxed.
+   --------------------------------------------------------------------- */
+
+.lp-page-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  /* Both columns start on the same line: a short lede should not push the
+     title down the page. The 'spread' register opts into baseline alignment
+     instead, because there the aside is meant to sit with the title's foot. */
+  align-items: start;
+}
+
+.lp-page-hero--spread .lp-page-hero__grid {
+  align-items: end;
+}
+
+.lp-page-hero__main {
+  min-width: 0;
+}
+
+.lp-page-hero__side {
+  min-width: 0;
+  display: grid;
+  gap: clamp(18px, 2.2vw, 28px);
+  padding-bottom: 0.4em;
+}
+
+.lp-page-hero__side .lp-page-hero__lede {
+  margin: 0;
+  max-width: 42ch;
+}
+
+.lp-page-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.lp-page-hero__hint {
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+}
+
+/* 'spread' — the argument sits under the title's third line, sharing a
+   baseline with the italic aside opposite. */
+.lp-page-hero--spread .lp-page-hero__title {
+  max-width: 20ch;
+  font-size: clamp(34px, 4.5vw, 64px);
+}
+
+/* Where a hero states two phrases, they are set as two deliberate lines
+   rather than one ragged wrap. */
+.lp-page-hero--spread .lp-h2__soft,
+.lp-page-hero--index .lp-h2__soft {
+  display: block;
+}
+
+/* 'index' — a wider left measure and a smaller title so each phrase holds a
+   single line beside the contents list. */
+.lp-page-hero--index .lp-page-hero__title {
+  max-width: none;
+  font-size: clamp(30px, 3.9vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.026em;
+}
+
+.lp-page-hero--index .lp-page-hero__grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+  align-items: start;
+  padding-top: clamp(8px, 2vw, 26px);
+}
+
+.lp-page-hero--index .lp-page-hero__side {
+  padding-top: 0.2em;
+}
+
+.lp-page-hero--spread .lp-page-hero__side {
+  gap: clamp(24px, 3vw, 40px);
+}
+
+/* 'index' — the contents list is the page's navigation, numbered like a
+   work-area directory rather than styled as buttons. */
+.lp-hero-index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(16px, 2vw, 28px);
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp-hero-index li {
+  border-bottom: 1px solid var(--lp-line);
+}
+
+.lp-hero-index__row {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  background: none;
+  border: 0;
+  color: var(--lp-text);
+  font-size: 14.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s var(--lp-ease-out);
+}
+
+.lp-hero-index__num {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--lp-text-mute);
+}
+
+.lp-hero-index__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.lp-hero-index__row:hover,
+.lp-hero-index__row:focus-visible,
+.lp-hero-index__row.is-active {
+  color: var(--lp-teal);
+}
+
+.lp-hero-index__row.is-active .lp-hero-index__num {
+  color: var(--lp-teal);
+}
+
+.lp-hero-index__row:focus-visible {
+  outline: 2px solid var(--lp-focus);
+  outline-offset: 3px;
+}
+
+/* 'compact' — utility pages keep the frame but drop the vertical padding so
+   the actual content (release status, legal notice, contact route) appears
+   within the first screen. */
+.lp-page-hero--compact {
+  padding-block: clamp(36px, 4.6vw, 66px) clamp(30px, 3.6vw, 52px);
+}
+
+.lp-page-hero--compact .lp-page-hero__title {
+  font-size: clamp(32px, 4vw, 56px);
+  max-width: 24ch;
+}
+
+@media (max-width: 900px) {
+  /* Variant rules set their own column split, so the single-column stack
+     has to match their specificity. */
+  .lp-page-hero .lp-page-hero__grid,
+  .lp-page-hero--index .lp-page-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(22px, 4vw, 34px);
+    padding-top: 0;
+  }
+  .lp-page-hero--index .lp-page-hero__title {
+    font-size: clamp(28px, 8vw, 44px);
+  }
+  .lp-hero-index {
+    grid-template-columns: 1fr;
+  }
+  .lp-page-hero__side {
+    padding-bottom: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   W12.5 · Phone-scale product evidence. A desktop frame cropped to a phone
+   column shows a quarter of a window and proves nothing; at these widths the
+   plate is shown whole, letterboxed on its own ground, with the Expand
+   control available for the full-resolution read.
+   --------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .lp-win-viewport {
+    aspect-ratio: auto;
+  }
+  .lp-win-img {
+    height: auto;
+    object-fit: contain;
+  }
+  .lp-stage-frame {
+    margin-top: 16px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   W12.5 · Verification ledger (the /reliability hero aside). Bars are
+   proportional to the registry itself, so the page's opening claim and its
+   detail cannot drift apart.
+   --------------------------------------------------------------------- */
+
+.lp-tier-ledger {
+  border-top: 1px solid var(--lp-line);
+  padding-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.lp-tier-ledger__head {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lp-text-mute);
+}
+
+.lp-tier-ledger ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.lp-tier-ledger li {
+  display: grid;
+  grid-template-columns: 15.5ch minmax(0, 1fr) 2.2ch;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--lp-text-soft);
+}
+
+.lp-tier-ledger__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-tier-ledger__bar {
+  position: relative;
+  display: block;
+  height: 3px;
+  background: rgba(236, 232, 224, 0.09);
+}
+
+.lp-tier-ledger__bar i {
+  display: block;
+  height: 100%;
+  background: var(--lp-teal);
+}
+
+.lp-tier-ledger__bar i[data-tier='pending_qualification'],
+.lp-tier-ledger__bar i[data-tier='planned'] {
+  background: rgba(195, 169, 124, 0.85);
+}
+
+.lp-tier-ledger__bar i[data-tier='publicly_released'] {
+  background: rgba(236, 232, 224, 0.3);
+}
+
+.lp-tier-ledger__count {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--lp-head);
+}
+
+.lp-tier-ledger__note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--lp-text-mute);
+  max-width: 44ch;
+}
+
+@media (max-width: 960px) {
+  /* Between 640 and 960 px the ledger is still full width but wide enough for a
+     single row, so it needs a roomier label column rather than a stacked one —
+     stacking there wasted the width and left 600 px of bar to say "9". */
+  .lp-tier-ledger li {
+    grid-template-columns: minmax(0, 20ch) minmax(0, 1fr) 3ch;
+    font-size: 12.5px;
+  }
+}
+
+/* W12.7 · Wherever the ledger is full-width on a narrow screen — a phone, or
+   the single-column stack between 640 and 960 px — it ran out of width and
+   truncated its own labels to "Windows CI veri…", "Technically veri…",
+   "Pending bench …". An evidence table where the evidence is the part that got
+   cut is not evidence. The label now takes the whole row and the bar sits
+   under it, so nothing is abbreviated at any width. */
+@media (max-width: 640px) {
+  .lp-tier-ledger li {
+    grid-template-columns: minmax(0, 1fr) 3ch;
+    grid-template-areas:
+      'label count'
+      'bar bar';
+    row-gap: 6px;
+    align-items: baseline;
+  }
+  .lp-tier-ledger__label { grid-area: label; overflow: visible; white-space: normal; text-overflow: clip; }
+  .lp-tier-ledger__count { grid-area: count; }
+  .lp-tier-ledger__bar { grid-area: bar; }
+}
+
+/* W12.5 · Phone-scale directory.
+   On a phone the hero's numbered contents list and the sticky rail below show
+   the same eight work areas twice before the first capture even appears. The
+   rail becomes a compact scrolling index of short names — still the control
+   that changes the plate, but no longer a second full listing. */
+@media (max-width: 760px) {
+  .lp-dir-rail {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: 4px;
+    padding-bottom: 8px;
+    position: static;
+  }
+
+  .lp-dir-btn {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 9px 13px;
+    gap: 0;
+    border-radius: 999px;
+    border: 1px solid var(--lp-line);
+  }
+
+  .lp-dir-btn span {
+    display: none;
+  }
+
+  .lp-dir-btn strong {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .lp-dir-btn.is-active {
+    border-color: rgba(63, 214, 196, 0.45);
+  }
+}
+
+/* W12.5 — the product rail must say that it continues.
+   At 320 px the six workspace tabs need ~479 px inside a ~292 px column.
+   The rail already scrolled, but nothing on screen said so: "Stock" was cut
+   mid-word at the right edge with no fade and no hint. A soft edge mask marks
+   the truncation, and the short labels are used so fewer words are clipped. */
+@media (max-width: 760px) {
+  .lp-tabs-wrap {
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  /* The fade marks a truncated edge; it is only drawn on an edge that has more
+     content behind it, so the first tab is never faded at rest. */
+  .lp-tabs-wrap.is-scrolled {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px);
+    mask-image: linear-gradient(to right, transparent 0, #000 22px);
+  }
+
+  .lp-tabs-wrap:not(.is-at-end) {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), transparent 100%);
+  }
+
+  .lp-tabs-wrap.is-scrolled:not(.is-at-end) {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 34px), transparent 100%);
+  }
+
+  .lp-tabs-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lp-tab {
+    scroll-snap-align: center;
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+
+  .lp-tab__full {
+    display: none;
+  }
+
+  .lp-tab__short {
+    display: inline;
+  }
+}
+
+/* W12.6 · Step detail: one step at a time, with the engineering note behind a
+   disclosure so it is available but never competes with the plain-language
+   description beside the live panel. */
+.lp-flow__step-detail {
+  display: grid;
+  gap: 10px;
+  padding: 0 clamp(20px, 2.4vw, 28px) clamp(20px, 2.4vw, 28px);
+  margin-top: -6px;
+}
+
+/* W12.6 · every step reserves the room its own detail needs.
+   The detail is only in the DOM for the active step, so the list still changed
+   height as the reader scrolled (840 → 864 px) even after the stage was fixed.
+   Each step now carries the height of the tallest detail at its width, off the
+   measurement below, so switching steps never moves the page.
+   Measured detail heights at 1440: 0 → 95, 1 → 192, 2 → 140, 3 → 134,
+   4 → 111, 5 → 122. At ≤960 px they are shorter; the single override covers
+   the difference without a second set of magic numbers per step. */
+/* Reserve inside the detail, not the row: a row-level floor made every card
+   196 px tall (the page grew 400 px). The detail is only visible for the active
+   step, so a floor there gives one predictable height and nothing else moves. */
+@media (min-width: 961px) { .lp-flow__step-detail { min-height: 200px; } }
+.lp-flow__step-detail[hidden] { display: none; }
+.lp-flow__step-more {
+  font-size: 12.5px;
+  color: var(--lp-text-mute);
+}
+.lp-flow__step-more summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--lp-text-mute);
+  border-bottom: 1px dotted rgba(236, 232, 224, 0.3);
+  padding-bottom: 2px;
+}
+.lp-flow__step-more summary::-webkit-details-marker { display: none; }
+.lp-flow__step-more summary::before {
+  content: '+';
+  font-size: 13px;
+  line-height: 1;
+}
+.lp-flow__step-more[open] summary::before { content: '−'; }
+.lp-flow__step-more summary:hover { color: var(--lp-text); }
+.lp-flow__step-more .lp-flow__step-note {
+  margin-top: 9px;
+  line-height: 1.5;
+  max-width: 46ch;
+}
+
+/* W12.6 · Full-resolution viewer on /product.
+   The homepage's tabbed showcase used to own this capability; that section was
+   removed in the reduction, so the control and its dialog move here, next to
+   the evidence they magnify. The image itself is the button so a visitor can
+   simply click the thing they want to see larger. */
+.lp-win-expand {
+  margin-left: auto;
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--lp-text-soft);
+  background: transparent;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  min-height: 26px;
+}
+.lp-win-expand:hover { color: var(--lp-head); border-color: var(--lp-text-soft); }
+.lp-win-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.lp-win-open:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: -2px; }
+.lp-lightbox__close {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--lp-head);
+  background: transparent;
+  border: 1px solid var(--lp-line-2);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  min-height: 30px;
+}
+.lp-lightbox__close:hover { border-color: var(--lp-text-soft); }
+.lp-lightbox__box img { display: block; width: 100%; height: auto; overflow: auto; }
+
+/* W12.6 · the transaction stage holds one height across all six steps.
+   Each step renders a different visual (three line items, a split tender, a
+   stock ledger, the day position). Measured inner heights: 318–450 px at 1440,
+   280–438 at 768, 335–591 at 390. Without a floor the section grew and shrank
+   as the reader scrolled, which moved everything below it by up to 300 px on a
+   phone — a real layout shift, not a theoretical one. The floor is the tallest
+   step at that width rounded up. The visual is centred inside it, so the extra
+   space reads as margin rather than as a hole. */
+.lp-flow__stage-body { min-height: 460px; }
+@media (max-width: 960px) { .lp-flow__stage-body { min-height: 470px; } }
+@media (max-width: 768px) { .lp-flow__stage-body { min-height: 600px; } }
+
+/* W12.6 · /reliability: the capability registry as a record.
+   One spine, one reading column, and a clear separation between the claim,
+   its boundary and its proof. Fifteen bordered boxes at equal weight read as a
+   transcript; a ruled register reads as an audited document, which is what
+   this page is. */
+.lp-filter-btn__count {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  margin-left: 7px;
+  color: var(--lp-text-mute);
+  font-variant-numeric: tabular-nums;
+}
+.lp-filter-btn.is-active .lp-filter-btn__count { color: var(--lp-teal); }
+
+.lp-register {
+  list-style: none;
+  margin: 42px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--lp-line-2);
+}
+.lp-register__row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 22px;
+  padding: 30px 0 28px;
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-register__row.is-empty-tier { background: rgba(236, 232, 224, 0.015); }
+.lp-register__index {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--lp-text-mute);
+  font-variant-numeric: tabular-nums;
+  padding-top: 6px;
+}
+.lp-register__body { min-width: 0; display: grid; gap: 12px; }
+.lp-register__claim {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.lp-register__claim h3 {
+  font-family: var(--lp-serif);
+  font-weight: 380;
+  font-size: clamp(22px, 1.9vw, 28px);
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+  color: var(--lp-head);
+}
+.lp-register__tier {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lp-text-soft);
+  border: 1px solid var(--lp-line-2);
+  border-radius: 999px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+.lp-register__tier.is-installed_windows_verified { border-color: rgba(63, 214, 196, 0.4); color: #a9e8de; }
+.lp-register__tier.is-technically_verified { border-color: rgba(236, 232, 224, 0.28); }
+.lp-register__tier.is-planned,
+.lp-register__tier.is-publicly_released { border-style: dashed; color: var(--lp-text-mute); }
+.lp-register__summary {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--lp-text-soft);
+  max-width: 78ch;
+}
+.lp-register__boundary {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--lp-text-soft);
+  border-left: 2px solid rgba(236, 232, 224, 0.18);
+  padding-left: 14px;
+  max-width: 78ch;
+}
+.lp-register__label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-text-mute);
+  margin-bottom: 3px;
+}
+/*
+ * W12.9 · The proof trail is a disclosure; the claim, tier, summary and boundary
+ * are not.
+ *
+ * Fifteen rows x five blocks of prose is what made this page 11 306px on a phone.
+ * The appendix is the only block a reader opens deliberately rather than reads,
+ * so it is the only one that collapses. Everything above it still decides, on the
+ * page, whether the claim can be trusted.
+ *
+ * The summary is a real control: it keeps the native disclosure semantics (so it
+ * is keyboard operable, announced, and works without JavaScript), and only the
+ * marker is restyled. A 36px minimum target keeps it usable on a phone without
+ * turning the row into a button.
+ */
+.lp-register__appendix {
+  border-top: 1px solid rgba(236, 232, 224, 0.1);
+  margin-top: 2px;
+}
+.lp-register__appendix summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 36px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--lp-text-mute);
+}
+.lp-register__appendix summary::-webkit-details-marker { display: none; }
+.lp-register__appendix summary:hover .lp-register__appendix-label,
+.lp-register__appendix summary:focus-visible .lp-register__appendix-label { color: var(--lp-text); }
+.lp-register__appendix-label {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--lp-text-mute);
+}
+.lp-register__appendix-cue {
+  position: relative;
+  flex: none;
+  width: 11px;
+  height: 11px;
+}
+.lp-register__appendix-cue::before,
+.lp-register__appendix-cue::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  opacity: 0.65;
+}
+.lp-register__appendix-cue::before { left: 0; right: 0; top: 5px; height: 1px; }
+.lp-register__appendix-cue::after { top: 0; bottom: 0; left: 5px; width: 1px; }
+.lp-register__appendix[open] .lp-register__appendix-cue::after { display: none; }
+
+.lp-register__proof {
+  display: grid;
+  gap: 4px;
+  padding: 2px 0 6px;
+}
+.lp-register__sources,
+.lp-register__evidence {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--lp-text-mute);
+  overflow-wrap: anywhere;
+}
+.lp-register__sources { color: #8d8880; }
+
+/*
+ * W12.8 — the phone version of the evidence register.
+ *
+ * At 390px /reliability measured 12 408px against 7 908px on a desktop, and the
+ * register of 15 claims was 7 470px of that: every claim took 428–506px of a
+ * 844px screen. The cause was the old phone rule, which collapsed the row to one
+ * column and set the claim to a fixed 22px, so the tier chip — `white-space:
+ * nowrap` and ~168px wide — could never fit beside a 228px heading and dropped
+ * onto a line of its own. Six of the fifteen tier labels need two lines. So each
+ * row paid ~55px for a badge floating alone, and then 12px gaps across four
+ * stacked blocks.
+ *
+ * The index column stays, at 30px rather than 58px: the numbers are the only
+ * per-row position cue the register has, and dropping them to save 30px would
+ * trade an argument for space. Nothing is hidden and no text is cut.
+ *
+ * The `Boundary:` label goes inline with its sentence instead of sitting on its
+ * own line, because the two contain the same number of words either way and the
+ * stacking was costing a line in all fifteen rows.
+ *
+ * Measured at 390px: page 12 408 → 11 306, register 7 470 → 6 368, first row
+ * 428 → 343. The residue is the copy itself: at ≤390px a 14.5px line holds about
+ * 42 characters, so five blocks of ~200 words cannot compact further without
+ * deleting evidence or shrinking type below a legible size. Reported honestly in
+ * docs/reviews/W12-8-PERFORMANCE.md rather than closed by cutting claims.
+ */
+@media (max-width: 768px) {
+  .lp-register__row { grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 20px 0; }
+  .lp-register__index { font-size: 11px; padding-top: 5px; }
+  .lp-register__body { gap: 8px; }
+  .lp-register__claim { gap: 4px; align-items: center; }
+  .lp-register__claim h3 { font-size: 20.5px; line-height: 1.1; }
+  .lp-register__tier { font-size: 10px; letter-spacing: 0.04em; line-height: 1.55; padding: 1px 7px; }
+  .lp-register__summary,
+  .lp-register__boundary { font-size: 14.5px; line-height: 1.5; }
+  .lp-register__label { display: inline; margin: 0 6px 0 0; }
+  .lp-register__proof { gap: 2px; }
+  .lp-register__sources,
+  .lp-register__evidence { line-height: 1.45; }
+}
+
+/* W12.6 · /about: principles as numbered editorial columns. */
+.lp-principles {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 72px;
+  row-gap: 0;
+}
+.lp-principle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  padding: 26px 0 28px;
+  border-top: 1px solid var(--lp-line);
+}
+.lp-principle > h3,
+.lp-principle > p { grid-column: 2; }
+.lp-principle__num {
+  grid-row: 1 / span 2;
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--lp-text-mute);
+  font-variant-numeric: tabular-nums;
+  padding-top: 5px;
+}
+.lp-principle h3 {
+  font-family: var(--lp-serif);
+  font-weight: 380;
+  font-size: clamp(21px, 1.7vw, 25px);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--lp-head);
+  margin-bottom: 8px;
+}
+.lp-principle p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--lp-text-soft);
+  max-width: 46ch;
+}
+
+/* W12.6 · /whats-new: the log gets a schema line and a state spine. */
+.lp-log-head {
+  display: grid;
+  grid-template-columns: 190px 260px minmax(0, 1fr);
+  align-items: end;
+  gap: 28px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--lp-line-2);
+}
+.lp-log-head__count { display: grid; gap: 4px; }
+.lp-log-head__figure {
+  font-family: var(--lp-serif);
+  font-weight: 320;
+  font-size: 54px;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--lp-head);
+  font-variant-numeric: tabular-nums;
+}
+.lp-log-head__label {
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-text-mute);
+}
+.lp-log-head__note {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--lp-text-soft);
+  max-width: 46ch;
+  justify-self: end;
+}
+.lp-timeline__item.is-review .lp-timeline__date { border-left-color: transparent; }
+.lp-timeline__item.is-review h2 { color: var(--lp-text-soft); }
+
+@media (max-width: 900px) {
+  .lp-principles { grid-template-columns: 1fr; }
+  .lp-log-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-log-head__note { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 768px) {
+  .lp-log-head__figure { font-size: 44px; }
+}

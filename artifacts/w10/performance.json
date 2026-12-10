@@ -1,0 +1,36 @@
+{
+  "measuredAt": "2026-12-06T16:06:31.729Z",
+  "caveat": "Local Vite preview over loopback in headless Chromium with ANGLE SwiftShader software WebGL — NOT real-device or network-throttled field telemetry.",
+  "desktop1440": {
+    "ttfbMs": 3,
+    "domContentLoadedMs": 39,
+    "loadMs": 39,
+    "fcpMs": 448,
+    "lcpMs": 448,
+    "cls": 0.0024,
+    "requests": 10,
+    "encodedTotalKB": 623,
+    "encodedJsKB": 319,
+    "encodedFontKB": 138,
+    "encodedImgKB": 156,
+    "loadedThreeChunk": true,
+    "hero3dMode": "webgl",
+    "heroDrawCalls": 11
+  },
+  "mobile390": {
+    "ttfbMs": 3,
+    "domContentLoadedMs": 33,
+    "loadMs": 33,
+    "fcpMs": 424,
+    "lcpMs": 424,
+    "cls": 0.0008,
+    "requests": 9,
+    "encodedTotalKB": 452,
+    "encodedJsKB": 149,
+    "encodedFontKB": 138,
+    "encodedImgKB": 156,
+    "loadedThreeChunk": false,
+    "hero3dMode": "static",
+    "heroDrawCalls": 0
+  }
+}

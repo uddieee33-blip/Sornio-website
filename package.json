@@ -1,0 +1,50 @@
+{
+  "name": "sornio-official-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "eslint src eslint.config.js",
+    "test:browser": "node scripts/run-browser-tests.mjs",
+    "evidence": "node scripts/capture-evidence.mjs",
+    "evidence:w05": "node scripts/capture-w05.mjs",
+    "evidence:w08": "node scripts/capture-w08.mjs",
+    "measure:production": "node scripts/measure-production.mjs",
+    "evidence:w12-4": "node scripts/capture-w12-4.mjs",
+    "compare:w12-4": "python3 scripts/w12-4-compare.py /tmp",
+    "evidence:w12-5": "node scripts/capture-w12-5.mjs",
+    "measure:height": "node scripts/measure-home-height.mjs",
+    "poster:operations": "node scripts/render-operations-poster.mjs",
+    "identity": "python3 scripts/generate-w12-3-identity.py && node scripts/rasterise-identity.mjs",
+    "identity:raster": "node scripts/rasterise-identity.mjs",
+    "identity:check": "node scripts/rasterise-identity.mjs --check",
+    "wordmark:specimen": "node scripts/render-wordmark-specimen.mjs",
+    "claims:verify": "node scripts/verify-product-claims.mjs",
+    "poster:check": "node scripts/render-operations-poster.mjs --check"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.180.0",
+    "vite": "8.4.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@sparticuz/chromium": "^158.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0"
+  }
+}

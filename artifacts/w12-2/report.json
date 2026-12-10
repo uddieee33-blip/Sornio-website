@@ -1,0 +1,248 @@
+{
+  "baseURL": "http://127.0.0.1:4173",
+  "browser": "158.0.8127.0",
+  "method": "Headless Chromium with software WebGL (SwiftShader), production preview. Screenshots are rendered browser frames. screencast-*/ folders are real-time Chrome DevTools screencast frame sequences (timestamped JPEGs) of a scripted scroll; motion-*.png files are frames sampled at fixed scroll positions, not frame-rate measurements.",
+  "viewports": [
+    {
+      "name": "320",
+      "width": 320,
+      "height": 760,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 2106,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1967,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "430",
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "scrollHeight": 2032,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 2111,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 1678,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "1440",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 2065,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    },
+    {
+      "name": "1920",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "scrollHeight": 2219,
+      "canvas": "webgl",
+      "ready": true,
+      "errors": []
+    }
+  ],
+  "motionFrames": [
+    {
+      "label": "00",
+      "ratio": 0,
+      "path": "artifacts/w12-2/motion-00.png"
+    },
+    {
+      "label": "25",
+      "ratio": 0.25,
+      "path": "artifacts/w12-2/motion-25.png"
+    },
+    {
+      "label": "50",
+      "ratio": 0.5,
+      "path": "artifacts/w12-2/motion-50.png"
+    },
+    {
+      "label": "75",
+      "ratio": 0.75,
+      "path": "artifacts/w12-2/motion-75.png"
+    },
+    {
+      "label": "100",
+      "ratio": 1,
+      "path": "artifacts/w12-2/motion-100.png"
+    },
+    {
+      "label": "screencast-desktop-1440",
+      "dir": "artifacts/w12-2/screencast-desktop-1440",
+      "frames": 10,
+      "seconds": 1.95,
+      "deliveredFps": 4.6,
+      "note": "Delivered screencast frames (every 2nd compositor frame) under software WebGL; not a device frame-rate measurement."
+    },
+    {
+      "label": "screencast-mobile-390",
+      "dir": "artifacts/w12-2/screencast-mobile-390",
+      "frames": 31,
+      "seconds": 3.52,
+      "deliveredFps": 8.5,
+      "note": "Delivered screencast frames (every 2nd compositor frame) under software WebGL; not a device frame-rate measurement."
+    }
+  ],
+  "accessibility": [
+    {
+      "case": "reduced-motion",
+      "canvas": 0,
+      "fallbackVisible": true
+    },
+    {
+      "case": "webgl-failure",
+      "canvas": 0,
+      "fallbackVisible": true
+    },
+    {
+      "case": "axe-1440",
+      "violations": []
+    },
+    {
+      "case": "axe-390",
+      "violations": []
+    }
+  ],
+  "performance": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "lcpMs": 376,
+      "cls": 0.005555555555555556,
+      "resources": [
+        {
+          "name": "/assets/index-BIeiJfXx.js",
+          "transferBytes": 69487,
+          "decodedBytes": 222365
+        },
+        {
+          "name": "/assets/Precision-A7E3szWY.js",
+          "transferBytes": 2853,
+          "decodedBytes": 7506
+        },
+        {
+          "name": "/assets/usePrefersReducedMotion-DwyCbAcf.js",
+          "transferBytes": 757,
+          "decodedBytes": 457
+        },
+        {
+          "name": "/assets/Precision-CgFYmi5X.css",
+          "transferBytes": 2666,
+          "decodedBytes": 7602
+        },
+        {
+          "name": "/assets/sculptureScene-g-G9m9-N.js",
+          "transferBytes": 3354,
+          "decodedBytes": 6977
+        },
+        {
+          "name": "/assets/three.module-CoXqImzC.js",
+          "transferBytes": 130894,
+          "decodedBytes": 522875
+        },
+        {
+          "name": "/assets/gsap-Rr9v_Zuc.js",
+          "transferBytes": 27700,
+          "decodedBytes": 70450
+        },
+        {
+          "name": "/assets/ScrollTrigger-Crd0YdZ8.js",
+          "transferBytes": 17788,
+          "decodedBytes": 42913
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "lcpMs": 364,
+      "cls": 0.009478672985781991,
+      "resources": [
+        {
+          "name": "/assets/index-BIeiJfXx.js",
+          "transferBytes": 69487,
+          "decodedBytes": 222365
+        },
+        {
+          "name": "/assets/Precision-A7E3szWY.js",
+          "transferBytes": 2853,
+          "decodedBytes": 7506
+        },
+        {
+          "name": "/assets/usePrefersReducedMotion-DwyCbAcf.js",
+          "transferBytes": 757,
+          "decodedBytes": 457
+        },
+        {
+          "name": "/assets/Precision-CgFYmi5X.css",
+          "transferBytes": 2666,
+          "decodedBytes": 7602
+        },
+        {
+          "name": "/assets/sculptureScene-g-G9m9-N.js",
+          "transferBytes": 3354,
+          "decodedBytes": 6977
+        },
+        {
+          "name": "/assets/three.module-CoXqImzC.js",
+          "transferBytes": 130894,
+          "decodedBytes": 522875
+        },
+        {
+          "name": "/assets/gsap-Rr9v_Zuc.js",
+          "transferBytes": 27700,
+          "decodedBytes": 70450
+        },
+        {
+          "name": "/assets/ScrollTrigger-Crd0YdZ8.js",
+          "transferBytes": 17788,
+          "decodedBytes": 42913
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

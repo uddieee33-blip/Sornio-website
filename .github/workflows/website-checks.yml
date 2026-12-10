@@ -1,0 +1,129 @@
+name: Website checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'arena/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  verify:
+    name: Lint, build, browser and accessibility checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Lint source
+        run: npm run lint
+      - name: Build production site
+        run: npm run build
+      - name: Run responsive, interaction and axe checks
+        run: npm run test:browser
+      # The `/reliability` page cites commits, pull requests and CI runs from the
+      # application repository. Those citations are copied by hand, so they rot —
+      # and W12.9 found one that was wrong when it was typed. This re-derives them
+      # from the API. It is a separate step from the browser suite because it needs
+      # the network and that suite must run offline.
+      - name: Verify product claims against the application repository
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == 'uddieee33-blip/Sornio-website'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run claims:verify
+      - name: Keep test output when checks fail
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: website-browser-test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # W12.8. Every other suite in this repository runs on one engine: Chromium
+  # under SwiftShader. Firefox's scroll semantics and WebKit's compositing were
+  # never exercised, so "works in a browser" was an assumption. This job is the
+  # second and third opinion, and it is a separate job rather than a matrix on
+  # `verify` so that a Firefox-only layout difference is reported as a
+  # cross-browser finding and not as a broken build.
+  cross-browser:
+    name: Cross-browser checks (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Install ${{ matrix.browser }}
+        # The sandbox the site was developed in cannot reach Playwright's CDN,
+        # so no cross-browser capture has happened before this job.
+        #
+        # Retried: on W12.9's freeze commit this step failed at 34 s with no test
+        # having run — a transient failure downloading the browser or its apt
+        # dependencies, which the job then reported as "cross-browser checks
+        # failed". A red X that means "the CDN hiccuped" is worse than useless
+        # during a freeze, because it trains the reader to re-run instead of to
+        # read. Three attempts, backing off; a real breakage still fails all three.
+        run: |
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps ${{ matrix.browser }}; then
+              exit 0
+            fi
+            echo "attempt $attempt failed; retrying in $((attempt * 10))s"
+            sleep $((attempt * 10))
+          done
+          echo "::error::could not install ${{ matrix.browser }} after 3 attempts"
+          exit 1
+      - name: Build production site
+        run: npm run build
+      - name: Run cross-browser suite on ${{ matrix.browser }}
+        run: node scripts/run-cross-browser-tests.mjs --project=${{ matrix.browser }}
+      - name: Keep test output when checks fail
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cross-browser-${{ matrix.browser }}-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+      # The development sandbox cannot read Actions logs (the log archive is
+      # served from storage outside the allowed hosts), so a cross-browser
+      # failure would otherwise be a red X with no explanation. The failure text
+      # is posted to the pull request instead, where it can actually be read and
+      # answered in the next commit.
+      - name: Explain the failure on the pull request
+        if: failure() && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          {
+            echo "### Cross-browser check failed in **${BROWSER}**"
+            echo
+            echo '```'
+            find test-results -name 'error-context.md' -print0 2>/dev/null \
+              | xargs -0 -r head -c 4000 | head -c 12000
+            echo '```'
+          } > /tmp/report.md
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file /tmp/report.md

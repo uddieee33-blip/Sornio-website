@@ -1,0 +1,259 @@
+{
+  "baseURL": "http://127.0.0.1:4173",
+  "browser": "158.0.8127.0",
+  "method": "Headless Chromium, software WebGL (SwiftShader), production `vite preview`. All images are real rendered browser frames. `motion-*.png` are frames sampled at fixed scroll positions, not frame-rate measurements. `screencast-*/` folders hold real-time DevTools screencast JPEG frames.",
+  "viewports": [
+    {
+      "name": "320",
+      "width": 320,
+      "height": 720,
+      "overflow": 0,
+      "docHeight": 5461,
+      "canvas": true,
+      "errors": []
+    },
+    {
+      "name": "390",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "docHeight": 5891,
+      "canvas": true,
+      "errors": []
+    },
+    {
+      "name": "430",
+      "width": 430,
+      "height": 932,
+      "overflow": 0,
+      "docHeight": 6172,
+      "canvas": true,
+      "errors": []
+    },
+    {
+      "name": "768",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "docHeight": 6325,
+      "canvas": true,
+      "errors": []
+    },
+    {
+      "name": "1024",
+      "width": 1024,
+      "height": 768,
+      "overflow": 0,
+      "docHeight": 6332,
+      "canvas": true,
+      "errors": []
+    },
+    {
+      "name": "1440",
+      "width": 1440,
+      "height": 1000,
+      "overflow": 0,
+      "docHeight": 7781,
+      "canvas": true,
+      "errors": []
+    },
+    {
+      "name": "1920",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "docHeight": 8157,
+      "canvas": true,
+      "errors": []
+    }
+  ],
+  "scrollStates": [
+    {
+      "viewport": "1440",
+      "fraction": 0,
+      "y": 0,
+      "sculptureProgress": "0.000"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.12,
+      "y": 814,
+      "sculptureProgress": "0.407"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.25,
+      "y": 1695,
+      "sculptureProgress": "0.848"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.38,
+      "y": 2577,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.5,
+      "y": 3391,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.62,
+      "y": 4204,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.75,
+      "y": 5086,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.88,
+      "y": 5967,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 1,
+      "y": 6781,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0,
+      "y": 0,
+      "sculptureProgress": "0.000"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.12,
+      "y": 606,
+      "sculptureProgress": "0.359"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.25,
+      "y": 1262,
+      "sculptureProgress": "0.748"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.38,
+      "y": 1918,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.5,
+      "y": 2524,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.62,
+      "y": 3129,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.75,
+      "y": 3785,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.88,
+      "y": 4441,
+      "sculptureProgress": "1.000"
+    },
+    {
+      "viewport": "390",
+      "fraction": 1,
+      "y": 5047,
+      "sculptureProgress": "1.000"
+    }
+  ],
+  "accessibility": [
+    {
+      "width": 390,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "performance": [
+    {
+      "label": "desktop",
+      "load": {
+        "lcp": 436,
+        "cls": 0.008603551793981482,
+        "longTasks": [
+          727
+        ],
+        "domContentLoaded": 32,
+        "transferredBytes": 588922
+      },
+      "scrollLongTasks": []
+    },
+    {
+      "label": "mobile",
+      "load": {
+        "lcp": 416,
+        "cls": 0.012076193948231864,
+        "longTasks": [
+          697
+        ],
+        "domContentLoaded": 31,
+        "transferredBytes": 577740
+      },
+      "scrollLongTasks": []
+    }
+  ],
+  "errors": [],
+  "keyboard": [
+    "a:Skip to content",
+    "a:Sornio — concept review",
+    "a:Approach",
+    "a:Product",
+    "a:Contact",
+    "a:Meet our first product",
+    "a:See what we’re building",
+    "a:About Sornio",
+    "a:Sornio — concept review",
+    "a:About",
+    "a:Contact",
+    "a:Privacy",
+    "a:Terms",
+    "body",
+    "a:Skip to content",
+    "a:Sornio — concept review"
+  ],
+  "reducedMotion": {
+    "canvases": 0,
+    "posterVisible": true,
+    "docHeight": 5442
+  },
+  "webglFailure": {
+    "posterVisible": true,
+    "canvases": 0,
+    "h1": "Powering possibilities."
+  },
+  "contextLoss": {
+    "posterVisible": true,
+    "ready": false
+  },
+  "screencast_desktop_1440": {
+    "frames": 11,
+    "seconds": 7
+  },
+  "screencast_mobile_390": {
+    "frames": 21,
+    "seconds": 7
+  }
+}

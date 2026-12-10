@@ -1,0 +1,655 @@
+{
+  "baseURL": "http://127.0.0.1:4173",
+  "browser": "158.0.8127.0",
+  "method": "Headless Chromium with software WebGL (SwiftShader) against a production `vite preview` build. Every PNG is a real browser frame. Motion frames are fixed scroll positions, not frame-rate evidence. Perf figures are local lab measurements.",
+  "generatedAt": "2026-12-08T23:32:39.872Z",
+  "build": "1.0.0",
+  "typography": {
+    "declared": [
+      "Instrument Sans Variable · 400 700 · normal",
+      "Archivo Variable · 400 700 · normal",
+      "Newsreader Variable · 200 800 · normal",
+      "Newsreader Variable · 200 800 · italic",
+      "Newsreader Fallback · normal · normal",
+      "IBM Plex Mono · 400 · normal",
+      "IBM Plex Mono · 500 · normal"
+    ],
+    "checks": [
+      {
+        "spec": "300 64px \"Newsreader Variable\"",
+        "ok": true
+      },
+      {
+        "spec": "italic 300 64px \"Newsreader Variable\"",
+        "ok": true
+      },
+      {
+        "spec": "400 17px \"Instrument Sans Variable\"",
+        "ok": true
+      }
+    ],
+    "headingFamilies": [
+      "Newsreader Variable",
+      "Instrument Sans Variable"
+    ]
+  },
+  "routes": [
+    {
+      "route": "/",
+      "viewport": "1440",
+      "height": 12829,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/",
+      "viewport": "390",
+      "height": 10897,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/product",
+      "viewport": "1440",
+      "height": 3313,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/product",
+      "viewport": "390",
+      "height": 4264,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/reliability",
+      "viewport": "1440",
+      "height": 7282,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/reliability",
+      "viewport": "390",
+      "height": 11815,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/about",
+      "viewport": "1440",
+      "height": 2314,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/about",
+      "viewport": "390",
+      "height": 3207,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/support",
+      "viewport": "1440",
+      "height": 1704,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/support",
+      "viewport": "390",
+      "height": 2452,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/whats-new",
+      "viewport": "1440",
+      "height": 2432,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/whats-new",
+      "viewport": "390",
+      "height": 3526,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/downloads",
+      "viewport": "1440",
+      "height": 1539,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/downloads",
+      "viewport": "390",
+      "height": 2579,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/privacy",
+      "viewport": "1440",
+      "height": 1479,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/privacy",
+      "viewport": "390",
+      "height": 2072,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/terms",
+      "viewport": "1440",
+      "height": 1492,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/terms",
+      "viewport": "390",
+      "height": 2021,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/w12/a",
+      "viewport": "1440",
+      "height": 8307,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "route": "/w12/a",
+      "viewport": "390",
+      "height": 6410,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    }
+  ],
+  "viewports": [
+    {
+      "name": "320",
+      "width": 320,
+      "height": 720,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "name": "375",
+      "width": 375,
+      "height": 812,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "name": "390",
+      "width": 390,
+      "height": 844,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "name": "430",
+      "width": 430,
+      "height": 932,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "name": "768",
+      "width": 768,
+      "height": 1024,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "name": "1024",
+      "width": 1024,
+      "height": 768,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "name": "1440",
+      "width": 1440,
+      "height": 1000,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    },
+    {
+      "name": "1920",
+      "width": 1920,
+      "height": 1080,
+      "documentOverflow": 0,
+      "outsideColumn": [],
+      "errors": []
+    }
+  ],
+  "act": [
+    {
+      "viewport": "1440",
+      "fraction": 0,
+      "y": 0,
+      "sculptureProgress": "0.000",
+      "fieldClip": "inset(104% -4% -6%)"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.14,
+      "y": 1023,
+      "sculptureProgress": "0.511",
+      "fieldClip": "inset(0% -4% -6%)"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.28,
+      "y": 2046,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(0% -4% -6%)"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.4,
+      "y": 2923,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(0% -4% -6%)"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.52,
+      "y": 3800,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(0% -4% -6%)"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.64,
+      "y": 4676,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(0% -4% -6%)"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.78,
+      "y": 5699,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(0% -4% -6%)"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 0.9,
+      "y": 6576,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(0% -4% -6%)"
+    },
+    {
+      "viewport": "1440",
+      "fraction": 1,
+      "y": 7307,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(0% -4% -6%)"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0,
+      "y": 0,
+      "sculptureProgress": "0.000",
+      "fieldClip": "inset(-16% -4% -6%)"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.14,
+      "y": 779,
+      "sculptureProgress": "0.714",
+      "fieldClip": "inset(-16% -4% -6%)"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.28,
+      "y": 1558,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(-16% -4% -6%)"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.4,
+      "y": 2226,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(-16% -4% -6%)"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.52,
+      "y": 2894,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(-16% -4% -6%)"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.64,
+      "y": 3562,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(-16% -4% -6%)"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.78,
+      "y": 4341,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(-16% -4% -6%)"
+    },
+    {
+      "viewport": "390",
+      "fraction": 0.9,
+      "y": 5009,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(-16% -4% -6%)"
+    },
+    {
+      "viewport": "390",
+      "fraction": 1,
+      "y": 5566,
+      "sculptureProgress": "1.000",
+      "fieldClip": "inset(-16% -4% -6%)"
+    }
+  ],
+  "accessibility": [
+    {
+      "route": "/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/product",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/reliability",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/support",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/whats-new",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/downloads",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/privacy",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/terms",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/w12/a",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/product",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/reliability",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/support",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/whats-new",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/downloads",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/privacy",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/terms",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/w12/a",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/product",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/reliability",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/support",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/whats-new",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/downloads",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/privacy",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/terms",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/w12/a",
+      "width": 768,
+      "violations": []
+    }
+  ],
+  "reducedMotion": {
+    "canvases": 0,
+    "posterVisible": true,
+    "fieldClip": "none",
+    "fieldVisible": true,
+    "fragmentsOpaque": true,
+    "docHeight": 6046
+  },
+  "webglFailure": {
+    "posterVisible": true,
+    "canvases": 0,
+    "h1": "Powering possibilities."
+  },
+  "contextLoss": {
+    "posterVisible": true,
+    "ready": false
+  },
+  "performance": [
+    {
+      "label": "home-desktop",
+      "route": "/",
+      "lcp": 448,
+      "cls": 0.0059,
+      "longTasks": [
+        54
+      ],
+      "domContentLoaded": 30,
+      "transferredBytes": 888342,
+      "heapMB": 9.5,
+      "scrollLongTasks": [],
+      "topState": {
+        "y": 0,
+        "act": null
+      }
+    },
+    {
+      "label": "home-mobile",
+      "route": "/",
+      "lcp": 436,
+      "cls": 0,
+      "longTasks": [],
+      "domContentLoaded": 33,
+      "transferredBytes": 1152118,
+      "heapMB": 9.5,
+      "scrollLongTasks": [],
+      "topState": {
+        "y": 0,
+        "act": null
+      }
+    },
+    {
+      "label": "act-desktop",
+      "route": "/w12/a",
+      "lcp": 452,
+      "cls": 0.0086,
+      "longTasks": [
+        1019
+      ],
+      "domContentLoaded": 47,
+      "transferredBytes": 593001,
+      "heapMB": 11.3,
+      "scrollLongTasks": [],
+      "topState": {
+        "y": 0,
+        "act": "0.4565"
+      }
+    },
+    {
+      "label": "act-mobile",
+      "route": "/w12/a",
+      "lcp": 460,
+      "cls": 0.0095,
+      "longTasks": [
+        781
+      ],
+      "domContentLoaded": 45,
+      "transferredBytes": 581819,
+      "heapMB": 9.5,
+      "scrollLongTasks": [],
+      "topState": {
+        "y": 0,
+        "act": "0.0000"
+      }
+    }
+  ],
+  "errors": [],
+  "keyboard": [
+    "a:Skip to content",
+    "a:Sornio · concept review",
+    "a:Approach",
+    "a:Product",
+    "a:Contact",
+    "a:Meet our first product",
+    "a:See what we’re building",
+    "a:See all eight work areas",
+    "a:About Sornio",
+    "a:Sornio · concept review",
+    "a:About",
+    "a:Contact",
+    "a:Privacy",
+    "a:Terms",
+    "body",
+    "a:Skip to content",
+    "a:Sornio · concept review",
+    "a:Approach"
+  ],
+  "links": {
+    "checked": 11,
+    "failures": [],
+    "networkFailures": []
+  }
+}

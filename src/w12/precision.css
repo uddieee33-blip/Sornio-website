@@ -1,0 +1,1399 @@
+/*
+ * W12.4 — Sculptural Precision, cinematic act.
+ *
+ * Two families only: Newsreader (display) and Instrument Sans (text/interface).
+ * Fontsource registers them as "… Variable"; the fallback faces below are
+ * metric-matched so the inscription never moves or clips while they load.
+ */
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+
+/* Metric-matched fallback for the display face. Vertical metrics come from
+   Newsreader's hhea table (ascent 1470, descent 530, gap 0, 2000 UPM), divided
+   by size-adjust. size-adjust is the measured width ratio of the hero words
+   against the widest common local serif (DejaVu Serif): "Powering " 4.386em vs
+   5.123em -> 86%; italic "possibilities." 4.731em vs 6.333em -> 75%. Narrower
+   serifs (Georgia, Times) therefore render slightly small, never clipped. */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia'), local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'),
+    local('LiberationSerif'), local('Noto Serif'), local('NotoSerif'), local('DejaVu Serif'), local('DejaVuSerif');
+  size-adjust: 86%;
+  ascent-override: 85.47%;
+  descent-override: 30.81%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-style: italic;
+  /* Upright faces are the last resort: an upright fallback beats a synthesized
+     oblique of a much wider font that would clip on small screens. */
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'),
+    local('Liberation Serif Italic'), local('LiberationSerif-Italic'), local('Noto Serif Italic'), local('NotoSerif-Italic'),
+    local('DejaVu Serif Italic'), local('DejaVuSerif-Italic'), local('DejaVu Serif'), local('DejaVuSerif');
+  size-adjust: 75%;
+  ascent-override: 98%;
+  descent-override: 35.33%;
+  line-gap-override: 0%;
+}
+
+/* Same idea for the text face (Instrument Sans: ascent 970, descent 250, gap 0,
+   1000 UPM). Width ratios measured on the hero lede: Arial/Helvetica 103.23%,
+   DejaVu Sans 90.4%. Two families, because a local font cannot choose its own
+   size-adjust inside one family; the first one present wins. */
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('Helvetica'), local('Liberation Sans'),
+    local('LiberationSans');
+  size-adjust: 103.23%;
+  ascent-override: 93.97%;
+  descent-override: 24.22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Instrument Sans Fallback DejaVu';
+  src: local('DejaVu Sans'), local('DejaVuSans');
+  size-adjust: 90.4%;
+  ascent-override: 107.3%;
+  descent-override: 27.65%;
+  line-gap-override: 0%;
+}
+
+body:has(.sp) {
+  margin: 0;
+  background: #0d0c0b;
+}
+
+.sp {
+  /* Colour: warm obsidian, one raised value for depth, warm ivory ink. */
+  --bg: #0d0c0b;
+  --bg-raised: #151412;
+  --ink: #ece8e0;
+  --ink-2: #b1ada4;
+  --ink-3: #928e85;
+  --line: rgb(236 232 224 / 0.13);
+  --line-soft: rgb(236 232 224 / 0.07);
+  --accent: #b79c6c;
+
+  /* Type */
+  --display: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
+  --text: 'Instrument Sans Variable', 'Instrument Sans Fallback', 'Instrument Sans Fallback DejaVu', system-ui, sans-serif;
+
+  /* Space: one 8-based scale and one gutter. */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 64px;
+  --s7: 96px;
+  --s8: 144px;
+  --s9: 200px;
+  --gutter: clamp(20px, 5.5vw, 88px);
+  --header: clamp(64px, 7vw, 88px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+.sp *,
+.sp *::before,
+.sp *::after {
+  box-sizing: border-box;
+}
+
+.sp a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sp a:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.sp-skip {
+  position: fixed;
+  z-index: 50;
+  top: 12px;
+  left: 12px;
+  min-height: 44px;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--bg) !important;
+  transform: translateY(-160%);
+}
+
+.sp-skip:focus {
+  transform: none;
+}
+
+/* ---------- Header ---------- */
+
+.sp-header {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  height: var(--header);
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Fades in with the act, so the opening frame is pure artwork and mark. */
+  animation: sp-header-in 1.2s var(--ease) 0.5s both;
+  transition: background-color 0.5s ease, backdrop-filter 0.5s ease;
+}
+
+.sp-header.is-scrolled {
+  /* A gradient, not a blurred bar: no visible seam where the panel ends.
+     Opaque through the lockup and nav, fading out below them. */
+  background: linear-gradient(180deg, rgb(9 8 8 / 0.97) 0%, rgb(9 8 8 / 0.92) 62%, rgb(9 8 8 / 0) 100%);
+  padding-bottom: 18px;
+  height: calc(var(--header) + 18px);
+}
+
+@keyframes sp-header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.sp-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.sp-lockup {
+  display: block;
+  height: 23px;
+  width: auto;
+}
+
+.sp-nav {
+  display: flex;
+  gap: clamp(20px, 2.6vw, 40px);
+}
+
+.sp-nav a,
+.sp-footer nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
+  transition: color 0.3s ease;
+}
+
+.sp-nav a::after,
+.sp-footer nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease);
+}
+
+.sp-nav a:hover,
+.sp-nav a:focus-visible,
+.sp-footer nav a:hover,
+.sp-footer nav a:focus-visible {
+  color: var(--ink);
+}
+
+.sp-nav a:hover::after,
+.sp-footer nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- The act: one sticky stage, three passages ---------- */
+
+.sp-act {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  /* Passing passages sit slightly out of the column while they fade; clip
+     them here rather than letting the document grow a horizontal scroll. */
+  overflow-x: clip;
+}
+
+.sp-stage {
+  grid-area: 1 / 1;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+  /* A pool of warm light behind the object and a floor that dissolves it into
+     the page. The pool drifts with the act (--act, written by the controller). */
+  background:
+    radial-gradient(46% 38% at calc(50% + (var(--act, 0) * 6%)) 42%, rgb(255 246 230 / 0.075), transparent 72%),
+    radial-gradient(64% 24% at 50% 72%, rgb(255 246 230 / 0.026), transparent 70%),
+    linear-gradient(180deg, transparent 52%, rgb(0 0 0 / 0.28));
+}
+
+/* Fine grain keeps the dark gradients from banding and the surface from
+   feeling digital. One static layer, no animation. */
+.sp-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.sp-frame {
+  position: relative;
+  height: min(68svh, 118vw);
+  aspect-ratio: 4 / 5;
+  /* The object's own frame. It sits high so the inscription can pass across
+     the dissolving lower margin of the artwork without touching the collar. */
+  margin-top: 0;
+  will-change: transform;
+}
+
+.sp-sculpture {
+  position: absolute;
+  inset: 0;
+}
+
+.sp-sculpture canvas,
+.sp-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sp-fallback {
+  object-fit: contain;
+  transition: opacity 0.2s linear 0.7s;
+}
+
+.sp-sculpture canvas {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.sp-sculpture--ready canvas {
+  opacity: 1;
+}
+
+.sp-sculpture--ready .sp-fallback {
+  opacity: 0;
+}
+
+.sp-passages {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+}
+
+.sp-passage {
+  min-height: 100svh;
+  padding: calc(var(--header) + var(--s4)) var(--gutter) var(--s5);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--s5);
+  will-change: opacity, transform;
+}
+
+/* Arrival: the inscription front and centre, as the opening frame. */
+.sp-passage--arrival {
+  justify-content: space-between;
+  padding-bottom: var(--s3);
+}
+
+.sp-title {
+  position: relative;
+  z-index: 1;
+  margin: auto 0 0 -0.045em;
+  font-family: var(--display);
+  font-weight: 330;
+  /* One line, sized to the measure: "Powering possibilities." ≈ 8.3em in
+     Newsreader at -0.028em. */
+  font-size: min(calc((100vw - 2 * var(--gutter)) / 8.35), 15.5svh, 210px);
+  line-height: 0.94;
+  letter-spacing: -0.028em;
+  white-space: nowrap;
+  font-kerning: normal;
+  font-feature-settings: 'kern', 'liga';
+}
+
+.sp-title em {
+  font-style: italic;
+  font-weight: 320;
+  letter-spacing: -0.02em;
+}
+
+/* Top-aligned word boxes keep the line box identical before and after the
+   webfont swaps in (baseline alignment with the fallback grew it by ~15%). */
+.sp-word {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.sp-caption {
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.sp-lede {
+  margin: 0;
+  max-width: 30em;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.sp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.sp-arrow {
+  width: 20px;
+  height: 12px;
+  transition: transform 0.45s var(--ease);
+}
+
+.sp-cta:hover .sp-arrow {
+  transform: translateX(5px);
+}
+
+/* Awakening: a typographic field, not a column. A small serif lead-in, then
+   "considered." at inscription scale drawn as an outline so the sculpture's
+   silhouette passes through the letterforms as the camera turns. Beneath it,
+   the day's records are set as seven fragments on one baseline. */
+.sp-passage--awakening {
+  justify-content: center;
+  align-items: stretch;
+  padding-bottom: 14svh;
+}
+
+.sp-field {
+  margin: 0;
+  display: grid;
+  gap: 0.1em;
+}
+
+.sp-field__lead {
+  font-family: var(--display);
+  font-weight: 340;
+  font-size: clamp(26px, 2.5vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  color: var(--ink-2);
+}
+
+.sp-field__word {
+  display: block;
+  margin: 0.04em 0 0 -0.055em;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: min(18.5vw, 26svh, 250px);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(232 226 214 / 0.5);
+  text-stroke: 1px rgb(232 226 214 / 0.5);
+  white-space: nowrap;
+  /* the controller clips this in from the baseline; at rest it is whole */
+  clip-path: inset(-16% -4% -6% -4%);
+}
+
+.sp-fragments {
+  margin: clamp(18px, 2.4vw, 34px) 0 0;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4em 1.2em;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sp-fragment {
+  white-space: nowrap;
+}
+
+.sp-fragment + .sp-fragment::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 1.2em;
+  vertical-align: 0.28em;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.sp-field__note {
+  margin: clamp(16px, 2vw, 26px) 0 0;
+  max-width: 40ch;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.sp-lines {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(46px, 6.6vw, 112px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.sp-lines em {
+  font-style: italic;
+  font-weight: 320;
+}
+
+/* Masked line reveal: each line is a fixed window; the controller lifts the
+   inner span. Without script the spans rest at translate 0, i.e. readable. */
+/* The window is padded past the glyphs (ascenders and descenders overflow the
+   0.96 line box) and pulled back with negative margins, so a line can slide
+   fully out of sight without its own edges being clipped at rest. */
+.sp-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.1em 0 0.16em;
+  margin: -0.1em 0 -0.16em;
+}
+
+.sp-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+.sp-passage__body {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* Exploration: the close-up, with the material legend. */
+.sp-passage--exploration {
+  justify-content: center;
+  padding-bottom: 12svh;
+}
+
+.sp-passage__column {
+  width: min(46ch, 40vw);
+  display: grid;
+  gap: var(--s3);
+}
+
+.sp-passage__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(38px, 3.4vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.sp-passage__title em {
+  font-style: italic;
+  font-weight: 320;
+}
+
+.sp-materials {
+  margin: var(--s1) 0 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.sp-materials > div {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  gap: var(--s3);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.sp-materials dt {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sp-materials dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.sp-passage__aside {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Possibility: a pinned editorial composition ---------- */
+
+.sp-possibility {
+  position: relative;
+  height: 300svh;
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.2) 30%, rgb(0 0 0 / 0.2) 70%, transparent);
+}
+
+.sp-possibility__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--s5);
+  padding: calc(var(--header) + var(--s4)) 0 0;
+  overflow: hidden;
+}
+
+.sp-possibility__head {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s4);
+}
+
+/* The symbol draws itself — outline first, then its planes fill. */
+.sp-drawn {
+  flex: none;
+  width: 54px;
+  height: 52px;
+  margin-top: 4px;
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.sp-possibility__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(36px, 4.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.sp-possibility__title em {
+  font-style: italic;
+  font-weight: 320;
+}
+
+/* Plan view of the sculpture's base: concentric machining rings, drawn as an
+   architectural plan rather than another 3D object. */
+.sp-plan {
+  position: absolute;
+  z-index: 0;
+  right: -6vw;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(62vw, 860px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.sp-plan svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: rgb(236 232 224 / 0.17);
+  stroke-width: 0.75;
+}
+
+/* One warm seam of light inside the plan, echoing the stage pool. */
+.sp-plan::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, rgb(255 244 226 / 0.05), transparent 62%);
+  pointer-events: none;
+}
+
+.sp-plan__arc {
+  stroke: rgb(236 232 224 / 0.3);
+  stroke-width: 1;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.sp-plan__arc--light {
+  stroke: var(--accent);
+  stroke-width: 0.8;
+  opacity: 0.55;
+}
+
+.sp-plan__radials line {
+  stroke: rgb(236 232 224 / 0.09);
+  stroke-width: 0.6;
+}
+
+.sp-lane {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  width: 100%;
+  height: min(46svh, 380px);
+  padding: 0 var(--gutter);
+}
+
+/* One statement at a time, held in the same place: the section is a pinned
+   editorial chapter, not a carousel. Statements are stacked; the controller
+   crossfades them against the same scrub as the plan's rotation. */
+.sp-lane__item {
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  max-width: min(56ch, 62vw);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  will-change: opacity, transform;
+}
+
+.sp-lane__index {
+  display: block;
+  margin-bottom: var(--s3);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.sp-lane__item h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(34px, 4.2vw, 64px);
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.sp-lane__item p {
+  margin: var(--s3) 0 0;
+  max-width: 40ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Discovery: product, then company ---------- */
+
+.sp-discovery {
+  padding: var(--s8) 0 var(--s7);
+  display: grid;
+  gap: var(--s6);
+}
+
+.sp-discovery__intro,
+.sp-company {
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s3);
+  row-gap: var(--s3);
+}
+
+.sp-eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.sp-discovery__title {
+  grid-column: 1 / span 6;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(44px, 5.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.sp-discovery__body {
+  grid-column: 8 / span 5;
+  align-self: end;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.sp-discovery__intro .sp-cta {
+  grid-column: 8 / span 5;
+  align-self: start;
+}
+
+/* The product capture is presented as one plate, not a full-bleed banner:
+   a hairline frame, a little lifted light, and enough margin to read as an
+   object rather than wallpaper. */
+.sp-capture {
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  width: min(100%, 1180px);
+}
+
+.sp-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  box-shadow:
+    0 40px 80px -40px rgb(0 0 0 / 0.8),
+    0 1px 0 0 rgb(255 255 255 / 0.03) inset;
+}
+
+.sp-capture figcaption {
+  margin-top: var(--s2);
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.sp-company {
+  padding-top: var(--s6);
+  border-top: 1px solid var(--line-soft);
+  margin: 0 var(--gutter);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sp-company h3 {
+  grid-column: 1 / span 4;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 330;
+  font-size: clamp(26px, 2.2vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sp-company p {
+  grid-column: 6 / span 5;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.sp-company .sp-cta {
+  grid-column: 6 / span 5;
+}
+
+/* ---------- Footer ---------- */
+
+.sp-footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s4);
+  margin: 0 var(--gutter);
+  padding: var(--s5) 0;
+  border-top: 1px solid var(--line);
+}
+
+.sp-footer__mark {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.sp-footer__mark .sp-lockup {
+  height: 19px;
+}
+
+.sp-footer__line {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.sp-footer nav {
+  display: flex;
+  gap: var(--s3);
+}
+
+.sp-footer nav a {
+  font-size: 14px;
+}
+
+/* ---------- Entrance ----------
+   CSS rather than GSAP: compositor-driven opacity/transform keyframes start at
+   first paint and keep running while the main thread compiles WebGL shaders,
+   so the tagline (the LCP element) can never be held back by script. */
+@keyframes sp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes sp-word {
+  from {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+}
+
+@keyframes sp-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sp-frame .sp-sculpture {
+    animation: sp-rise 1.7s var(--ease) both;
+  }
+
+  .sp-word {
+    animation: sp-word 1.05s var(--ease) 0.15s both;
+  }
+
+  .sp-word + .sp-word {
+    animation-delay: 0.25s;
+  }
+
+  [data-fade] {
+    animation: sp-fade 0.9s var(--ease) 0.45s both;
+  }
+
+  .sp-caption [data-fade] + [data-fade] {
+    animation-delay: 0.51s;
+  }
+}
+
+/* ---------- Portrait & tablet ---------- */
+
+@media (max-width: 1100px) and (min-width: 861px) {
+  .sp-passage__column {
+    width: min(42ch, 46vw);
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 4 / 5) {
+  /* Portrait: the object keeps the upper two thirds of the frame and the words
+     arrive beneath it over a scrim, so type never crosses a lit blade. */
+  .sp-stage {
+    align-items: flex-start;
+    padding-top: calc(var(--header) + 2svh);
+  }
+
+  .sp-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 34%, rgb(13 12 11 / 0.82) 55%, var(--bg) 72%);
+  }
+
+  .sp-frame {
+    height: 52svh;
+    z-index: 0;
+  }
+
+  /* Only the opening frame owns a full screen. Awakening and Exploration
+     follow it as ordinary editorial blocks, so a short passage does not
+     leave a blank screen of nothing beneath it. */
+  .sp-passage {
+    min-height: auto;
+    justify-content: flex-end;
+    padding-top: var(--s7);
+    padding-bottom: max(var(--s4), 5svh);
+  }
+
+  .sp-passage--arrival {
+    min-height: 100svh;
+    justify-content: flex-end;
+    padding-top: calc(var(--header) + var(--s3));
+  }
+
+  .sp-title {
+    /* "possibilities." is ~5.85em wide at this tracking, so the measure is
+       divided by 5.95 to leave a little optical slack on phones. */
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 5.95), 12svh, 170px);
+    line-height: 0.94;
+  }
+
+  .sp-title em {
+    display: block;
+  }
+
+  .sp-frame {
+    /* The object's frame is a portrait 4:5 box, so its width is 0.8 × its
+       height. At 390 px the earlier cap let it grow past the gutter on both
+       sides; tying the height to the width keeps it inside the column. */
+    height: min(52svh, 107.5vw, 88vh);
+    width: min(100%, 86vw * 0.8);
+    margin-top: 0;
+  }
+
+  .sp-passage--awakening,
+  .sp-passage--exploration {
+    padding-bottom: var(--s6);
+    justify-content: flex-end;
+  }
+
+  /* The inscribed field keeps a horizontal hold on narrow screens: it is one
+     word, so it can run close to full measure while the body type stays in a
+     single readable column beneath it. */
+  .sp-field {
+    gap: 0.24em;
+  }
+
+  .sp-field__lead {
+    font-size: clamp(23px, 6.6vw, 34px);
+    max-width: 18ch;
+  }
+
+  .sp-field__word {
+    /* "considered." is ~5.25em wide; fit the measure rather than the viewport. */
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 5.4), 13svh, 150px);
+    margin-left: -0.03em;
+    letter-spacing: -0.04em;
+  }
+
+  .sp-fragments {
+    margin-top: clamp(14px, 3vw, 22px);
+    gap: 0.55em 0.9em;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    justify-content: flex-start;
+  }
+
+  .sp-fragment + .sp-fragment::before {
+    margin-right: 0.9em;
+  }
+
+  .sp-field__note {
+    font-size: 16.5px;
+    max-width: 32ch;
+  }
+
+  .sp-passage__column {
+    width: 100%;
+  }
+
+  /* On phones the closing chapters are set as one continuous editorial
+     column from Discovery onward: heading, evidence, then the mark last.
+     Each block used to centre itself in a 100svh passage, which left dead
+     screens of nothing between short blocks; in flow they read as a page. */
+  .sp-discovery {
+    padding: var(--s7) 0 var(--s6);
+  }
+
+  .sp-possibility {
+    height: auto;
+  }
+
+  .sp-possibility__sticky {
+    position: static;
+    height: auto;
+    padding: var(--s7) 0 var(--s5);
+    overflow: visible;
+    gap: var(--s6);
+  }
+
+  /* Discovery follows the plan in the same column, so it needs less air
+     above than it does after a full sticky frame. */
+  .sp-discovery {
+    padding-top: 0;
+  }
+
+  /* On phones the plan is a quiet closing note, not a full-screen gap. */
+  .sp-plan {
+    position: relative;
+    right: auto;
+    top: auto;
+    translate: none;
+    width: min(62vw, 260px);
+    margin: calc(var(--s5) * -1) auto 0;
+    order: 3;
+    opacity: 0.7;
+  }
+
+  .sp-drawn {
+    width: 40px;
+    height: 38px;
+  }
+
+  .sp-lane {
+    position: static;
+    height: auto;
+    display: grid;
+    gap: var(--s5);
+    padding: 0 var(--gutter);
+  }
+
+  .sp-lane__item {
+    position: static;
+    max-width: none;
+    padding-top: var(--s3);
+  }
+
+  .sp-lane__item h3 {
+    font-size: clamp(26px, 7.4vw, 36px);
+  }
+
+  .sp-discovery__title,
+  .sp-discovery__body,
+  .sp-discovery__intro .sp-cta {
+    grid-column: 1 / -1;
+  }
+
+  .sp-company h3,
+  .sp-company p,
+  .sp-company .sp-cta {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  .sp-lockup {
+    height: 21px;
+  }
+
+  .sp-nav {
+    gap: 18px;
+  }
+
+  .sp-nav a {
+    font-size: 14px;
+  }
+
+  .sp-nav a:first-child {
+    display: none;
+  }
+
+  .sp-passage {
+    padding-bottom: var(--s4);
+    gap: var(--s4);
+  }
+
+  .sp-passage--arrival {
+    padding-bottom: var(--s4);
+  }
+
+  .sp-caption {
+    margin-top: var(--s3);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s2);
+  }
+
+  .sp-lede {
+    font-size: 16px;
+  }
+
+  .sp-lines {
+    font-size: clamp(40px, 12.5vw, 64px);
+  }
+
+  .sp-passage__title {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .sp-passage__body,
+  .sp-passage__aside {
+    font-size: 16px;
+  }
+
+  .sp-materials > div {
+    grid-template-columns: 10ch 1fr;
+    gap: var(--s2);
+  }
+
+  .sp-possibility__head {
+    flex-direction: column;
+    gap: var(--s3);
+  }
+
+  .sp-possibility__title {
+    font-size: clamp(36px, 10.5vw, 52px);
+  }
+
+  .sp-discovery {
+    padding: var(--s7) 0 var(--s6);
+    gap: var(--s6);
+  }
+
+  .sp-company {
+    margin: 0 var(--gutter);
+  }
+
+  .sp-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s3);
+  }
+
+  .sp-footer nav {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s3);
+  }
+}
+
+/* ---------- Reduced motion: a complete, quiet page ----------
+   Every passage is laid out in flow, nothing is hidden, the object is the
+   poster at the opening shot and Three.js is never downloaded. */
+.sp[data-motion='reduced'] .sp-act {
+  display: block;
+}
+
+.sp[data-motion='reduced'] .sp-stage {
+  position: relative;
+  height: auto;
+  padding: calc(var(--header) + var(--s5)) var(--gutter) 0;
+}
+
+.sp[data-motion='reduced'] .sp-frame {
+  margin: 0 auto;
+  height: min(64svh, 110vw);
+}
+
+.sp[data-motion='reduced'] .sp-passage {
+  min-height: 0;
+  padding-top: var(--s6);
+  padding-bottom: 0;
+}
+
+.sp[data-motion='reduced'] .sp-passage--arrival {
+  padding-bottom: var(--s6);
+}
+
+/* No controller runs under reduced motion, so nothing may start clipped or
+   transparent: the field reads whole on first paint. */
+.sp[data-motion='reduced'] .sp-field__word {
+  clip-path: none;
+  transform: none;
+}
+
+.sp[data-motion='reduced'] .sp-fragment,
+.sp[data-motion='reduced'] .sp-field__note {
+  opacity: 1;
+  transform: none;
+}
+
+.sp[data-motion='reduced'] .sp-possibility {
+  height: auto;
+  overflow: clip;
+}
+
+.sp[data-motion='reduced'] .sp-possibility__sticky {
+  position: static;
+  height: auto;
+  padding-top: var(--s7);
+  overflow: visible;
+}
+
+/* Statements are stacked absolutely for the cinematic path; the static
+   experience lays all four out in the flow. */
+.sp[data-motion='reduced'] .sp-lane {
+  position: static;
+  height: auto;
+  display: grid;
+  gap: var(--s6);
+  padding: 0 var(--gutter);
+}
+
+.sp[data-motion='reduced'] .sp-lane__item {
+  position: static;
+  max-width: 56ch;
+  opacity: 1;
+  transform: none;
+}
+
+.sp[data-motion='reduced'] .sp-possibility__head {
+  position: static;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp *,
+  .sp *::before,
+  .sp *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------- Discovery evidence: four real work areas ----------
+   The plate is the argument. Each capture keeps its window frame, its own
+   caption and one factual line from the registry; the group reads as an
+   evidence sheet, not as a marketing gallery. */
+
+.sp-evidence {
+  padding: 0 var(--gutter);
+  display: grid;
+  gap: var(--s5);
+}
+
+.sp-evidence__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s3);
+  align-items: end;
+  border-top: 1px solid var(--line);
+  padding-top: var(--s3);
+}
+
+.sp-evidence__head .sp-eyebrow {
+  grid-column: 1 / span 4;
+  margin: 0;
+}
+
+.sp-evidence__prov {
+  grid-column: 6 / -1;
+  margin: 0;
+  max-width: 54ch;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.sp-evidence__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5) var(--s4);
+}
+
+.sp-evidence__item figure {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.sp-evidence__frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0a1210;
+}
+
+.sp-evidence__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sp-evidence__item figcaption {
+  display: grid;
+  gap: 4px;
+}
+
+.sp-evidence__label {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.sp-evidence__line {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  max-width: 42ch;
+}
+
+.sp-evidence .sp-cta {
+  justify-self: start;
+}
+
+@media (max-width: 860px) {
+  .sp-evidence__head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s2);
+  }
+
+  .sp-evidence__head .sp-eyebrow,
+  .sp-evidence__prov {
+    grid-column: 1 / -1;
+  }
+
+  .sp-evidence__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+  }
+}

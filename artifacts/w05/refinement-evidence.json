@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-06T07:21:44.831Z",
+  "environment": {
+    "browser": "Bundled Chromium, headless software-rendered SwiftShader",
+    "baseURL": "http://127.0.0.1:4173",
+    "sourceRevision": "928e9535af74745c96c43dbdd111df5c1c512f1e",
+    "workingTreeDiffSha256": "54bb4a522d5725edfa3735a93ee5d342124a962d2993a4313964251a0173cb09",
+    "viewportUnit": "CSS px",
+    "deviceScaleFactor": 1
+  },
+  "captures": [
+    {
+      "file": "desktop/hero-opening.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        10881
+      ]
+    },
+    {
+      "file": "desktop/numbers-story.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        10881
+      ]
+    },
+    {
+      "file": "desktop/india-story.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        10881
+      ]
+    },
+    {
+      "file": "desktop/closing-standard.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        10881
+      ]
+    },
+    {
+      "file": "mobile/numbers-story.png",
+      "route": "/",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        10963
+      ]
+    },
+    {
+      "file": "mobile/india-story.png",
+      "route": "/",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        10963
+      ]
+    },
+    {
+      "file": "mobile/hero-opening.png",
+      "route": "/",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        10963
+      ]
+    },
+    {
+      "file": "ipad/numbers-story.png",
+      "route": "/",
+      "viewport": [
+        820,
+        1180
+      ],
+      "document": [
+        820,
+        10460
+      ]
+    },
+    {
+      "file": "desktop/numbers-story-reduced-motion.png",
+      "route": "/",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        10881
+      ]
+    }
+  ],
+  "limitations": [
+    "Chromium viewport/device emulation only; no physical iPadOS or iPhone Safari validation was available.",
+    "Software-rendered Chromium cannot establish real-device frame rate or battery use.",
+    "The local build is not a production deployment."
+  ]
+}
