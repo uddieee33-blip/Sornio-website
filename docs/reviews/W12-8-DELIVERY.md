@@ -161,7 +161,8 @@ this pass.
 | Code head | **`b1a1b5e`** (last commit that changes code or measurement) |
 | Docs head | `851e550` |
 | CI on `4a7b1fe` | run **48550875350** — `verify` **success**; firefox **success** (42 s); webkit **success** (69 s) |
-| CI on `b1a1b5e` | see the run table recorded with the PR comment; the commit changes one script and one artifact, neither of which the browser suite imports |
+| CI on the docs head `24324ee` | run **48552711037** — all five checks **pass**: `verify` 8 m 14 s, firefox 1 m 1 s, webkit 1 m 8 s, Vercel, Vercel Preview Comments |
+| CI on `b1a1b5e` | none needed and none claimed: the commit changes one measurement script and one artifact, neither of which the browser suite imports. The run above is the same build plus two documents |
 | PR checks | lint / build / tests **pass**, Vercel **pass**, Vercel Preview Comments **pass**, cross-browser (firefox, webkit) **pass** |
 | Preview | auth-protected, **not weakened** |
 
