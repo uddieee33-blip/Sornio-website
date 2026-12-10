@@ -1,0 +1,208 @@
+/*
+ * W12.9 — the identity board.
+ *
+ * Deliberately plain: a review surface should not compete with the thing being
+ * reviewed. Two grounds, one accent, a monospace label for filenames and sizes,
+ * and no decorative chrome around the artefacts.
+ */
+
+.ib {
+  --ib-ink: #ece8e0;
+  --ib-paper: #0d0c0b;
+  --ib-soft: #a39d92;
+  --ib-mute: #7e786e;
+  --ib-line: rgba(236, 232, 224, 0.14);
+  --ib-champagne: #c3a97c;
+  --ib-ivory: #ece8e0;
+  background: var(--ib-paper);
+  color: var(--ib-ink);
+  font-family: 'Instrument Sans Variable', 'Instrument Sans Fallback', system-ui, sans-serif;
+  padding: 0 0 96px;
+  min-height: 100vh;
+}
+.ib code {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.86em;
+  color: var(--ib-soft);
+}
+.ib a { color: var(--ib-champagne); text-underline-offset: 3px; }
+
+.ib__masthead {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 96px 32px 56px;
+  border-bottom: 1px solid var(--ib-line);
+}
+.ib__eyebrow {
+  display: block;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ib-mute);
+  margin-bottom: 22px;
+}
+.ib__title {
+  font-family: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
+  font-weight: 380;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 26px;
+  max-width: 20ch;
+}
+.ib__status {
+  max-width: 62ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ib-soft);
+  margin: 0;
+}
+.ib__status strong { color: var(--ib-ink); font-weight: 550; }
+
+.ib__section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 32px;
+  border-bottom: 1px solid var(--ib-line);
+}
+.ib__section--last { border-bottom: 0; }
+.ib__h2 {
+  font-family: 'Newsreader Variable', 'Newsreader Fallback', Georgia, serif;
+  font-weight: 380;
+  font-size: clamp(24px, 2.6vw, 34px);
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+}
+.ib__h3 {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ib-mute);
+  font-weight: 400;
+  margin: 44px 0 12px;
+}
+.ib__lede, .ib__note, .ib__list {
+  max-width: 68ch;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--ib-soft);
+  margin: 0 0 8px;
+}
+.ib__note { margin-top: 22px; font-size: 13px; color: var(--ib-mute); }
+.ib__list { margin: 18px 0 0; padding-left: 20px; }
+.ib__list li + li { margin-top: 10px; }
+.ib__list strong { color: var(--ib-ink); font-weight: 550; }
+
+.ib__row {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+.ib__row--grounds { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ib__row--small { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); align-items: end; }
+
+.ib__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px 24px 20px;
+  border: 1px solid var(--ib-line);
+  min-height: 220px;
+}
+.ib__tile--tall { min-height: 300px; }
+.ib__tile--wide { grid-column: 1 / -1; padding: 56px 32px 24px; }
+.ib__tile--dark { background: #0d0c0b; color: var(--ib-ink); }
+.ib__tile--light { background: var(--ib-ivory); color: #0d0c0b; border-color: #d6d0c4; }
+.ib__tile--accent { background: #0d0c0b; color: var(--ib-champagne); }
+.ib__tile figcaption {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--ib-mute);
+  text-align: center;
+  margin-top: auto;
+}
+.ib__tile--light figcaption { color: #6f6a61; }
+
+.ib__symbol-lg { width: 168px; height: 168px; }
+.ib__symbol-16 { width: 16px; height: 16px; }
+.ib__symbol-32 { width: 32px; height: 32px; }
+.ib__symbol-64 { width: 64px; height: 64px; }
+.ib__wordmark-display { width: 100%; max-width: 900px; height: auto; }
+
+.ib__lockup { width: 100%; max-width: 280px; height: auto; }
+.ib__lockup-vertical { width: 100%; max-width: 200px; height: auto; }
+.ib__lockup-header { max-width: 168px; }
+
+.ib__small {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--ib-line);
+}
+.ib__small figcaption {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--ib-mute);
+}
+.ib__wordmark-step {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+/*
+ * The wordmark keeps its aspect ratio at any height: `height` on the wrapper is
+ * a real rendered size, not a scale transform, so what a reviewer sees at 20px
+ * is what a phone draws at 20px.
+ */
+.ib__wordmark-full { height: 100%; width: auto; display: block; }
+
+.ib__row--apps { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
+.ib__app {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ib-line);
+}
+.ib__app img { display: block; }
+.ib__app figcaption {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--ib-mute);
+}
+.ib__browser {
+  border: 1px solid var(--ib-line);
+  min-width: 100%;
+}
+.ib__browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  color: var(--ib-mute);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .ib__masthead { padding: 64px 20px 40px; }
+  .ib__section { padding: 40px 20px; }
+  .ib__tile { padding: 28px 16px 16px; min-height: 180px; }
+  .ib__symbol-lg { width: 112px; height: 112px; }
+  .ib__title { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ib * { transition: none !important; animation: none !important; }
+}

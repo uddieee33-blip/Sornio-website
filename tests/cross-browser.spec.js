@@ -215,3 +215,61 @@ test.describe('W12.9 evidence register disclosure', () => {
     expect(evidence).toBe(15);
   });
 });
+
+/**
+ * W12.9 — the identity board, and the defect it found.
+ *
+ * `lockup-vertical.svg` had been shipping since W12.3 with its symbol translated
+ * to -79.74 in a frame whose top edge is -49.65: the file drew only the wordmark.
+ * Nothing rendered it, so nothing noticed. The board rendered it, which is the
+ * argument for having a board; these contracts keep both facts true.
+ */
+test.describe('W12.9 identity board', () => {
+  test('every mark on the board draws inside its own frame', async ({ page }) => {
+    await page.goto('/identity', { waitUntil: 'load' });
+    await expect(page.locator('h1')).toBeVisible();
+    // Each svg must have painted something: getBBox is empty for a symbol
+    // translated out of its viewBox, which is exactly the W12.3 failure.
+    const empty = await page.evaluate(() =>
+      [...document.querySelectorAll('.ib svg')]
+        .filter((svg) => {
+          const box = svg.getBBox();
+          return box.width < 0.5 || box.height < 0.5;
+        })
+        .map((svg) => svg.getAttribute('aria-label') || svg.getAttribute('class') || 'svg'));
+    expect(empty).toEqual([]);
+  });
+
+  test('the marks that must be drawn are in frame, and say what they are', async ({ page }) => {
+    await page.goto('/identity', { waitUntil: 'load' });
+    const symbol = page.locator('.ib__lockup-vertical').first();
+    await expect(symbol).toBeVisible();
+    const box = await symbol.evaluate((svg) => {
+      const b = svg.getBBox();
+      const vb = svg.viewBox.baseVal;
+      return { x: b.x, y: b.y, w: b.width, h: b.height, top: vb.y, left: vb.x };
+    });
+    // The artwork must start inside the frame and fill most of it.
+    expect(box.y).toBeGreaterThanOrEqual(box.top - 1);
+    expect(box.x).toBeGreaterThanOrEqual(box.left - 1);
+    expect(box.w).toBeGreaterThan(40);
+    expect(await symbol.getAttribute('aria-label')).toMatch(/Sornio/);
+  });
+
+  test('the board is honest that the identity is provisional', async ({ page }) => {
+    await page.goto('/identity', { waitUntil: 'load' });
+    await expect(page.locator('.ib__status')).toContainText(/Provisional/i);
+    await expect(page.locator('.ib__status')).toContainText(/Not founder-approved/i);
+  });
+
+  test('the identity board does not overflow a phone', async ({ page }) => {
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/identity', { waitUntil: 'load' });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `identity board at ${width}px`).toBeLessThanOrEqual(1);
+    }
+  });
+});

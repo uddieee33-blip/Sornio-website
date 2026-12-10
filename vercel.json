@@ -75,6 +75,10 @@
     {
       "source": "/w12/c",
       "destination": "/index.html"
+    },
+    {
+      "source": "/identity",
+      "destination": "/index.html"
     }
   ]
 }

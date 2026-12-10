@@ -152,16 +152,28 @@ def main():
     lock_w = sym_w-8.4*sc+gap+ww
     lock_vb = f"{f(-1)} {f(-X*1.42-1.2)} {f(lock_w+2)} {f(X*1.42+2.4)}"
 
-    # Vertical lockup: symbol centred above the wordmark, separated by 0.72 of
-    # the symbol height. Centred on the wordmark's optical centre rather than its
-    # bounding box, because the 's' has a wider left sidebearing than the final
-    # 'o', so a bounding-box centre reads a hair to the right.
-    vgap = X * 1.42 * 0.72
+    # Vertical lockup: the symbol sits above the wordmark with a gap equal to one
+    # x-height (20 units), and `v_top` refers to the symbol's TOP edge, so the
+    # wordmark's ascender line lands an x-height below the symbol's bottom edge.
+    # The W12.3 gap of 0.72x measured bottom-edge-to-ascender and read as crowding
+    # once the symbol was actually drawn there (W12.9).
+    # Centred on the wordmark's optical centre rather than its bounding box,
+    # because the 's' has a wider left sidebearing than the final 'o', so a
+    # bounding-box centre reads a hair to the right.
     sym_h = X * 1.42
-    v_top = -(sym_h + vgap)
-    vert_body = (f'<g transform="translate({f(ww/2 - sym_w/2)} {f(v_top - sy1*sc + OV)}) scale({sc:.4f})"><path d="{sym}"/></g>'
+    vgap = X
+    v_top = -(sym_h + vgap + X)
+    # sy0 is the symbol's TOP bound and sy1 its bottom: y increases downward, so
+    # `symbol()` returns (min, max) with min at the top. Scaling by sc and adding
+    # sy0*sc places the symbol's top edge at v_top. W12.3 shipped `sy1` here, which
+    # pushed the symbol to -79.74 - entirely above this viewBox's top edge of
+    # -49.65 - so lockup-vertical.svg drew only the wordmark. Nobody had rendered
+    # the file, and no test read it. Found by rendering it on the W12.9 board.
+    vert_body = (f'<g transform="translate({f(ww/2 - sym_w/2)} {f(v_top - sy0*sc + OV)}) scale({sc:.4f})"><path d="{sym}"/></g>'
                  f'<path d="{wm}"/>')
-    vert_vb = f"{f(-0.6)} {f(v_top - 0.8)} {f(ww + 1.2)} {f(-v_top + X + OV + 1.4)}"
+    # v_top already carries the +OV optical nudge applied in the transform, so the
+    # frame starts half a unit above it rather than at it.
+    vert_vb = f"{f(-0.6)} {f(v_top + OV - 0.6)} {f(ww + 1.2)} {f(-v_top - OV + X + OV + 1.2)}"
 
     files = {
         'symbol.svg': svg('0 0 48 48', f'<path d="{sym}"/>', 'Sornio symbol candidate — folded-plane S'),
@@ -199,7 +211,7 @@ def main():
           f"export const LOCKUP_SYMBOL_TRANSFORM = {json.dumps(f'translate({f(-4.2*sc)} {f(-sy1*sc+OV)}) scale({sc:.4f})')};\n"
           f"export const LOCKUP_WORDMARK_TRANSFORM = {json.dumps(f'translate({f(sym_w-8.4*sc+gap)} 0)')};\n"
           f"export const VERTICAL_LOCKUP_VIEWBOX = {json.dumps(vert_vb)};\n"
-          f"export const VERTICAL_SYMBOL_TRANSFORM = {json.dumps(f'translate({f(ww/2 - sym_w/2)} {f(v_top - sy1*sc + OV)}) scale({sc:.4f})')};\n"
+          f"export const VERTICAL_SYMBOL_TRANSFORM = {json.dumps(f'translate({f(ww/2 - sym_w/2)} {f(v_top - sy0*sc + OV)}) scale({sc:.4f})')};\n"
           f"export const SMALL_SYMBOL_PATH = {json.dumps(small)};\n"
           f"export const FAVICON_PATH = {json.dumps(fav)};\n")
     with open(os.path.join(ROOT, 'src', 'w12', 'identity.js'), 'w') as fh:
