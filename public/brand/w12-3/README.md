@@ -33,14 +33,14 @@ presented as a brand finalisation.
 
 Colours: ink `#ECE8E0`, paper `#0D0C0B`.
 
-## Where the site uses it (W12.6)
+## Where the site uses it (current as of W12.9)
 
 - `src/w12/identity.js` — the path data, generated, imported by application code.
 - `src/w10/chrome.jsx` — `SornioMark` (header, 21 px) and `SornioLockup` (footer). Neither redraws
   the geometry; both import it.
 - `index.html` — `<link rel="icon">` points at `favicon.svg`.
 
-## Asset pipeline (W12.7)
+## Asset pipeline (current as of W12.9)
 
 The PNG derivatives are no longer hand renders. Two steps, both scripted:
 
@@ -125,3 +125,17 @@ W12.6 additions to that review:
   `--before <rev>` producing the same specimen from any earlier commit.
 - Rendered screenshots of the header and footer at 1440 and 390 are in `artifacts/w12-6/`; the W12.7
   renders of every route at every width are in `artifacts/w12-7/`.
+
+## Review surface (W12.9)
+
+`/identity` renders every artefact above from `src/w12/identity.js` — symbol on both
+grounds and in champagne, both optical cuts, the wordmark at display size and at
+18–64 px, both lockups, and the raster applications — so the mark can be judged at
+the size it is used and the size it is judged, on one page. It is labelled
+provisional on the page itself.
+
+Rendering it found a defect this README had not: `lockup-vertical.svg` was drawing
+only the wordmark, because the generator placed the symbol at y = -79.74 in a frame
+whose top edge is -49.65. Fixed in W12.9 (`sy0`, not `sy1`), and guarded by a test
+that asserts every mark on the board paints inside its own frame.
+
