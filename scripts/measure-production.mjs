@@ -77,7 +77,15 @@ for (const profile of profiles) {
       })),
     };
   });
-  await page.locator('.capability-option[data-capability="inventory"]').click();
+  // W12.8: this probe used to click `.capability-option[data-capability="inventory"]`,
+  // which has not existed in `src/` since W11 replaced that section — so the
+  // script threw a 30 s timeout on every run and the report in
+  // artifacts/w05/performance has been stale ever since. The probe is meant to
+  // produce one real Event Timing sample, so it now clicks the first focus-area
+  // control that does exist, and records the selector it used.
+  const probeSelector = '.w11-focus__controls button';
+  metrics.interactionProbeSelector = probeSelector;
+  await page.locator(probeSelector).first().click();
   await page.waitForTimeout(80);
   metrics.syntheticCapabilityClickDurationMs = await page.evaluate(() => {
     const durations = window.__paintMetrics.clickEvents;
