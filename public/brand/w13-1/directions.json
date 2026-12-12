@@ -1,0 +1,43 @@
+{
+  "pass": "W13.1",
+  "note": "provisional \u2014 not founder-approved",
+  "angles": {
+    "cut": "45deg",
+    "foldSlant": 0.36
+  },
+  "wordmark": {
+    "xHeight": 20.0,
+    "stem": 3.6,
+    "overshoot": 0.35,
+    "spacing": {
+      "so": 2.7,
+      "or": 3.0,
+      "rn": 1.2,
+      "ni": 3.6,
+      "io": 2.8
+    },
+    "foldDot": {
+      "weight": 1.16,
+      "gap": 3.5,
+      "slant": 0.36
+    }
+  },
+  "candidates": [
+    {
+      "dir": "control",
+      "label": "Control \u2014 the shipped folded-plane identity (W12.3)"
+    },
+    {
+      "dir": "F1-swept",
+      "label": "F1 Swept \u2014 the organic fin, cut tip (re-proportioned W13-B)"
+    },
+    {
+      "dir": "F2-blade",
+      "label": "F2 Blade \u2014 fold-slant edge + sweep + long 45-degree cut"
+    },
+    {
+      "dir": "F3-fold-fin",
+      "label": "F3 Fold Fin \u2014 the swept fin split by the fold notch"
+    }
+  ]
+}

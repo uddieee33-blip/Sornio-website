@@ -24,10 +24,16 @@ export default function Sculpture({ reducedMotion }) {
     // W13: the scene module (three.module, ~175 kB gzip) used to start fetching
     // during startup, competing with the webfonts for bandwidth in the exact
     // window the LCP headline paints. The poster is already on screen (the swap
-    // is pixel-matched), so the import is deferred to browser idle — the scene
-    // is typically ready a few hundred ms later, invisible to the visitor, and
-    // the timeout guarantees it starts even when the main thread stays busy.
-    const start = () =>
+    // is pixel-matched), so the import starts only after the first paint.
+    // W13.1: the first version waited for full browser idle, which under load
+    // starves until its 1.2 s timeout — and the canvas swap re-attributes LCP
+    // to that moment (measured: 1.1-1.3 s). A double-rAF after paint is the
+    // deterministic equivalent: fonts are preloaded and long done by then, so
+    // nothing critical competes, and the swap lands predictably (400 ms timer
+    // covers rAF starvation).
+    const start = () => {
+      if (started) return;
+      started = true;
       import('./sculptureScene')
         .then(({ mountSculpture }) => {
           if (!disposed && node) {
@@ -36,17 +42,21 @@ export default function Sculpture({ reducedMotion }) {
           }
         })
         .catch(() => {});
-    let idleId = 0;
-    let timerId = 0;
-    if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(start, { timeout: 1200 });
-    } else {
-      timerId = window.setTimeout(start, 250);
-    }
+    };
+    let started = false;
+    let timerId = window.setTimeout(start, 400);
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        window.clearTimeout(timerId);
+        start();
+      });
+    });
     return () => {
       disposed = true;
-      if (idleId) window.cancelIdleCallback(idleId);
-      if (timerId) window.clearTimeout(timerId);
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      window.clearTimeout(timerId);
       cleanup();
     };
   }, [reducedMotion]);
