@@ -1,0 +1,27 @@
+{
+  "public/brand/w13-2/F2-refined/favicon-32.png": {
+    "svgSha": "a094d165c94871ee",
+    "w": 32,
+    "h": 32
+  },
+  "public/brand/w13-2/F2-refined/favicon-16.png": {
+    "svgSha": "a094d165c94871ee",
+    "w": 16,
+    "h": 16
+  },
+  "public/brand/w13-2/F2-refined/app-icon-180.png": {
+    "svgSha": "15482988c377b4f0",
+    "w": 180,
+    "h": 180
+  },
+  "public/brand/w13-2/F2-refined/social-preview-1200x630.png": {
+    "svgSha": "44133660ed27dd23",
+    "w": 1200,
+    "h": 630
+  },
+  "public/brand/w12-3/social-preview-1200x630.png": {
+    "svgSha": "015983d2be8c3514",
+    "w": 1200,
+    "h": 630
+  }
+}

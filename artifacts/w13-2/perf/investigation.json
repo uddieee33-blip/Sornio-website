@@ -1,0 +1,553 @@
+{
+  "pass": "W13.2",
+  "commit": "c33ae80a3df9c7e1566d8b061460957ca27ed1e5",
+  "method": "Controlled scenarios against the local Vite production preview in software-rendered Chromium (SwiftShader): cold vs warm, CPU contention (3 busy sibling pages), mobile 390x844 touch. LCP entries carry element attribution. Poster-first verified by element screenshots (posterPainted). NOT field data, NOT Lighthouse, NOT physical devices.",
+  "scenarios": [
+    {
+      "name": "desktop-cold",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "warm": false,
+      "contend": false,
+      "httpStatus": 200,
+      "wallMs": 5331,
+      "fcp": 440,
+      "lcpEntries": [
+        {
+          "t": 440,
+          "size": 1512,
+          "el": "A",
+          "cls": "lp-nav__cta"
+        },
+        {
+          "t": 4480,
+          "size": 307520,
+          "el": "IMG",
+          "cls": "sp-fallback"
+        }
+      ],
+      "sceneReadyAt": 1461,
+      "longTasks": {
+        "count": 3,
+        "totalMs": 4683
+      },
+      "cls": 0.0056,
+      "poster": {
+        "complete": true,
+        "naturalWidth": 662,
+        "src": "sculpture-960.webp"
+      },
+      "fontsReady": 5327,
+      "resources": [
+        {
+          "n": "index-CX4RaQ5L.js",
+          "s": 10,
+          "e": 26,
+          "t": 75984
+        },
+        {
+          "n": "instrument-sans-latin-wght-normal-BbzFLZTg.w",
+          "s": 10,
+          "e": 29,
+          "t": 30392
+        },
+        {
+          "n": "newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "s": 10,
+          "e": 30,
+          "t": 147172
+        },
+        {
+          "n": "newsreader-latin-opsz-normal-s-izfB6B.woff2",
+          "s": 10,
+          "e": 30,
+          "t": 132300
+        },
+        {
+          "n": "w10-BLMf3AGG.js",
+          "s": 47,
+          "e": 58,
+          "t": 31458
+        },
+        {
+          "n": "gsap-D2XJzyy9.js",
+          "s": 47,
+          "e": 61,
+          "t": 27702
+        },
+        {
+          "n": "ScrollTrigger-DPp4LJO4.js",
+          "s": 48,
+          "e": 60,
+          "t": 17791
+        },
+        {
+          "n": "productMedia-2L_ftR1m.js",
+          "s": 48,
+          "e": 62,
+          "t": 4108
+        },
+        {
+          "n": "w10-LUxpE6BK.css",
+          "s": 49,
+          "e": 62,
+          "t": 12841
+        },
+        {
+          "n": "sculpture-960.webp",
+          "s": 96,
+          "e": 98,
+          "t": 27410
+        },
+        {
+          "n": "operations-poster-desktop.webp",
+          "s": 96,
+          "e": 99,
+          "t": 22974
+        },
+        {
+          "n": "ibm-plex-mono-latin-400-normal-B6RhGwqP.woff",
+          "s": 357,
+          "e": 395,
+          "t": 14948
+        },
+        {
+          "n": "archivo-latin-wght-normal-E0tuGl4L.woff2",
+          "s": 358,
+          "e": 395,
+          "t": 35228
+        },
+        {
+          "n": "OperationsModel-hWnJpGrR.js",
+          "s": 406,
+          "e": 409,
+          "t": 2013
+        },
+        {
+          "n": "sculptureScene-DRn4V8wR.js",
+          "s": 438,
+          "e": 441,
+          "t": 4165
+        },
+        {
+          "n": "three.module-e1T0C05J.js",
+          "s": 442,
+          "e": 466,
+          "t": 174989
+        }
+      ],
+      "posterFile": "artifacts/w13-2/perf/poster-desktop-cold.png",
+      "posterPainted": true
+    },
+    {
+      "name": "desktop-warm",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "warm": true,
+      "contend": false,
+      "httpStatus": 200,
+      "wallMs": 5121,
+      "fcp": 728,
+      "lcpEntries": [
+        {
+          "t": 728,
+          "size": 1512,
+          "el": "A",
+          "cls": "lp-nav__cta"
+        },
+        {
+          "t": 4332,
+          "size": 307520,
+          "el": "IMG",
+          "cls": "sp-fallback"
+        }
+      ],
+      "sceneReadyAt": 1479,
+      "longTasks": {
+        "count": 4,
+        "totalMs": 4260
+      },
+      "cls": 0,
+      "poster": {
+        "complete": true,
+        "naturalWidth": 662,
+        "src": "sculpture-960.webp"
+      },
+      "fontsReady": 5115,
+      "resources": [
+        {
+          "n": "index-CX4RaQ5L.js",
+          "s": 8,
+          "e": 14,
+          "t": 300
+        },
+        {
+          "n": "instrument-sans-latin-wght-normal-BbzFLZTg.w",
+          "s": 9,
+          "e": 11,
+          "t": 300
+        },
+        {
+          "n": "newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "s": 9,
+          "e": 12,
+          "t": 300
+        },
+        {
+          "n": "newsreader-latin-opsz-normal-s-izfB6B.woff2",
+          "s": 9,
+          "e": 14,
+          "t": 300
+        },
+        {
+          "n": "w10-BLMf3AGG.js",
+          "s": 54,
+          "e": 59,
+          "t": 300
+        },
+        {
+          "n": "gsap-D2XJzyy9.js",
+          "s": 55,
+          "e": 59,
+          "t": 300
+        },
+        {
+          "n": "ScrollTrigger-DPp4LJO4.js",
+          "s": 55,
+          "e": 59,
+          "t": 300
+        },
+        {
+          "n": "productMedia-2L_ftR1m.js",
+          "s": 55,
+          "e": 59,
+          "t": 300
+        },
+        {
+          "n": "w10-LUxpE6BK.css",
+          "s": 56,
+          "e": 59,
+          "t": 300
+        },
+        {
+          "n": "sculpture-960.webp",
+          "s": 106,
+          "e": 108,
+          "t": 300
+        },
+        {
+          "n": "operations-poster-desktop.webp",
+          "s": 106,
+          "e": 108,
+          "t": 300
+        },
+        {
+          "n": "ibm-plex-mono-latin-400-normal-B6RhGwqP.woff",
+          "s": 373,
+          "e": 426,
+          "t": 300
+        },
+        {
+          "n": "archivo-latin-wght-normal-E0tuGl4L.woff2",
+          "s": 374,
+          "e": 426,
+          "t": 300
+        },
+        {
+          "n": "OperationsModel-hWnJpGrR.js",
+          "s": 460,
+          "e": 462,
+          "t": 300
+        },
+        {
+          "n": "sculptureScene-DRn4V8wR.js",
+          "s": 730,
+          "e": 733,
+          "t": 300
+        },
+        {
+          "n": "three.module-e1T0C05J.js",
+          "s": 731,
+          "e": 735,
+          "t": 300
+        }
+      ],
+      "posterFile": "artifacts/w13-2/perf/poster-desktop-warm.png",
+      "posterPainted": true
+    },
+    {
+      "name": "desktop-contention",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "warm": false,
+      "contend": true,
+      "httpStatus": 200,
+      "wallMs": 5472,
+      "fcp": 440,
+      "lcpEntries": [
+        {
+          "t": 440,
+          "size": 1512,
+          "el": "A",
+          "cls": "lp-nav__cta"
+        },
+        {
+          "t": 4576,
+          "size": 307520,
+          "el": "IMG",
+          "cls": "sp-fallback"
+        }
+      ],
+      "sceneReadyAt": 1549,
+      "longTasks": {
+        "count": 3,
+        "totalMs": 4805
+      },
+      "cls": 0.0056,
+      "poster": {
+        "complete": true,
+        "naturalWidth": 662,
+        "src": "sculpture-960.webp"
+      },
+      "fontsReady": 5469,
+      "resources": [
+        {
+          "n": "index-CX4RaQ5L.js",
+          "s": 10,
+          "e": 30,
+          "t": 75984
+        },
+        {
+          "n": "instrument-sans-latin-wght-normal-BbzFLZTg.w",
+          "s": 10,
+          "e": 20,
+          "t": 30392
+        },
+        {
+          "n": "newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "s": 10,
+          "e": 25,
+          "t": 147172
+        },
+        {
+          "n": "newsreader-latin-opsz-normal-s-izfB6B.woff2",
+          "s": 10,
+          "e": 26,
+          "t": 132300
+        },
+        {
+          "n": "w10-BLMf3AGG.js",
+          "s": 46,
+          "e": 58,
+          "t": 31458
+        },
+        {
+          "n": "gsap-D2XJzyy9.js",
+          "s": 46,
+          "e": 61,
+          "t": 27702
+        },
+        {
+          "n": "ScrollTrigger-DPp4LJO4.js",
+          "s": 47,
+          "e": 59,
+          "t": 17791
+        },
+        {
+          "n": "productMedia-2L_ftR1m.js",
+          "s": 47,
+          "e": 60,
+          "t": 4108
+        },
+        {
+          "n": "w10-LUxpE6BK.css",
+          "s": 47,
+          "e": 62,
+          "t": 12841
+        },
+        {
+          "n": "sculpture-960.webp",
+          "s": 97,
+          "e": 99,
+          "t": 27410
+        },
+        {
+          "n": "operations-poster-desktop.webp",
+          "s": 98,
+          "e": 100,
+          "t": 22974
+        },
+        {
+          "n": "ibm-plex-mono-latin-400-normal-B6RhGwqP.woff",
+          "s": 363,
+          "e": 392,
+          "t": 14948
+        },
+        {
+          "n": "archivo-latin-wght-normal-E0tuGl4L.woff2",
+          "s": 363,
+          "e": 392,
+          "t": 35228
+        },
+        {
+          "n": "OperationsModel-hWnJpGrR.js",
+          "s": 406,
+          "e": 408,
+          "t": 2013
+        },
+        {
+          "n": "sculptureScene-DRn4V8wR.js",
+          "s": 453,
+          "e": 459,
+          "t": 4165
+        },
+        {
+          "n": "three.module-e1T0C05J.js",
+          "s": 453,
+          "e": 480,
+          "t": 174989
+        }
+      ],
+      "posterFile": "artifacts/w13-2/perf/poster-desktop-contention.png",
+      "posterPainted": true
+    },
+    {
+      "name": "mobile-cold",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "warm": false,
+      "contend": false,
+      "httpStatus": 200,
+      "wallMs": 4744,
+      "fcp": 404,
+      "lcpEntries": [
+        {
+          "t": 3780,
+          "size": 78851,
+          "el": "IMG",
+          "cls": "sp-fallback"
+        }
+      ],
+      "sceneReadyAt": 1239,
+      "longTasks": {
+        "count": 7,
+        "totalMs": 4205
+      },
+      "cls": 0,
+      "poster": {
+        "complete": true,
+        "naturalWidth": 358,
+        "src": "sculpture-640.webp"
+      },
+      "fontsReady": 4741,
+      "resources": [
+        {
+          "n": "index-CX4RaQ5L.js",
+          "s": 14,
+          "e": 31,
+          "t": 75984
+        },
+        {
+          "n": "instrument-sans-latin-wght-normal-BbzFLZTg.w",
+          "s": 15,
+          "e": 22,
+          "t": 30392
+        },
+        {
+          "n": "newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "s": 15,
+          "e": 26,
+          "t": 147172
+        },
+        {
+          "n": "newsreader-latin-opsz-normal-s-izfB6B.woff2",
+          "s": 15,
+          "e": 27,
+          "t": 132300
+        },
+        {
+          "n": "w10-BLMf3AGG.js",
+          "s": 45,
+          "e": 54,
+          "t": 31458
+        },
+        {
+          "n": "gsap-D2XJzyy9.js",
+          "s": 45,
+          "e": 54,
+          "t": 27702
+        },
+        {
+          "n": "ScrollTrigger-DPp4LJO4.js",
+          "s": 45,
+          "e": 53,
+          "t": 17791
+        },
+        {
+          "n": "productMedia-2L_ftR1m.js",
+          "s": 46,
+          "e": 53,
+          "t": 4108
+        },
+        {
+          "n": "w10-LUxpE6BK.css",
+          "s": 46,
+          "e": 56,
+          "t": 12841
+        },
+        {
+          "n": "sculpture-640.webp",
+          "s": 92,
+          "e": 95,
+          "t": 16172
+        },
+        {
+          "n": "operations-poster-phone.webp",
+          "s": 92,
+          "e": 95,
+          "t": 11706
+        },
+        {
+          "n": "ibm-plex-mono-latin-500-normal-DCk7SIos.woff",
+          "s": 363,
+          "e": 389,
+          "t": 15204
+        },
+        {
+          "n": "ibm-plex-mono-latin-400-normal-B6RhGwqP.woff",
+          "s": 363,
+          "e": 389,
+          "t": 14948
+        },
+        {
+          "n": "archivo-latin-wght-normal-E0tuGl4L.woff2",
+          "s": 364,
+          "e": 389,
+          "t": 35228
+        },
+        {
+          "n": "sculptureScene-DRn4V8wR.js",
+          "s": 414,
+          "e": 418,
+          "t": 4165
+        },
+        {
+          "n": "three.module-e1T0C05J.js",
+          "s": 414,
+          "e": 436,
+          "t": 174989
+        }
+      ],
+      "posterFile": "artifacts/w13-2/perf/poster-mobile-cold.png",
+      "posterPainted": true
+    }
+  ]
+}

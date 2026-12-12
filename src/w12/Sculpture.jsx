@@ -25,12 +25,16 @@ export default function Sculpture({ reducedMotion }) {
     // during startup, competing with the webfonts for bandwidth in the exact
     // window the LCP headline paints. The poster is already on screen (the swap
     // is pixel-matched), so the import starts only after the first paint.
-    // W13.1: the first version waited for full browser idle, which under load
-    // starves until its 1.2 s timeout — and the canvas swap re-attributes LCP
-    // to that moment (measured: 1.1-1.3 s). A double-rAF after paint is the
-    // deterministic equivalent: fonts are preloaded and long done by then, so
-    // nothing critical competes, and the swap lands predictably (400 ms timer
-    // covers rAF starvation).
+    // W13.2: the controlled investigation (artifacts/w13-2/perf/) proved the
+    // poster-first contract was still fragile: the scene's init long tasks
+    // (4.6 s under software rendering) could starve the poster's OWN paint —
+    // the image fetched at ~100 ms but painted at ~4.4 s behind the blocked
+    // main thread. The import is therefore sequenced after the poster image is
+    // decoded AND painted (img.decode() + double-rAF), so the visitor always
+    // sees the poster before the heavy work begins. On fast hardware this
+    // sequencing costs nothing; on weak hardware it is the difference between
+    // an immediate poster and a blank stage. A 900 ms ceiling keeps the scene
+    // starting even if decode hangs.
     const start = () => {
       if (started) return;
       started = true;
@@ -43,20 +47,27 @@ export default function Sculpture({ reducedMotion }) {
         })
         .catch(() => {});
     };
-    let started = false;
-    let timerId = window.setTimeout(start, 400);
-    let raf2 = 0;
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => {
-        window.clearTimeout(timerId);
-        start();
+    const afterPosterPainted = () => {
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(start);
       });
-    });
+      cancelers.push(() => cancelAnimationFrame(raf1), () => cancelAnimationFrame(raf2));
+    };
+    let started = false;
+    const cancelers = [];
+    const poster = node.querySelector('img');
+    let timerId = window.setTimeout(start, 900);
+    cancelers.push(() => window.clearTimeout(timerId));
+    if (poster) {
+      const decoded = poster.decode ? poster.decode().catch(() => {}) : Promise.resolve();
+      decoded.then(afterPosterPainted);
+    } else {
+      afterPosterPainted();
+    }
     return () => {
       disposed = true;
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
-      window.clearTimeout(timerId);
+      cancelers.forEach((fn) => fn());
       cleanup();
     };
   }, [reducedMotion]);

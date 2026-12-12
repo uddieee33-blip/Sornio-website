@@ -17,10 +17,11 @@ import chromium, { inflate } from '@sparticuz/chromium';
 import { mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const OUT = 'artifacts/w13/inspection';
+const OUT = process.env.OUT_DIR ?? 'artifacts/w13/inspection';
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4173';
-const WIDTHS = [320, 375, 390, 430, 768, 820, 1024, 1440, 1920];
-const HEIGHTS = { 320: 640, 375: 720, 390: 844, 430: 860, 768: 900, 820: 1180, 1024: 800, 1440: 900, 1920: 1000 };
+const QUERY = process.env.QUERY ?? '';
+const WIDTHS = [320, 360, 375, 390, 430, 768, 820, 1024, 1440, 1920];
+const HEIGHTS = { 320: 640, 360: 640, 375: 720, 390: 844, 430: 860, 768: 900, 820: 1180, 1024: 800, 1440: 900, 1920: 1000 };
 const FRACS = [0, 0.35, 0.7, 1];
 
 mkdirSync(OUT, { recursive: true });
@@ -55,7 +56,7 @@ for (const width of WIDTHS) {
     if (m.type() === 'error') errors.push(m.text());
   });
 
-  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.goto(BASE + '/' + QUERY, { waitUntil: 'load' });
   await page.waitForTimeout(900);
   for (const frac of FRACS) {
     await page.evaluate((f) => {

@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  SYMBOL_PATH,
-  WORDMARK_PATH,
-  LOCKUP_VIEWBOX,
-  LOCKUP_SYMBOL_TRANSFORM,
-  LOCKUP_WORDMARK_TRANSFORM,
-} from '../w12/identity';
+import { IDENTITY } from '../brand/identity';
+
+const {
+  symbolPath: SYMBOL_PATH,
+  symbolViewBox: SYMBOL_VIEWBOX,
+  wordmarkPath: WORDMARK_PATH,
+  lockupViewBox: LOCKUP_VIEWBOX,
+  lockupSymbolTransform: LOCKUP_SYMBOL_TRANSFORM,
+  lockupWordmarkTransform: LOCKUP_WORDMARK_TRANSFORM,
+} = IDENTITY;
 
 /**
  * The Sornio symbol: the folded-plane S from `public/brand/w12-3/`.
@@ -24,7 +27,7 @@ export function SornioMark({ size = 21, className = '' }) {
       className={className}
       width={size}
       height={size}
-      viewBox="2.55 4 42.9 40"
+      viewBox={SYMBOL_VIEWBOX}
       fill="none"
       aria-hidden="true"
       focusable="false"

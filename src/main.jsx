@@ -1,5 +1,21 @@
 import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
+import { IDENTITY, applyFavicon } from './brand/identity';
+
+/**
+ * W13.2 · reversible identity preview. The active identity is resolved once
+ * from `?identity=` (production default: control). With the control profile
+ * these calls are no-ops. A preview profile additionally opts the document out
+ * of indexing and is marked on <html data-identity-preview> for verification.
+ */
+applyFavicon();
+if (IDENTITY.id !== 'control') {
+  const meta = document.createElement('meta');
+  meta.name = 'robots';
+  meta.content = 'noindex, nofollow';
+  document.head.appendChild(meta);
+  document.documentElement.dataset.identityPreview = IDENTITY.id;
+}
 
 /**
  * Route dispatcher:
