@@ -38,12 +38,17 @@ const REST_ROTATION = -0.4;
  *           edge catching the rim while the rest falls to graphite.
  *   release the object recedes and cools as the narrative hands over to the
  *           wider brand story — never a duplicate of the crown.
+ *
+ * W13 adds the colour-temperature arc: the key light is no longer a fixed warm
+ * white swinging in space — it breathes from warm gallery light (crown) through
+ * neutral daylight (turn) into an intimate amber (close) and back to a cooler
+ * calm (release). Only `keyR/G/B` move; no new light, no new system.
  */
 const SHOTS = [
-  { at: 0.0, azim: 0.34, elev: 0.1, dist: 14.4, lookY: 0.06, spin: 0, roll: 0, exposure: 1.16, keyX: -5, keyY: 7, keyZ: 4.5, keyI: 1.55, rimI: 1.1, envI: 1.0 },
-  { at: 0.36, azim: -0.66, elev: 0.2, dist: 15.6, lookY: 0.02, spin: 0.62, roll: -0.025, exposure: 1.2, keyX: 3.5, keyY: 7.5, keyZ: 5.5, keyI: 1.8, rimI: 1.4, envI: 1.06 },
-  { at: 0.62, azim: -0.3, elev: 0.03, dist: 8.8, lookY: -0.5, spin: 1.0, roll: 0.02, exposure: 1.12, keyX: 4.5, keyY: 6, keyZ: 5.5, keyI: 1.45, rimI: 1.75, envI: 1.0 },
-  { at: 1.0, azim: -0.22, elev: 0.12, dist: 13.9, lookY: 0.08, spin: 1.55, roll: 0, exposure: 1.24, keyX: -3.5, keyY: 7.5, keyZ: 5, keyI: 1.5, rimI: 1.2, envI: 1.02 },
+  { at: 0.0, azim: 0.34, elev: 0.1, dist: 14.4, lookY: 0.06, spin: 0, roll: 0, exposure: 1.16, keyX: -5, keyY: 7, keyZ: 4.5, keyI: 1.55, keyR: 1.0, keyG: 0.953, keyB: 0.886, rimI: 1.1, envI: 1.0 },
+  { at: 0.36, azim: -0.66, elev: 0.2, dist: 15.6, lookY: 0.02, spin: 0.62, roll: -0.025, exposure: 1.2, keyX: 3.5, keyY: 7.5, keyZ: 5.5, keyI: 1.8, keyR: 1.0, keyG: 0.985, keyB: 0.957, rimI: 1.4, envI: 1.06 },
+  { at: 0.62, azim: -0.3, elev: 0.03, dist: 8.8, lookY: -0.5, spin: 1.0, roll: 0.02, exposure: 1.12, keyX: 4.5, keyY: 6, keyZ: 5.5, keyI: 1.45, keyR: 1.0, keyG: 0.918, keyB: 0.792, rimI: 1.75, envI: 1.0 },
+  { at: 1.0, azim: -0.22, elev: 0.12, dist: 13.9, lookY: 0.08, spin: 1.55, roll: 0, exposure: 1.24, keyX: -3.5, keyY: 7.5, keyZ: 5, keyI: 1.5, keyR: 0.937, keyG: 0.961, keyB: 1.0, rimI: 1.2, envI: 1.02 },
 ];
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
@@ -443,6 +448,7 @@ export function mountSculpture(
     renderer.toneMappingExposure = s.exposure;
     key.position.set(s.keyX, s.keyY, s.keyZ);
     key.intensity = s.keyI;
+    key.color.setRGB(s.keyR, s.keyG, s.keyB);
     rim.intensity = s.rimI;
     scene.environmentIntensity = s.envI;
   };

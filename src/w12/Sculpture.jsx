@@ -21,16 +21,32 @@ export default function Sculpture({ reducedMotion }) {
     const node = host.current;
     let disposed = false;
     let cleanup = () => {};
-    import('./sculptureScene')
-      .then(({ mountSculpture }) => {
-        if (!disposed && node) {
-          cleanup = mountSculpture(node, { reducedMotion });
-          window.dispatchEvent(new CustomEvent('sornio:sculpture-ready'));
-        }
-      })
-      .catch(() => {});
+    // W13: the scene module (three.module, ~175 kB gzip) used to start fetching
+    // during startup, competing with the webfonts for bandwidth in the exact
+    // window the LCP headline paints. The poster is already on screen (the swap
+    // is pixel-matched), so the import is deferred to browser idle — the scene
+    // is typically ready a few hundred ms later, invisible to the visitor, and
+    // the timeout guarantees it starts even when the main thread stays busy.
+    const start = () =>
+      import('./sculptureScene')
+        .then(({ mountSculpture }) => {
+          if (!disposed && node) {
+            cleanup = mountSculpture(node, { reducedMotion });
+            window.dispatchEvent(new CustomEvent('sornio:sculpture-ready'));
+          }
+        })
+        .catch(() => {});
+    let idleId = 0;
+    let timerId = 0;
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(start, { timeout: 1200 });
+    } else {
+      timerId = window.setTimeout(start, 250);
+    }
     return () => {
       disposed = true;
+      if (idleId) window.cancelIdleCallback(idleId);
+      if (timerId) window.clearTimeout(timerId);
       cleanup();
     };
   }, [reducedMotion]);

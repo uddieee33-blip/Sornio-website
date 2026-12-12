@@ -320,7 +320,6 @@ export function SiteHeader({ currentPath, onNavigate }) {
           <div className="lp-drawer__secondary">
             <AppLink href="/privacy" onNavigate={onNavigate} onClick={closeMenu}>Privacy</AppLink>
             <AppLink href="/terms" onNavigate={onNavigate} onClick={closeMenu}>Terms</AppLink>
-            <a href="/w09" onClick={closeMenu}>W09 archive</a>
           </div>
         </div>
       </div>
@@ -370,7 +369,6 @@ export function SiteFooter({ onNavigate }) {
           <h2>Company</h2>
           <AppLink href="/about" onNavigate={onNavigate}>About Sornio</AppLink>
           <AppLink href="/support" onNavigate={onNavigate}>Support</AppLink>
-          <a href="/w09">W09 explorations</a>
         </nav>
 
         <nav className="lp-footer__col" aria-label="Legal pages">

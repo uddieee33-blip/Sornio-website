@@ -31,6 +31,18 @@ const W09Shell = lazy(() =>
   })),
 );
 
+// W13 archive separation (reversible — see docs/reviews/W13-ARCHIVE-SEPARATION.md).
+// The historical concept routes are verbatim exhibits that carry retired brand
+// language; they stay fully available at their URLs, but production navigation
+// no longer links them and search engines are asked not to index them. One
+// list decides; removing this block restores the pre-W13 behaviour exactly.
+if (w09Match || w12Match || studyMatch) {
+  const meta = document.createElement('meta');
+  meta.name = 'robots';
+  meta.content = 'noindex, nofollow';
+  document.head.appendChild(meta);
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Suspense
