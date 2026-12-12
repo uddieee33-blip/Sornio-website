@@ -1,0 +1,23 @@
+{
+  "pass": "W13.2",
+  "note": "provisional working direction \u2014 not permanent approval",
+  "delta": {
+    "F2": "tip cut 7.0->6.4, tip y 4.8->3.9, foot 10.2/15.2->9.2/15.8, bulge 42.2->41.6",
+    "wordmark": "r-arm terminal cut at 45deg; rn 1.2->1.35"
+  },
+  "candidates": [
+    {
+      "dir": "F2-original",
+      "label": "F2 Blade original (W13.1 control)"
+    },
+    {
+      "dir": "F2-refined",
+      "label": "F2 Blade refined (W13.2 working direction)"
+    },
+    {
+      "dir": "wordmark",
+      "label": "refined wordmark"
+    }
+  ],
+  "generatedModule": "src/brand/identityF2.generated.js"
+}

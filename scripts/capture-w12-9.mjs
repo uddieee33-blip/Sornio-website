@@ -20,7 +20,10 @@ import chromium, { inflate } from '@sparticuz/chromium';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const OUT = 'artifacts/w12-9';
+// W12.9 final pass: OUT is overridable so the frozen pre-refinement review set
+// (artifacts/w12-9) can be kept as the "before" record while the "after" set is
+// written beside it.
+const OUT = process.env.OUT ?? 'artifacts/w12-9';
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4173';
 
 const ROUTES = [
@@ -71,11 +74,96 @@ for (const device of DEVICES) {
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     }));
     const file = `${OUT}/${name}-${device.id}.png`;
-    await page.screenshot({ path: file, fullPage: true });
-    cells.push({ route, device: device.id, ...metrics, errors: [...errors], file });
+    const capture = await captureVerified(page, device, file);
+    cells.push({ route, device: device.id, ...metrics, errors: [...errors], file, ...capture });
     errors.length = 0;
   }
   await context.close();
+}
+
+/**
+ * Capture a full-page image and verify it actually painted.
+ *
+ * `fullPage: true` silently returns a mostly-uniform image for very tall pages
+ * under software rendering (the review package's Reliability cells were blank
+ * because of this). So every capture is verified by row statistics, and a
+ * failing capture is redone as header-aware viewport slices stitched with
+ * ImageMagick, which rasterises one viewport at a time and cannot lose the
+ * middle of a long page.
+ */
+async function captureVerified(page, device, file) {
+  let mode = 'fullPage';
+  let painted = false;
+  try {
+    await page.screenshot({ path: file, fullPage: true });
+    painted = await captureLooksPainted(file);
+  } catch {
+    painted = false;
+  }
+  if (!painted) {
+    await sliceCapture(page, device, file);
+    mode = 'sliced';
+  }
+  return { captureMode: mode, captureVerified: await captureLooksPainted(file).catch(() => false) };
+}
+
+/** A painted capture keeps under ~92% background rows; a failed one is ~100%. */
+async function captureLooksPainted(file) {
+  let h = 0;
+  try {
+    h = Number(execFileSync('identify', ['-format', '%h', file], { maxBuffer: 1 << 20 }));
+  } catch {
+    return false;
+  }
+  const raw = execFileSync('convert', [file, '-resize', `1x${h}!`, '-colorspace', 'Gray', '-depth', '8', 'gray:-'], { maxBuffer: 1 << 28 });
+  if (!raw.length) return false;
+  let bg = 0;
+  for (const v of raw) if (v >= 8 && v <= 30) bg += 1;
+  return bg / raw.length < 0.92;
+}
+
+async function sliceCapture(page, device, file) {
+  const vh = device.height;
+  const { total } = await page.evaluate(() => ({ total: document.documentElement.scrollHeight }));
+  const n = Math.max(1, Math.ceil(total / vh));
+  const parts = [];
+  for (let i = 0; i < n; i += 1) {
+    const y = i === n - 1 ? Math.max(0, total - vh) : i * vh;
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+    await page.waitForTimeout(220);
+    // The sticky header belongs to the top slice only; after that it is hidden
+    // so each slice shows the page content the bar would otherwise cover.
+    if (i === 1) await page.addStyleTag({ content: '.lp-header{visibility:hidden !important}' });
+    const part = `${file}.slice-${String(i).padStart(2, '0')}.png`;
+    await page.screenshot({ path: part });
+    parts.push({ part, y, last: i === n - 1 });
+  }
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  const scale = device.scale;
+  const pw = device.width * scale;
+  const ph = device.height * scale;
+  // ImageMagick's policy caps any image at 16KP; a phone-scale stitch of a very
+  // tall page would exceed it, so extreme cells are stitched at CSS pixels.
+  const shrink = total * scale > 16000 ? 1 / scale : 1;
+  const args = [];
+  parts.forEach(({ part, y, last }, i) => {
+    // Parentheses isolate each slice's crop: ImageMagick would otherwise apply
+    // every operator to all images read so far.
+    const cropTop = last ? Math.max(0, (i * vh - y) * scale) : 0;
+    const cropHeight = ph - cropTop;
+    args.push('(', part, '-crop', `${pw}x${cropHeight}+0+${cropTop}`, '+repage');
+    if (shrink < 1) args.push('-resize', `${Math.round(pw * shrink)}x${Math.round(cropHeight * shrink)}!`);
+    args.push(')');
+  });
+  args.push('-append', file);
+  execFileSync('convert', args, { maxBuffer: 1 << 28 });
+  for (const { part } of parts) execFileSync('rm', ['-f', part]);
+  // Remove the injected style so later routes render normally.
+  await page.evaluate(() => {
+    document.querySelectorAll('style').forEach((s) => {
+      if (s.textContent.includes('.lp-header{visibility:hidden')) s.remove();
+    });
+  });
 }
 
 /**

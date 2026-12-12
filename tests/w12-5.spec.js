@@ -46,9 +46,10 @@ test.describe('W12.5 editorial system', () => {
     // (see docs/reviews/W12-6-REDUCTION.md). The contract is unchanged in
     // meaning — the flagship's display headings are the serif — so it follows
     // the sections rather than the old class name. Three headings are checked
-    // because the reduction left three display moments on the page and each is
-    // styled by a different rule.
-    for (const selector of ['.w11-connected h2', '#w11-experience-title', '#w11-finale-title']) {
+    // because the page has three display moments and each is styled by a
+    // different rule. W12.9 moved the capture chapter to /product (brand rules),
+    // so the middle heading is the scope ledger's.
+    for (const selector of ['.w11-connected h2', '#w11-scope-title', '#w11-finale-title']) {
       expect(await families(page, selector), selector).toMatch(/^["']?Newsreader/i);
     }
     const kicker = await families(page, '.w11-kicker');
@@ -491,10 +492,12 @@ test.describe('W12.5 accessibility', () => {
     });
     expect(ratio(parse(scope.color), parse(scope.bg)), 'scope ledger numerals').toBeGreaterThanOrEqual(4.5);
 
-    // The capture plate's title bar, including any opacity on its ancestors:
+    // The hero sculpture's caption, including any opacity on its ancestors:
     // opacity is part of the rendered colour, so it has to be part of the sum.
-    const plate = await page.evaluate(() => {
-      const el = document.querySelector('.w11-plate__title');
+    // (W12.9: the capture plate this probe used to read moved to /product
+    // with the rest of the homepage's application screenshots.)
+    const caption = await page.evaluate(() => {
+      const el = document.querySelector('.w11-hero__caption span');
       let opacity = 1;
       for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
         opacity *= Number(getComputedStyle(n).opacity);
@@ -502,12 +505,12 @@ test.describe('W12.5 accessibility', () => {
       return {
         color: getComputedStyle(el).color,
         opacity: Number(opacity.toFixed(3)),
-        bg: getComputedStyle(document.querySelector('.w11-plate__bar')).backgroundColor,
+        bg: getComputedStyle(document.querySelector('.w11-hero')).backgroundColor,
       };
     });
-    expect(plate.opacity, 'the plate is not dimmed while it waits below the fold').toBe(1);
-    const blended = parse(plate.color).map((c, i) => c * plate.opacity + parse(plate.bg)[i] * (1 - plate.opacity));
-    expect(ratio(blended, parse(plate.bg)), 'plate title bar').toBeGreaterThanOrEqual(4.5);
+    expect(caption.opacity, 'the hero caption is not dimmed by staging').toBe(1);
+    const blended = parse(caption.color).map((c, i) => c * caption.opacity + parse(caption.bg)[i] * (1 - caption.opacity));
+    expect(ratio(blended, parse(caption.bg)), 'hero sculpture caption').toBeGreaterThanOrEqual(4.5);
   });
 
   test('every route holds AA contrast after a full scroll, not just above the fold', async ({ page }) => {

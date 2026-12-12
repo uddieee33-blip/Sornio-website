@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const ROUTES = [
-  { path: '/', titlePart: 'Powering possibilities', h1: /Powering\s*possibilities\./i },
+  { path: '/', titlePart: 'Business operating system in development', h1: /The details[\s\S]*are never small\./i },
   { path: '/product', titlePart: 'Product', h1: /Eight work areas/i },
   { path: '/reliability', titlePart: 'Reliability', h1: /Plain facts about what works/i },
   { path: '/about', titlePart: 'About Sornio', h1: /Software that respects/i },
@@ -55,11 +55,17 @@ test.describe('W11 flagship and preserved product routes', () => {
     const errors = attachErrorCollector(page);
     await skipRedundantSoftwareWebGL(page);
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.locator('h1')).toContainText('Powering');
-    await expect(page.locator('h1')).toContainText('possibilities.');
-    await expect(page.getByRole('heading', { level: 2, name: /Powering\s*possibilities\./i })).toBeVisible();
+    // W12.9 brand rules: the retired brand line is gone from the live site, the
+    // closing statement is a full sentence that stands nowhere else, and the
+    // homepage carries no application screenshots — product evidence lives on
+    // /product. These assertions are the rules, enforced.
+    await expect(page.locator('h1')).toContainText('The details');
+    await expect(page.locator('h1')).toContainText('are never small.');
+    await expect(page.getByRole('heading', { level: 2, name: /For the ambition\s*behind every business\./i })).toBeVisible();
     await expect(page.locator('body')).not.toContainText(/Set the\s*standard\./i);
     await expect(page.locator('body')).not.toContainText(/Small business,\s*big numbers\./i);
+    await expect(page.locator('body')).not.toContainText(/Powering\s*possibilities\./i);
+    await expect(page.locator('img[src*="/product/captures/"]')).toHaveCount(0);
     await expect(page.locator('.w11-availability')).toBeVisible();
     await expect(page.getByText(/synthetic test data/).first()).toBeVisible();
     expect(await page.locator('h1').evaluate(el => Number(getComputedStyle(el).opacity))).toBe(1);
@@ -89,6 +95,12 @@ test.describe('W11 flagship and preserved product routes', () => {
     await expect(poster).toBeVisible();
     expect(await poster.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
     await expect(page.getByRole('heading', { name: /Many moving parts/ })).toBeVisible();
+    // W12.9: the hero's brand sculpture has the same contract — with no WebGL
+    // the opening shows the rendered poster, not an empty stage.
+    const heroPoster = page.locator('.w11-hero__stage .sp-fallback');
+    await expect(heroPoster).toBeVisible();
+    expect(await heroPoster.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+    await expect(page.locator('.w11-hero__stage canvas')).toHaveCount(0);
   });
 
   test('W11 reduced motion preserves essential content and disables WebGL', async ({ page }) => {
@@ -101,6 +113,12 @@ test.describe('W11 flagship and preserved product routes', () => {
     await expect(page.getByTestId('operations-model')).toHaveCount(0);
     await expect(page.getByText('Every sale has a story.')).toBeVisible();
     expect(await page.evaluate(() => window.__sornioMotion?.choreography)).toBe('static');
+    // W12.9: reduced motion never downloads the hero sculpture's scene either —
+    // the poster is the complete opening experience.
+    await expect(page.locator('.w11-hero__stage canvas')).toHaveCount(0);
+    const heroPoster = page.locator('.w11-hero__stage .sp-fallback');
+    await expect(heroPoster).toBeVisible();
+    expect(await heroPoster.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
   });
 
   test('Experience C — genuine R27 desktop captures switch tabs, zoom, and open keyboard lightbox', async ({ page }) => {

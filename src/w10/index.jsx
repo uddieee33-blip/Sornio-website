@@ -24,7 +24,9 @@ const normalizePath = (raw) => {
 };
 
 const ROUTE_TITLES = {
-  '/': 'Sornio · Powering possibilities.',
+  // W12.9: no public tagline (brand rules). The title states what is being
+  // built; the retired lines are in docs/reviews, not in metadata.
+  '/': 'Sornio · Business operating system in development',
   '/product': 'Product · Sornio',
   '/reliability': 'Reliability & Verification · Sornio',
   '/about': 'About Sornio · Sornio',

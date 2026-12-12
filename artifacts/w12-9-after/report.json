@@ -1,0 +1,337 @@
+{
+  "pass": "W12.9",
+  "commit": "54d34a74c0715fe19434fe932d89266c242b3f8e",
+  "baseURL": "http://127.0.0.1:4173",
+  "browser": "Chromium headless shell (SwiftShader)",
+  "devices": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    },
+    {
+      "id": "tablet",
+      "width": 820,
+      "height": 1180,
+      "scale": 1
+    },
+    {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "scale": 2
+    }
+  ],
+  "cells": [
+    {
+      "route": "/",
+      "device": "desktop",
+      "height": 5954,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/home-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/product",
+      "device": "desktop",
+      "height": 3313,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/product-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/reliability",
+      "device": "desktop",
+      "height": 7828,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/reliability-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/about",
+      "device": "desktop",
+      "height": 2370,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/about-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/support",
+      "device": "desktop",
+      "height": 1704,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/support-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/whats-new",
+      "device": "desktop",
+      "height": 2533,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/whats-new-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/downloads",
+      "device": "desktop",
+      "height": 1539,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/downloads-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/privacy",
+      "device": "desktop",
+      "height": 1867,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/privacy-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/terms",
+      "device": "desktop",
+      "height": 1856,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/terms-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/identity",
+      "device": "desktop",
+      "height": 4064,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/identity-desktop.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/",
+      "device": "tablet",
+      "height": 6124,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/home-tablet.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/product",
+      "device": "tablet",
+      "height": 3200,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/product-tablet.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/reliability",
+      "device": "tablet",
+      "height": 7967,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/reliability-tablet.png",
+      "captureMode": "sliced",
+      "captureVerified": true
+    },
+    {
+      "route": "/about",
+      "device": "tablet",
+      "height": 2523,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/about-tablet.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/support",
+      "device": "tablet",
+      "height": 1951,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/support-tablet.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/whats-new",
+      "device": "tablet",
+      "height": 2500,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/whats-new-tablet.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/downloads",
+      "device": "tablet",
+      "height": 1604,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/downloads-tablet.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/privacy",
+      "device": "tablet",
+      "height": 1825,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/privacy-tablet.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/terms",
+      "device": "tablet",
+      "height": 1766,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/terms-tablet.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/identity",
+      "device": "tablet",
+      "height": 5299,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/identity-tablet.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/",
+      "device": "phone",
+      "height": 7084,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/home-phone.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/product",
+      "device": "phone",
+      "height": 4294,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/product-phone.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/reliability",
+      "device": "phone",
+      "height": 10565,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/reliability-phone.png",
+      "captureMode": "sliced",
+      "captureVerified": true
+    },
+    {
+      "route": "/about",
+      "device": "phone",
+      "height": 3420,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/about-phone.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/support",
+      "device": "phone",
+      "height": 2489,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/support-phone.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/whats-new",
+      "device": "phone",
+      "height": 3774,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/whats-new-phone.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/downloads",
+      "device": "phone",
+      "height": 2615,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/downloads-phone.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/privacy",
+      "device": "phone",
+      "height": 2536,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/privacy-phone.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/terms",
+      "device": "phone",
+      "height": 2470,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/terms-phone.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    },
+    {
+      "route": "/identity",
+      "device": "phone",
+      "height": 6257,
+      "overflow": 0,
+      "errors": [],
+      "file": "artifacts/w12-9b/identity-phone.png",
+      "captureMode": "fullPage",
+      "captureVerified": true
+    }
+  ],
+  "walkthrough": {
+    "frames": 24,
+    "file": "artifacts/w12-9b/walkthrough-strip.jpg"
+  },
+  "limitations": [
+    "Software rendering; no GPU.",
+    "No physical device.",
+    "Single engine for the captures (cross-browser contracts run separately in CI)."
+  ]
+}

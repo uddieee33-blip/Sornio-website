@@ -1,0 +1,445 @@
+{
+  "pass": "W13",
+  "commit": "c33ae80a3df9c7e1566d8b061460957ca27ed1e5",
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    430,
+    768,
+    820,
+    1024,
+    1440,
+    1920
+  ],
+  "fracs": [
+    0,
+    0.35,
+    0.7,
+    1
+  ],
+  "cells": [
+    {
+      "surface": "home",
+      "width": 320,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-320-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 320,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-320-f0_35.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 320,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-320-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 320,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-320-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 320,
+      "file": "artifacts/w13-2/captures/control/footer-320.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 360,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-360-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 360,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-360-f0_35.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 360,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-360-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 360,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-360-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 360,
+      "file": "artifacts/w13-2/captures/control/footer-360.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 375,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-375-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 375,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-375-f0_35.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 375,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-375-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 375,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-375-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 375,
+      "file": "artifacts/w13-2/captures/control/footer-375.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 390,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-390-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 390,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-390-f0_35.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 390,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-390-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 390,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-390-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 390,
+      "file": "artifacts/w13-2/captures/control/footer-390.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 430,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-430-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 430,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-430-f0_35.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 430,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-430-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 430,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-430-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 430,
+      "file": "artifacts/w13-2/captures/control/footer-430.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 768,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-768-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 768,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-768-f0_35.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 768,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-768-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 768,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-768-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 768,
+      "file": "artifacts/w13-2/captures/control/footer-768.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 820,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-820-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 820,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-820-f0_35.png",
+      "painted": false,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 820,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-820-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 820,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-820-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 820,
+      "file": "artifacts/w13-2/captures/control/footer-820.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1024,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-1024-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1024,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-1024-f0_35.png",
+      "painted": false,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1024,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-1024-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1024,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-1024-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 1024,
+      "file": "artifacts/w13-2/captures/control/footer-1024.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1440,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-1440-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1440,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-1440-f0_35.png",
+      "painted": false,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1440,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-1440-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1440,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-1440-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 1440,
+      "file": "artifacts/w13-2/captures/control/footer-1440.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1920,
+      "frac": 0,
+      "file": "artifacts/w13-2/captures/control/home-1920-f0.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1920,
+      "frac": 0.35,
+      "file": "artifacts/w13-2/captures/control/home-1920-f0_35.png",
+      "painted": false,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1920,
+      "frac": 0.7,
+      "file": "artifacts/w13-2/captures/control/home-1920-f0_7.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "home",
+      "width": 1920,
+      "frac": 1,
+      "file": "artifacts/w13-2/captures/control/home-1920-f1.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "footer",
+      "width": 1920,
+      "file": "artifacts/w13-2/captures/control/footer-1920.png",
+      "painted": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "surface": "identity-board",
+      "width": 390,
+      "file": "artifacts/w13-2/captures/control/board-390.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "identity-board",
+      "width": 820,
+      "file": "artifacts/w13-2/captures/control/board-820.png",
+      "painted": true,
+      "errors": []
+    },
+    {
+      "surface": "identity-board",
+      "width": 1440,
+      "file": "artifacts/w13-2/captures/control/board-1440.png",
+      "painted": true,
+      "errors": []
+    }
+  ]
+}

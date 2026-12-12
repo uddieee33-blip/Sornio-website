@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  SYMBOL_PATH,
-  WORDMARK_PATH,
-  LOCKUP_VIEWBOX,
-  LOCKUP_SYMBOL_TRANSFORM,
-  LOCKUP_WORDMARK_TRANSFORM,
-} from '../w12/identity';
+import { IDENTITY } from '../brand/identity';
+
+const {
+  symbolPath: SYMBOL_PATH,
+  symbolViewBox: SYMBOL_VIEWBOX,
+  wordmarkPath: WORDMARK_PATH,
+  lockupViewBox: LOCKUP_VIEWBOX,
+  lockupSymbolTransform: LOCKUP_SYMBOL_TRANSFORM,
+  lockupWordmarkTransform: LOCKUP_WORDMARK_TRANSFORM,
+} = IDENTITY;
 
 /**
  * The Sornio symbol: the folded-plane S from `public/brand/w12-3/`.
@@ -24,7 +27,7 @@ export function SornioMark({ size = 21, className = '' }) {
       className={className}
       width={size}
       height={size}
-      viewBox="2.55 4 42.9 40"
+      viewBox={SYMBOL_VIEWBOX}
       fill="none"
       aria-hidden="true"
       focusable="false"
@@ -320,7 +323,6 @@ export function SiteHeader({ currentPath, onNavigate }) {
           <div className="lp-drawer__secondary">
             <AppLink href="/privacy" onNavigate={onNavigate} onClick={closeMenu}>Privacy</AppLink>
             <AppLink href="/terms" onNavigate={onNavigate} onClick={closeMenu}>Terms</AppLink>
-            <a href="/w09" onClick={closeMenu}>W09 archive</a>
           </div>
         </div>
       </div>
@@ -345,8 +347,10 @@ export function SiteFooter({ onNavigate }) {
                 and the wordmark are shown at their real relationship. */}
             <SornioLockup height={19} className="lp-brand__lockup" />
           </AppLink>
+          {/* W12.9: the brand has no public tagline (brand rules). This is a
+              plain description of what is being built, not a standing line. */}
           <p className="lp-footer__tag">
-            Powering possibilities. Offline-first desktop retail software for Indian shops, in development.
+            Offline-first desktop retail software for Indian shops, in development.
           </p>
           <p className="lp-footer__mark-note">
             Temporary brand mark shown while final identity artwork awaits approval.
@@ -368,7 +372,6 @@ export function SiteFooter({ onNavigate }) {
           <h2>Company</h2>
           <AppLink href="/about" onNavigate={onNavigate}>About Sornio</AppLink>
           <AppLink href="/support" onNavigate={onNavigate}>Support</AppLink>
-          <a href="/w09">W09 explorations</a>
         </nav>
 
         <nav className="lp-footer__col" aria-label="Legal pages">
@@ -382,7 +385,7 @@ export function SiteFooter({ onNavigate }) {
       <div className="lp-wrap lp-footer__base">
         <span>© 2026 Sornio · Pre-release development preview</span>
         <span className="lp-footer__disclaimer">
-          Desktop captures show running apps/desktop with synthetic test data. Sample bill figures are illustrative.
+          Desktop captures on the product pages show the running application with synthetic test data. Sample bill figures are illustrative.
         </span>
         <a className="lp-footer__top" href="#top" onClick={scrollToTop}>
           Back to top <ArrowIcon size={13} direction="up" />

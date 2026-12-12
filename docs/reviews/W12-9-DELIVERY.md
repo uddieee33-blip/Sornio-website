@@ -3,8 +3,14 @@
 **Status: release candidate. Frozen for founder review. Not merged. Not deployed
 to production. No domain change. The Vercel preview remains auth-protected.**
 
+**Final creative pass applied on top:** the W12.9 refinement pass (hero
+sculptural composition, fold completeness, WebGL-blocked editorial stage, capture
+tooling repair) is recorded in `W12-9-FINAL-REPORT.md`, with pixel-verified
+before/after sets in `artifacts/w12-9-before/` and `artifacts/w12-9-after/`.
+Where this document's numbers disagree with that report, the report is newer.
+
 Branch `arena/5dc5cac9-sornio-website`, on draft PR #9, continuing from the verified
-W12.8 head `a05a453`.
+W12.8 head `a05a453`; the final pass runs on session branch `arena/33896a5f-sornio-website`.
 
 This is the **one** consolidated document for the pass. It replaces the
 per-workstream spread of W12.7 and W12.8; those documents remain as the record of
@@ -168,10 +174,10 @@ worse than none. See §7.
 | Overflow | **0** across 30 review captures (10 routes × 3 device classes) |
 | Console errors | **0** in the same 30 captures |
 | axe | **0 violations** on `/reliability` at 390/768/1440 after the disclosure change; 0 across the existing 27-run sweep |
-| Homepage at 1440 | **8 536 px**, unchanged |
+| Homepage at 1440 | **5 954 px** after the final pass (8 536 px at the freeze; every chapter retained — see `W12-9-FINAL-REPORT.md` §3) |
 | `/reliability` at 390 | **10 544 px** (from 13 834 at the start of W12.8) |
-| LCP / CLS | 416–476 ms / ≤ 0.0283, lab, software rendering |
-| Initial transfer | 13 requests / 686 KB at 1440; 12 / 528 KB at 390 |
+| LCP / CLS | 456–516 ms / ≤ 0.0221, lab, software rendering (re-measured on the final build) |
+| Initial transfer | 15 requests / ≈706 KB at 1440; ≈720 KB at 390 |
 | `three.module` | 170.59 kB gzip, lazy, in no module preload |
 | Product claims | 22 references verified against the application repository |
 
@@ -239,7 +245,11 @@ npm run build && npm run preview -- --port 4173
 
 ### 3.3 Captures
 
-`artifacts/w12-9/` — 30 full-page captures, 10 routes × 3 device classes:
+`artifacts/w12-9/` — 30 full-page captures, 10 routes × 3 device classes (the
+frozen freeze record; its Reliability cells are blank below the header — a
+capture-tooling defect since repaired). **The review surface is
+`artifacts/w12-9-before/` (the same state, re-captured) and
+`artifacts/w12-9-after/` (the final build) — every cell pixel-verified.**
 
 | Device | Viewport |
 | --- | --- |
@@ -309,13 +319,13 @@ Only these. Each is a decision, not a task an agent can close.
 
 | # | Decision | Current state |
 | --- | --- | --- |
-| 4.1 | Is "Powering possibilities." the standing brand line? | Set as the homepage headline and finale; not used as a sign-off |
+| 4.1 | ~~Is "Powering possibilities." the standing brand line?~~ | **Resolved this pass: no public tagline.** Both "Powering possibilities." and "Small business, big numbers." are retired; the headline slot carries the brand statement "The details of a business are never small."; the tagline slot is empty by design (see `W12-9-FINAL-REPORT.md` §7) |
 | 4.2 | Accept, revise or reject the folded-plane S and the constructed wordmark | Shipped site-wide; labelled provisional; defects fixed; no display-size ceiling |
 | 4.3 | Second tone in the folds at large applications | Single tone everywhere |
 | 4.4 | Approve removing the "temporary brand mark" sentence | Present in the footer and on `/about` |
 | 4.5 | `/reliability` still ~10 500 px on a phone — accept, or change what is presented | Compressed twice with nothing hidden; the rest is the evidence copy |
 | 4.6 | Does a failed Firefox/WebKit check block a merge? | Runs and reports; `verify` is the gate |
-| 4.7 | Keep or retire `/w09`, `/w12/b`, `/w12/c`, the W11 studies, `artifacts/w03`–`w11` | Preserved |
+| 4.7 | Keep or retire `/w09`, `/w12/b`, `/w12/c`, the W11 studies, `artifacts/w03`–`w11` | Preserved; the archive routes still carry historical taglines verbatim as exhibits — **founder question: scrub the archives too?** (`W12-9-FINAL-REPORT.md` §11.1) |
 | 4.8 | Support contact details | "Awaiting founder publication"; nothing invented |
 | 4.9 | Merge this branch | Draft PR #9, open |
 

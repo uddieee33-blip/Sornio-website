@@ -81,9 +81,15 @@ for (const profile of profiles) {
   // which has not existed in `src/` since W11 replaced that section — so the
   // script threw a 30 s timeout on every run and the report in
   // artifacts/w05/performance has been stale ever since. The probe is meant to
-  // produce one real Event Timing sample, so it now clicks the first focus-area
-  // control that does exist, and records the selector it used.
-  const probeSelector = '.w11-focus__controls button';
+  // produce one real Event Timing sample, so it clicks a control that exists,
+  // and records the selector it used.
+  // W12.9: the focus-area controls moved to /product with the homepage's
+  // application captures; the transaction flow's step control is the homepage's
+  // real interactive element at every viewport — the narrative step buttons on
+  // desktop, the tab pills on phone/tablet — so the probe clicks the first
+  // visible one rather than the first in the DOM (the pills are display:none on
+  // desktop, the step buttons display:none on phones).
+  const probeSelector = '.lp-flow button:visible';
   metrics.interactionProbeSelector = probeSelector;
   await page.locator(probeSelector).first().click();
   await page.waitForTimeout(80);

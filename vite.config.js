@@ -1,8 +1,40 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+/**
+ * W13: preload the hero-critical webfonts.
+ *
+ * The site is client-rendered, so the @font-face rules can only be discovered
+ * after React has painted markup (~340 ms into startup, measured) — the fonts
+ * were arriving just in time for the LCP headline. The three faces that paint
+ * the above-the-fold hero (Newsreader roman + italic for the display line, the
+ * italic `<em>` included, and Instrument Sans for lede/CTAs) are declared as
+ * preloads here so their fetches start at HTML parse. Archivo (figures) and
+ * IBM Plex Mono (labels) stay lazy — they earn nothing above the fold.
+ * Zero dependencies: the hashed filenames are read from the build bundle.
+ */
+function preloadHeroFonts() {
+  return {
+    name: 'preload-hero-fonts',
+    enforce: 'post',
+    transformIndexHtml(html, ctx) {
+      if (!ctx.bundle) return html;
+      const faces = Object.keys(ctx.bundle).filter(
+        (name) =>
+          name.endsWith('.woff2') &&
+          !name.includes('latin-ext') &&
+          /newsreader-latin-opsz-(normal|italic)|instrument-sans/.test(name),
+      );
+      const links = faces
+        .map((name) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${name}">`)
+        .join('\n    ');
+      return html.replace('</head>', `    ${links}\n  </head>`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), preloadHeroFonts()],
   build: {
     // W12.8. The only chunk over the default 500 kB warning limit is
     // `three.module` at 694.40 kB (176.18 kB gzip), and it is *already* lazy:

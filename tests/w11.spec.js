@@ -61,21 +61,19 @@ test.describe('W11 scroll effect contracts', () => {
     await expect(page.locator('.w11-line-mask')).toHaveCount(3);
     await expect(page.locator('.w11-editorial')).toHaveCount(0);
   });
-  test('03 product evidence is a framed plate with a real capture', async ({ page }) => {
-    // W12.5's scrubbed scale sat the capture inside its own frame like a
-    // letterboxed screenshot, and put the provenance note ~900px below the
-    // thing it described. The plate now frames the capture and captions it
-    // in place; the assertion follows that.
+  test('03 the homepage carries no application captures; evidence is captioned on /product', async ({ page }) => {
+    // W12.9 brand rule: no application screenshots on the homepage. The hero
+    // plate, the counter plate and the focus viewer moved to /product, which
+    // is where evidence is presented with its provenance attached. The
+    // contract asserts both halves: none here, captioned there.
     await page.goto('/');
-    await expect(page.locator('.w11-plate img')).toHaveAttribute('src', /counter-dark/);
-    const caption = page.locator('.w11-plate__caption');
-    await expect(caption).toContainText(/not a native Windows screenshot/i);
-    // The caption must travel with the image, not sit a scroll below it.
-    const [img, cap] = await Promise.all([
-      page.locator('.w11-plate img').boundingBox(),
-      caption.boundingBox(),
-    ]);
-    expect(cap.y - (img.y + img.height)).toBeLessThan(80);
+    await expect(page.locator('img[src*="/product/captures/"]')).toHaveCount(0);
+    await expect(page.locator('.w11-plate, .w11-focus')).toHaveCount(0);
+    await page.goto('/product');
+    await expect(page.locator('[data-product-media]').first()).toBeVisible();
+    const provenance = page.locator('.lp-provenance').first();
+    await expect(provenance).toContainText(/Synthetic test data/i);
+    await expect(provenance).toContainText(/Not a native Windows screenshot/i);
   });
   test('04 editorial lines have masks and semantic text', async ({ page }) => { await page.goto('/'); await expect(page.locator('.w11-line-mask')).toHaveCount(3); await expect(page.locator('.w11-line-mask').first()).toHaveCSS('overflow', 'hidden'); });
   test('05 the closing chapter no longer needs a marquee to state scope', async ({ page }) => {
@@ -104,7 +102,14 @@ test.describe('W11 scroll effect contracts', () => {
     await expect(page.locator('.w11-movements__row').first()).not.toHaveCSS('position', 'sticky');
     await expect(page.locator('.w11-workflows__intro')).toHaveCSS('position', 'sticky');
   });
-  test('09 focus frame changes authentic workspace on selection', async ({ page }) => { await page.goto('/'); const focus = page.locator('.w11-focus'); await focus.getByRole('button', {name:/See stock/}).click(); await expect(focus.locator('img:not([aria-hidden="true"])')).toHaveAttribute('src', /stock-dark/); });
+  test('09 the removed focus viewer leaves no orphaned controller', async ({ page }) => {
+    // The focus viewer scrubbed and zoomed application captures on the
+    // homepage; the W12.9 brand rules moved that evidence to /product. If a
+    // future change revives the markup without its reason, this fails loudly.
+    await page.goto('/');
+    await expect(page.locator('.w11-focus')).toHaveCount(0);
+    await expect(page.locator('.w11-focus__controls button')).toHaveCount(0);
+  });
   test('10 illustrative transaction allows step selection', async ({ page }) => { await page.goto('/'); const flow = page.locator('.lp-flow'); await expect(flow).toContainText(/illustrative/i); await flow.getByRole('button', { name: /Step 3/i }).click(); await expect(flow).toHaveAttribute('data-active-step', '2'); await expect(flow).toContainText('₹329.80'); });
   test('rapid and reverse scrolling keeps page usable', async ({ page }) => { const errors=[]; page.on('pageerror', e => errors.push(e.message)); await page.goto('/'); await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await page.evaluate(() => scrollTo(0, 0)); await expect(page.locator('#w11-title')).toBeVisible(); expect(errors).toEqual([]); });
 });
