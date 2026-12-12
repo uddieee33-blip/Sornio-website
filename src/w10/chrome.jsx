@@ -345,8 +345,10 @@ export function SiteFooter({ onNavigate }) {
                 and the wordmark are shown at their real relationship. */}
             <SornioLockup height={19} className="lp-brand__lockup" />
           </AppLink>
+          {/* W12.9: the brand has no public tagline (brand rules). This is a
+              plain description of what is being built, not a standing line. */}
           <p className="lp-footer__tag">
-            Powering possibilities. Offline-first desktop retail software for Indian shops, in development.
+            Offline-first desktop retail software for Indian shops, in development.
           </p>
           <p className="lp-footer__mark-note">
             Temporary brand mark shown while final identity artwork awaits approval.
@@ -382,7 +384,7 @@ export function SiteFooter({ onNavigate }) {
       <div className="lp-wrap lp-footer__base">
         <span>© 2026 Sornio · Pre-release development preview</span>
         <span className="lp-footer__disclaimer">
-          Desktop captures show running apps/desktop with synthetic test data. Sample bill figures are illustrative.
+          Desktop captures on the product pages show the running application with synthetic test data. Sample bill figures are illustrative.
         </span>
         <a className="lp-footer__top" href="#top" onClick={scrollToTop}>
           Back to top <ArrowIcon size={13} direction="up" />

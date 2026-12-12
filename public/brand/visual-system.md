@@ -1,10 +1,10 @@
 # Sornio website visual system — W04 working direction
 
-This is a website art-direction record, not a permanent corporate identity decision. The Sornio logo has not been approved; the wordmark, three-stroke mark and preview favicon remain explicitly provisional until founder approval. The current public tagline is “Powering possibilities.”
+This is a website art-direction record, not a permanent corporate identity decision. The Sornio logo has not been approved; the wordmark, three-stroke mark and preview favicon remain explicitly provisional until founder approval. The brand carries **no public tagline**: both “Small business, big numbers.” and “Powering possibilities.” are retired and must not be reintroduced.
 
 ## Quiet power
 
-- **Voice:** composed, warm, precise and grounded in the work of Indian small businesses. Use the exact established tagline, “Powering possibilities.”
+- **Voice:** composed, warm, precise and grounded in the work of Indian small businesses. No standing tagline is used; each route speaks in full sentences and no line is repeated as a brand sign-off.
 - **Palette:** paper `#f4f1e9`, soft paper `#e9e5da`, ink `#242720`, graphite `#222620`, raised graphite `#2c302a`, and burnt-clay accent `#cf6547` (deep accent `#ae4b32`). Keep clay for deliberate emphasis; do not turn every surface into an accent surface.
 - **Typography:** DM Sans Variable for readable working copy; Manrope Variable for confident display and interface labels; the system serif stack for human, editorial counterpoint. Preserve the distinction rather than introducing more font families.
 - **Composition:** a 1320px editorial measure with fluid outer gutters; generous paper margins; ruled chapter numbers; clear alignment; information panels appear only where they explain an actual product concept.

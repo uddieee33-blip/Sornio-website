@@ -1,6 +1,6 @@
 {
-  "measuredAt": "2026-12-10T12:59:45.898Z",
-  "sourceRevision": "4a7b1fe397fba974e06549fa10b9a64691c4c62f",
+  "measuredAt": "2026-12-12T09:39:37.249Z",
+  "sourceRevision": "54d34a74c0715fe19434fe932d89266c242b3f8e",
   "browser": {
     "name": "Chromium headless shell",
     "version": "158.0.8127.0",
@@ -12,13 +12,13 @@
   "assets": [
     {
       "file": "index.html",
-      "bytes": 1800,
-      "gzipBytes": 838
+      "bytes": 1810,
+      "gzipBytes": 830
     },
     {
-      "file": "assets/Chooser-CIfstx22.js",
+      "file": "assets/Chooser-D1NhM4pC.js",
       "bytes": 3756,
-      "gzipBytes": 1613
+      "gzipBytes": 1611
     },
     {
       "file": "assets/Chooser-F6GgmP39.css",
@@ -31,14 +31,14 @@
       "gzipBytes": 3429
     },
     {
-      "file": "assets/ConceptA-CevZE7Z-.js",
+      "file": "assets/ConceptA-CbeCcmd_.js",
       "bytes": 10851,
-      "gzipBytes": 3224
+      "gzipBytes": 3222
     },
     {
-      "file": "assets/ConceptB-eABE1zKl.js",
+      "file": "assets/ConceptB-CotBL1Of.js",
       "bytes": 10766,
-      "gzipBytes": 3150
+      "gzipBytes": 3148
     },
     {
       "file": "assets/ConceptB-zwpGSxM_.css",
@@ -46,9 +46,9 @@
       "gzipBytes": 2833
     },
     {
-      "file": "assets/ConceptC-BiPfwuA8.js",
+      "file": "assets/ConceptC-CXnTpEHo.js",
       "bytes": 8631,
-      "gzipBytes": 2709
+      "gzipBytes": 2706
     },
     {
       "file": "assets/ConceptC-Cn1qXgef.css",
@@ -56,24 +56,34 @@
       "gzipBytes": 2819
     },
     {
+      "file": "assets/Concepts-C105g70v.js",
+      "bytes": 4104,
+      "gzipBytes": 1592
+    },
+    {
       "file": "assets/Concepts-DLTpld2F.css",
       "bytes": 7644,
       "gzipBytes": 2384
     },
     {
-      "file": "assets/Concepts-xMkzijQ8.js",
-      "bytes": 4104,
-      "gzipBytes": 1594
+      "file": "assets/IdentityBoard-BHfw1R1b.css",
+      "bytes": 4376,
+      "gzipBytes": 1336
     },
     {
-      "file": "assets/OperationsModel-BlWHwVp6.js",
+      "file": "assets/IdentityBoard-CFiGUn3Q.js",
+      "bytes": 10305,
+      "gzipBytes": 2569
+    },
+    {
+      "file": "assets/OperationsModel-C8RCJrkE.js",
       "bytes": 3484,
-      "gzipBytes": 1712
+      "gzipBytes": 1711
     },
     {
-      "file": "assets/Precision-B_4WpLwI.js",
-      "bytes": 17306,
-      "gzipBytes": 5495
+      "file": "assets/Precision-C11EXugD.js",
+      "bytes": 16468,
+      "gzipBytes": 5194
     },
     {
       "file": "assets/Precision-eWwRgB0B.css",
@@ -81,7 +91,7 @@
       "gzipBytes": 5431
     },
     {
-      "file": "assets/ScrollTrigger-aOJoEqgK.js",
+      "file": "assets/ScrollTrigger-UXuRStrf.js",
       "bytes": 42913,
       "gzipBytes": 17488
     },
@@ -91,9 +101,9 @@
       "gzipBytes": 1544
     },
     {
-      "file": "assets/Studies-j3RVOeGX.js",
+      "file": "assets/Studies-CyVFLQ6M.js",
       "bytes": 1832,
-      "gzipBytes": 748
+      "gzipBytes": 747
     },
     {
       "file": "assets/archivo-latin-wght-normal-E0tuGl4L.woff2",
@@ -101,9 +111,9 @@
       "gzipBytes": 34961
     },
     {
-      "file": "assets/gsap-g6Rg7Puq.js",
+      "file": "assets/gsap-CL0WVT4A.js",
       "bytes": 70450,
-      "gzipBytes": 27401
+      "gzipBytes": 27400
     },
     {
       "file": "assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
@@ -116,9 +126,14 @@
       "gzipBytes": 14927
     },
     {
-      "file": "assets/index-j1QOFAoG.js",
-      "bytes": 222354,
-      "gzipBytes": 69185
+      "file": "assets/identity-jGkXifb_.js",
+      "bytes": 3783,
+      "gzipBytes": 1581
+    },
+    {
+      "file": "assets/index--BCebs6q.js",
+      "bytes": 222585,
+      "gzipBytes": 69270
     },
     {
       "file": "assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2",
@@ -176,19 +191,19 @@
       "gzipBytes": 11955
     },
     {
-      "file": "assets/product-DYPiO4Np.js",
+      "file": "assets/product-CYCv6I_n.js",
       "bytes": 5832,
-      "gzipBytes": 2262
+      "gzipBytes": 2260
     },
     {
-      "file": "assets/productMedia-QQxlP9CW.js",
-      "bytes": 11811,
-      "gzipBytes": 4668
+      "file": "assets/productMedia-BZF50Vyn.js",
+      "bytes": 9610,
+      "gzipBytes": 3656
     },
     {
-      "file": "assets/sculptureScene-BlUBt3Rz.js",
-      "bytes": 8091,
-      "gzipBytes": 3693
+      "file": "assets/sculptureScene-9WXa16TJ.js",
+      "bytes": 8412,
+      "gzipBytes": 3802
     },
     {
       "file": "assets/three.module-e1T0C05J.js",
@@ -196,9 +211,9 @@
       "gzipBytes": 174689
     },
     {
-      "file": "assets/w09-DGcOz9qY.js",
+      "file": "assets/w09-8ptbFvIJ.js",
       "bytes": 1580,
-      "gzipBytes": 693
+      "gzipBytes": 690
     },
     {
       "file": "assets/w09-n3nttXy_.css",
@@ -206,14 +221,14 @@
       "gzipBytes": 2589
     },
     {
-      "file": "assets/w10-DdoDvCr6.js",
-      "bytes": 111101,
-      "gzipBytes": 32048
+      "file": "assets/w10-D6MBrJeX.js",
+      "bytes": 107609,
+      "gzipBytes": 31169
     },
     {
-      "file": "assets/w10-DzXpkWc4.css",
-      "bytes": 64443,
-      "gzipBytes": 13020
+      "file": "assets/w10-LUxpE6BK.css",
+      "bytes": 62206,
+      "gzipBytes": 12541
     }
   ],
   "freshContextRuns": [
@@ -225,87 +240,356 @@
       },
       "iteration": 1,
       "receivedHTTPStatus": 200,
-      "browserWallTimeMs": 2345,
+      "browserWallTimeMs": 5574,
       "navigation": {
-        "responseStartMs": 2,
-        "domContentLoadedMs": 29,
-        "loadEventMs": 29,
-        "firstContentfulPaintMs": 476
+        "responseStartMs": 3,
+        "domContentLoadedMs": 35,
+        "loadEventMs": 35,
+        "firstContentfulPaintMs": 488
       },
-      "observedLargestContentfulPaintMs": 476,
-      "cumulativeLayoutShiftBeforeScroll": 0.0004,
-      "longTaskCount": 1,
-      "longTaskDurationMs": 52,
-      "resourceCount": 13,
-      "transferredResourceBytes": 702651,
+      "observedLargestContentfulPaintMs": 516,
+      "cumulativeLayoutShiftBeforeScroll": 0.0221,
+      "longTaskCount": 2,
+      "longTaskDurationMs": 799,
+      "resourceCount": 15,
+      "transferredResourceBytes": 706347,
       "resources": [
         {
           "type": "script",
-          "name": "/assets/index-j1QOFAoG.js",
-          "durationMs": 14,
-          "decodedBytes": 222354,
-          "transferBytes": 69485
+          "name": "/assets/index--BCebs6q.js",
+          "durationMs": 12,
+          "decodedBytes": 222585,
+          "transferBytes": 69570
         },
         {
           "type": "script",
-          "name": "/assets/w10-DdoDvCr6.js",
-          "durationMs": 5,
-          "decodedBytes": 111101,
-          "transferBytes": 32348
+          "name": "/assets/w10-D6MBrJeX.js",
+          "durationMs": 6,
+          "decodedBytes": 107609,
+          "transferBytes": 31469
         },
         {
           "type": "script",
-          "name": "/assets/gsap-g6Rg7Puq.js",
-          "durationMs": 11,
+          "name": "/assets/gsap-CL0WVT4A.js",
+          "durationMs": 6,
           "decodedBytes": 70450,
-          "transferBytes": 27701
+          "transferBytes": 27700
         },
         {
           "type": "script",
-          "name": "/assets/ScrollTrigger-aOJoEqgK.js",
-          "durationMs": 11,
+          "name": "/assets/ScrollTrigger-UXuRStrf.js",
+          "durationMs": 19,
           "decodedBytes": 42913,
           "transferBytes": 17788
         },
         {
           "type": "script",
-          "name": "/assets/productMedia-QQxlP9CW.js",
-          "durationMs": 10,
-          "decodedBytes": 11811,
-          "transferBytes": 4968
+          "name": "/assets/productMedia-BZF50Vyn.js",
+          "durationMs": 18,
+          "decodedBytes": 9610,
+          "transferBytes": 3956
+        },
+        {
+          "type": "script",
+          "name": "/assets/identity-jGkXifb_.js",
+          "durationMs": 18,
+          "decodedBytes": 3783,
+          "transferBytes": 1881
         },
         {
           "type": "link",
-          "name": "/assets/w10-DzXpkWc4.css",
-          "durationMs": 11,
-          "decodedBytes": 64443,
-          "transferBytes": 13320
+          "name": "/assets/w10-LUxpE6BK.css",
+          "durationMs": 18,
+          "decodedBytes": 62206,
+          "transferBytes": 12841
         },
         {
           "type": "css",
           "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
-          "durationMs": 51,
+          "durationMs": 83,
           "decodedBytes": 30092,
           "transferBytes": 30392
         },
         {
           "type": "css",
           "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
-          "durationMs": 47,
+          "durationMs": 85,
           "decodedBytes": 146872,
           "transferBytes": 147172
         },
         {
           "type": "css",
           "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
-          "durationMs": 52,
+          "durationMs": 90,
           "decodedBytes": 132000,
           "transferBytes": 132300
         },
         {
           "type": "css",
           "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+          "durationMs": 76,
+          "decodedBytes": 14648,
+          "transferBytes": 14948
+        },
+        {
+          "type": "css",
+          "name": "/assets/archivo-latin-wght-normal-E0tuGl4L.woff2",
+          "durationMs": 98,
+          "decodedBytes": 34928,
+          "transferBytes": 35228
+        },
+        {
+          "type": "script",
+          "name": "/assets/sculptureScene-9WXa16TJ.js",
+          "durationMs": 3,
+          "decodedBytes": 8412,
+          "transferBytes": 4102
+        },
+        {
+          "type": "script",
+          "name": "/assets/three.module-e1T0C05J.js",
+          "durationMs": 61,
+          "decodedBytes": 694406,
+          "transferBytes": 174989
+        },
+        {
+          "type": "script",
+          "name": "/assets/OperationsModel-C8RCJrkE.js",
+          "durationMs": 27,
+          "decodedBytes": 3484,
+          "transferBytes": 2011
+        }
+      ],
+      "interactionProbeSelector": ".lp-flow button:visible",
+      "syntheticCapabilityClickDurationMs": null
+    },
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 2,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 5465,
+      "navigation": {
+        "responseStartMs": 2,
+        "domContentLoadedMs": 30,
+        "loadEventMs": 30,
+        "firstContentfulPaintMs": 412
+      },
+      "observedLargestContentfulPaintMs": 456,
+      "cumulativeLayoutShiftBeforeScroll": 0.0059,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 629,
+      "resourceCount": 15,
+      "transferredResourceBytes": 706347,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index--BCebs6q.js",
+          "durationMs": 14,
+          "decodedBytes": 222585,
+          "transferBytes": 69570
+        },
+        {
+          "type": "script",
+          "name": "/assets/w10-D6MBrJeX.js",
+          "durationMs": 5,
+          "decodedBytes": 107609,
+          "transferBytes": 31469
+        },
+        {
+          "type": "script",
+          "name": "/assets/gsap-CL0WVT4A.js",
+          "durationMs": 14,
+          "decodedBytes": 70450,
+          "transferBytes": 27700
+        },
+        {
+          "type": "script",
+          "name": "/assets/ScrollTrigger-UXuRStrf.js",
+          "durationMs": 13,
+          "decodedBytes": 42913,
+          "transferBytes": 17788
+        },
+        {
+          "type": "script",
+          "name": "/assets/productMedia-BZF50Vyn.js",
+          "durationMs": 16,
+          "decodedBytes": 9610,
+          "transferBytes": 3956
+        },
+        {
+          "type": "script",
+          "name": "/assets/identity-jGkXifb_.js",
+          "durationMs": 18,
+          "decodedBytes": 3783,
+          "transferBytes": 1881
+        },
+        {
+          "type": "link",
+          "name": "/assets/w10-LUxpE6BK.css",
+          "durationMs": 17,
+          "decodedBytes": 62206,
+          "transferBytes": 12841
+        },
+        {
+          "type": "css",
+          "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
           "durationMs": 56,
+          "decodedBytes": 30092,
+          "transferBytes": 30392
+        },
+        {
+          "type": "css",
+          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "durationMs": 55,
+          "decodedBytes": 146872,
+          "transferBytes": 147172
+        },
+        {
+          "type": "css",
+          "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
+          "durationMs": 55,
+          "decodedBytes": 132000,
+          "transferBytes": 132300
+        },
+        {
+          "type": "css",
+          "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+          "durationMs": 54,
+          "decodedBytes": 14648,
+          "transferBytes": 14948
+        },
+        {
+          "type": "css",
+          "name": "/assets/archivo-latin-wght-normal-E0tuGl4L.woff2",
+          "durationMs": 54,
+          "decodedBytes": 34928,
+          "transferBytes": 35228
+        },
+        {
+          "type": "script",
+          "name": "/assets/sculptureScene-9WXa16TJ.js",
+          "durationMs": 4,
+          "decodedBytes": 8412,
+          "transferBytes": 4102
+        },
+        {
+          "type": "script",
+          "name": "/assets/three.module-e1T0C05J.js",
+          "durationMs": 30,
+          "decodedBytes": 694406,
+          "transferBytes": 174989
+        },
+        {
+          "type": "script",
+          "name": "/assets/OperationsModel-C8RCJrkE.js",
+          "durationMs": 2,
+          "decodedBytes": 3484,
+          "transferBytes": 2011
+        }
+      ],
+      "interactionProbeSelector": ".lp-flow button:visible",
+      "syntheticCapabilityClickDurationMs": 40
+    },
+    {
+      "deviceProfile": "Desktop Chromium 1440x1000",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "iteration": 3,
+      "receivedHTTPStatus": 200,
+      "browserWallTimeMs": 5223,
+      "navigation": {
+        "responseStartMs": 5,
+        "domContentLoadedMs": 39,
+        "loadEventMs": 39,
+        "firstContentfulPaintMs": 428
+      },
+      "observedLargestContentfulPaintMs": 472,
+      "cumulativeLayoutShiftBeforeScroll": 0.0004,
+      "longTaskCount": 2,
+      "longTaskDurationMs": 796,
+      "resourceCount": 15,
+      "transferredResourceBytes": 706347,
+      "resources": [
+        {
+          "type": "script",
+          "name": "/assets/index--BCebs6q.js",
+          "durationMs": 14,
+          "decodedBytes": 222585,
+          "transferBytes": 69570
+        },
+        {
+          "type": "script",
+          "name": "/assets/w10-D6MBrJeX.js",
+          "durationMs": 6,
+          "decodedBytes": 107609,
+          "transferBytes": 31469
+        },
+        {
+          "type": "script",
+          "name": "/assets/gsap-CL0WVT4A.js",
+          "durationMs": 18,
+          "decodedBytes": 70450,
+          "transferBytes": 27700
+        },
+        {
+          "type": "script",
+          "name": "/assets/ScrollTrigger-UXuRStrf.js",
+          "durationMs": 18,
+          "decodedBytes": 42913,
+          "transferBytes": 17788
+        },
+        {
+          "type": "script",
+          "name": "/assets/productMedia-BZF50Vyn.js",
+          "durationMs": 18,
+          "decodedBytes": 9610,
+          "transferBytes": 3956
+        },
+        {
+          "type": "script",
+          "name": "/assets/identity-jGkXifb_.js",
+          "durationMs": 17,
+          "decodedBytes": 3783,
+          "transferBytes": 1881
+        },
+        {
+          "type": "link",
+          "name": "/assets/w10-LUxpE6BK.css",
+          "durationMs": 7,
+          "decodedBytes": 62206,
+          "transferBytes": 12841
+        },
+        {
+          "type": "css",
+          "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
+          "durationMs": 57,
+          "decodedBytes": 30092,
+          "transferBytes": 30392
+        },
+        {
+          "type": "css",
+          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "durationMs": 61,
+          "decodedBytes": 146872,
+          "transferBytes": 147172
+        },
+        {
+          "type": "css",
+          "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
+          "durationMs": 61,
+          "decodedBytes": 132000,
+          "transferBytes": 132300
+        },
+        {
+          "type": "css",
+          "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+          "durationMs": 58,
           "decodedBytes": 14648,
           "transferBytes": 14948
         },
@@ -318,255 +602,28 @@
         },
         {
           "type": "script",
-          "name": "/assets/OperationsModel-BlWHwVp6.js",
-          "durationMs": 11,
-          "decodedBytes": 3484,
-          "transferBytes": 2012
+          "name": "/assets/sculptureScene-9WXa16TJ.js",
+          "durationMs": 3,
+          "decodedBytes": 8412,
+          "transferBytes": 4102
         },
         {
           "type": "script",
           "name": "/assets/three.module-e1T0C05J.js",
-          "durationMs": 18,
+          "durationMs": 24,
           "decodedBytes": 694406,
           "transferBytes": 174989
-        }
-      ],
-      "interactionProbeSelector": ".w11-focus__controls button",
-      "syntheticCapabilityClickDurationMs": 48
-    },
-    {
-      "deviceProfile": "Desktop Chromium 1440x1000",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "iteration": 2,
-      "receivedHTTPStatus": 200,
-      "browserWallTimeMs": 2222,
-      "navigation": {
-        "responseStartMs": 2,
-        "domContentLoadedMs": 28,
-        "loadEventMs": 28,
-        "firstContentfulPaintMs": 420
-      },
-      "observedLargestContentfulPaintMs": 420,
-      "cumulativeLayoutShiftBeforeScroll": 0.0059,
-      "longTaskCount": 0,
-      "longTaskDurationMs": 0,
-      "resourceCount": 13,
-      "transferredResourceBytes": 702651,
-      "resources": [
-        {
-          "type": "script",
-          "name": "/assets/index-j1QOFAoG.js",
-          "durationMs": 12,
-          "decodedBytes": 222354,
-          "transferBytes": 69485
         },
         {
           "type": "script",
-          "name": "/assets/w10-DdoDvCr6.js",
-          "durationMs": 12,
-          "decodedBytes": 111101,
-          "transferBytes": 32348
-        },
-        {
-          "type": "script",
-          "name": "/assets/gsap-g6Rg7Puq.js",
-          "durationMs": 12,
-          "decodedBytes": 70450,
-          "transferBytes": 27701
-        },
-        {
-          "type": "script",
-          "name": "/assets/ScrollTrigger-aOJoEqgK.js",
-          "durationMs": 8,
-          "decodedBytes": 42913,
-          "transferBytes": 17788
-        },
-        {
-          "type": "script",
-          "name": "/assets/productMedia-QQxlP9CW.js",
-          "durationMs": 8,
-          "decodedBytes": 11811,
-          "transferBytes": 4968
-        },
-        {
-          "type": "link",
-          "name": "/assets/w10-DzXpkWc4.css",
-          "durationMs": 12,
-          "decodedBytes": 64443,
-          "transferBytes": 13320
-        },
-        {
-          "type": "css",
-          "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
-          "durationMs": 39,
-          "decodedBytes": 30092,
-          "transferBytes": 30392
-        },
-        {
-          "type": "css",
-          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
-          "durationMs": 38,
-          "decodedBytes": 146872,
-          "transferBytes": 147172
-        },
-        {
-          "type": "css",
-          "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
-          "durationMs": 39,
-          "decodedBytes": 132000,
-          "transferBytes": 132300
-        },
-        {
-          "type": "css",
-          "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
-          "durationMs": 41,
-          "decodedBytes": 14648,
-          "transferBytes": 14948
-        },
-        {
-          "type": "css",
-          "name": "/assets/archivo-latin-wght-normal-E0tuGl4L.woff2",
-          "durationMs": 47,
-          "decodedBytes": 34928,
-          "transferBytes": 35228
-        },
-        {
-          "type": "script",
-          "name": "/assets/OperationsModel-BlWHwVp6.js",
-          "durationMs": 5,
+          "name": "/assets/OperationsModel-C8RCJrkE.js",
+          "durationMs": 2,
           "decodedBytes": 3484,
-          "transferBytes": 2012
-        },
-        {
-          "type": "script",
-          "name": "/assets/three.module-e1T0C05J.js",
-          "durationMs": 18,
-          "decodedBytes": 694406,
-          "transferBytes": 174989
+          "transferBytes": 2011
         }
       ],
-      "interactionProbeSelector": ".w11-focus__controls button",
-      "syntheticCapabilityClickDurationMs": 40
-    },
-    {
-      "deviceProfile": "Desktop Chromium 1440x1000",
-      "viewport": {
-        "width": 1440,
-        "height": 1000
-      },
-      "iteration": 3,
-      "receivedHTTPStatus": 200,
-      "browserWallTimeMs": 2205,
-      "navigation": {
-        "responseStartMs": 6,
-        "domContentLoadedMs": 32,
-        "loadEventMs": 32,
-        "firstContentfulPaintMs": 420
-      },
-      "observedLargestContentfulPaintMs": 468,
-      "cumulativeLayoutShiftBeforeScroll": 0.0004,
-      "longTaskCount": 0,
-      "longTaskDurationMs": 0,
-      "resourceCount": 13,
-      "transferredResourceBytes": 702651,
-      "resources": [
-        {
-          "type": "script",
-          "name": "/assets/index-j1QOFAoG.js",
-          "durationMs": 12,
-          "decodedBytes": 222354,
-          "transferBytes": 69485
-        },
-        {
-          "type": "script",
-          "name": "/assets/w10-DdoDvCr6.js",
-          "durationMs": 4,
-          "decodedBytes": 111101,
-          "transferBytes": 32348
-        },
-        {
-          "type": "script",
-          "name": "/assets/gsap-g6Rg7Puq.js",
-          "durationMs": 9,
-          "decodedBytes": 70450,
-          "transferBytes": 27701
-        },
-        {
-          "type": "script",
-          "name": "/assets/ScrollTrigger-aOJoEqgK.js",
-          "durationMs": 15,
-          "decodedBytes": 42913,
-          "transferBytes": 17788
-        },
-        {
-          "type": "link",
-          "name": "/assets/w10-DzXpkWc4.css",
-          "durationMs": 13,
-          "decodedBytes": 64443,
-          "transferBytes": 13320
-        },
-        {
-          "type": "script",
-          "name": "/assets/productMedia-QQxlP9CW.js",
-          "durationMs": 14,
-          "decodedBytes": 11811,
-          "transferBytes": 4968
-        },
-        {
-          "type": "css",
-          "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
-          "durationMs": 42,
-          "decodedBytes": 30092,
-          "transferBytes": 30392
-        },
-        {
-          "type": "css",
-          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
-          "durationMs": 42,
-          "decodedBytes": 146872,
-          "transferBytes": 147172
-        },
-        {
-          "type": "css",
-          "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
-          "durationMs": 46,
-          "decodedBytes": 132000,
-          "transferBytes": 132300
-        },
-        {
-          "type": "css",
-          "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
-          "durationMs": 45,
-          "decodedBytes": 14648,
-          "transferBytes": 14948
-        },
-        {
-          "type": "css",
-          "name": "/assets/archivo-latin-wght-normal-E0tuGl4L.woff2",
-          "durationMs": 47,
-          "decodedBytes": 34928,
-          "transferBytes": 35228
-        },
-        {
-          "type": "script",
-          "name": "/assets/OperationsModel-BlWHwVp6.js",
-          "durationMs": 12,
-          "decodedBytes": 3484,
-          "transferBytes": 2012
-        },
-        {
-          "type": "script",
-          "name": "/assets/three.module-e1T0C05J.js",
-          "durationMs": 19,
-          "decodedBytes": 694406,
-          "transferBytes": 174989
-        }
-      ],
-      "interactionProbeSelector": ".w11-focus__controls button",
-      "syntheticCapabilityClickDurationMs": 40
+      "interactionProbeSelector": ".lp-flow button:visible",
+      "syntheticCapabilityClickDurationMs": 32
     },
     {
       "deviceProfile": "Mobile Chromium emulation 390x844",
@@ -576,107 +633,128 @@
       },
       "iteration": 1,
       "receivedHTTPStatus": 200,
-      "browserWallTimeMs": 1568,
+      "browserWallTimeMs": 4070,
       "navigation": {
-        "responseStartMs": 2,
-        "domContentLoadedMs": 29,
-        "loadEventMs": 29,
-        "firstContentfulPaintMs": 432
+        "responseStartMs": 3,
+        "domContentLoadedMs": 34,
+        "loadEventMs": 34,
+        "firstContentfulPaintMs": 408
       },
-      "observedLargestContentfulPaintMs": null,
+      "observedLargestContentfulPaintMs": 468,
       "cumulativeLayoutShiftBeforeScroll": 0,
-      "longTaskCount": 0,
-      "longTaskDurationMs": 0,
-      "resourceCount": 12,
-      "transferredResourceBytes": 540854,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 829,
+      "resourceCount": 15,
+      "transferredResourceBytes": 719540,
       "resources": [
         {
           "type": "script",
-          "name": "/assets/index-j1QOFAoG.js",
+          "name": "/assets/index--BCebs6q.js",
           "durationMs": 12,
-          "decodedBytes": 222354,
-          "transferBytes": 69485
+          "decodedBytes": 222585,
+          "transferBytes": 69570
         },
         {
           "type": "script",
-          "name": "/assets/w10-DdoDvCr6.js",
-          "durationMs": 7,
-          "decodedBytes": 111101,
-          "transferBytes": 32348
-        },
-        {
-          "type": "script",
-          "name": "/assets/ScrollTrigger-aOJoEqgK.js",
+          "name": "/assets/w10-D6MBrJeX.js",
           "durationMs": 6,
+          "decodedBytes": 107609,
+          "transferBytes": 31469
+        },
+        {
+          "type": "script",
+          "name": "/assets/gsap-CL0WVT4A.js",
+          "durationMs": 13,
+          "decodedBytes": 70450,
+          "transferBytes": 27700
+        },
+        {
+          "type": "script",
+          "name": "/assets/ScrollTrigger-UXuRStrf.js",
+          "durationMs": 18,
           "decodedBytes": 42913,
           "transferBytes": 17788
         },
         {
           "type": "script",
-          "name": "/assets/gsap-g6Rg7Puq.js",
-          "durationMs": 7,
-          "decodedBytes": 70450,
-          "transferBytes": 27701
-        },
-        {
-          "type": "script",
-          "name": "/assets/productMedia-QQxlP9CW.js",
-          "durationMs": 6,
-          "decodedBytes": 11811,
-          "transferBytes": 4968
+          "name": "/assets/productMedia-BZF50Vyn.js",
+          "durationMs": 20,
+          "decodedBytes": 9610,
+          "transferBytes": 3956
         },
         {
           "type": "link",
-          "name": "/assets/w10-DzXpkWc4.css",
-          "durationMs": 6,
-          "decodedBytes": 64443,
-          "transferBytes": 13320
+          "name": "/assets/w10-LUxpE6BK.css",
+          "durationMs": 20,
+          "decodedBytes": 62206,
+          "transferBytes": 12841
+        },
+        {
+          "type": "script",
+          "name": "/assets/identity-jGkXifb_.js",
+          "durationMs": 21,
+          "decodedBytes": 3783,
+          "transferBytes": 1881
         },
         {
           "type": "css",
           "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
-          "durationMs": 36,
+          "durationMs": 60,
           "decodedBytes": 30092,
           "transferBytes": 30392
         },
         {
           "type": "css",
           "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
-          "durationMs": 35,
+          "durationMs": 57,
           "decodedBytes": 146872,
           "transferBytes": 147172
         },
         {
           "type": "css",
           "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
-          "durationMs": 45,
+          "durationMs": 63,
           "decodedBytes": 132000,
           "transferBytes": 132300
         },
         {
           "type": "css",
-          "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
-          "durationMs": 48,
-          "decodedBytes": 14648,
-          "transferBytes": 14948
-        },
-        {
-          "type": "css",
           "name": "/assets/ibm-plex-mono-latin-500-normal-DCk7SIos.woff2",
-          "durationMs": 48,
+          "durationMs": 62,
           "decodedBytes": 14904,
           "transferBytes": 15204
         },
         {
           "type": "css",
+          "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+          "durationMs": 63,
+          "decodedBytes": 14648,
+          "transferBytes": 14948
+        },
+        {
+          "type": "css",
           "name": "/assets/archivo-latin-wght-normal-E0tuGl4L.woff2",
-          "durationMs": 48,
+          "durationMs": 63,
           "decodedBytes": 34928,
           "transferBytes": 35228
+        },
+        {
+          "type": "script",
+          "name": "/assets/sculptureScene-9WXa16TJ.js",
+          "durationMs": 4,
+          "decodedBytes": 8412,
+          "transferBytes": 4102
+        },
+        {
+          "type": "script",
+          "name": "/assets/three.module-e1T0C05J.js",
+          "durationMs": 34,
+          "decodedBytes": 694406,
+          "transferBytes": 174989
         }
       ],
-      "interactionProbeSelector": ".w11-focus__controls button",
-      "syntheticCapabilityClickDurationMs": 40
+      "interactionProbeSelector": ".lp-flow button:visible",
+      "syntheticCapabilityClickDurationMs": 32
     },
     {
       "deviceProfile": "Mobile Chromium emulation 390x844",
@@ -686,107 +764,128 @@
       },
       "iteration": 2,
       "receivedHTTPStatus": 200,
-      "browserWallTimeMs": 1485,
+      "browserWallTimeMs": 4389,
       "navigation": {
-        "responseStartMs": 2,
+        "responseStartMs": 3,
         "domContentLoadedMs": 34,
         "loadEventMs": 34,
-        "firstContentfulPaintMs": 424
+        "firstContentfulPaintMs": 404
       },
-      "observedLargestContentfulPaintMs": null,
+      "observedLargestContentfulPaintMs": 456,
       "cumulativeLayoutShiftBeforeScroll": 0,
-      "longTaskCount": 0,
-      "longTaskDurationMs": 0,
-      "resourceCount": 12,
-      "transferredResourceBytes": 540854,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 965,
+      "resourceCount": 15,
+      "transferredResourceBytes": 719540,
       "resources": [
         {
           "type": "script",
-          "name": "/assets/index-j1QOFAoG.js",
+          "name": "/assets/index--BCebs6q.js",
           "durationMs": 13,
-          "decodedBytes": 222354,
-          "transferBytes": 69485
+          "decodedBytes": 222585,
+          "transferBytes": 69570
         },
         {
           "type": "script",
-          "name": "/assets/w10-DdoDvCr6.js",
-          "durationMs": 8,
-          "decodedBytes": 111101,
-          "transferBytes": 32348
-        },
-        {
-          "type": "script",
-          "name": "/assets/gsap-g6Rg7Puq.js",
+          "name": "/assets/w10-D6MBrJeX.js",
           "durationMs": 12,
+          "decodedBytes": 107609,
+          "transferBytes": 31469
+        },
+        {
+          "type": "script",
+          "name": "/assets/gsap-CL0WVT4A.js",
+          "durationMs": 19,
           "decodedBytes": 70450,
-          "transferBytes": 27701
+          "transferBytes": 27700
         },
         {
           "type": "script",
-          "name": "/assets/productMedia-QQxlP9CW.js",
-          "durationMs": 7,
-          "decodedBytes": 11811,
-          "transferBytes": 4968
-        },
-        {
-          "type": "script",
-          "name": "/assets/ScrollTrigger-aOJoEqgK.js",
-          "durationMs": 11,
+          "name": "/assets/ScrollTrigger-UXuRStrf.js",
+          "durationMs": 18,
           "decodedBytes": 42913,
           "transferBytes": 17788
         },
         {
+          "type": "script",
+          "name": "/assets/productMedia-BZF50Vyn.js",
+          "durationMs": 18,
+          "decodedBytes": 9610,
+          "transferBytes": 3956
+        },
+        {
+          "type": "script",
+          "name": "/assets/identity-jGkXifb_.js",
+          "durationMs": 18,
+          "decodedBytes": 3783,
+          "transferBytes": 1881
+        },
+        {
           "type": "link",
-          "name": "/assets/w10-DzXpkWc4.css",
-          "durationMs": 7,
-          "decodedBytes": 64443,
-          "transferBytes": 13320
+          "name": "/assets/w10-LUxpE6BK.css",
+          "durationMs": 13,
+          "decodedBytes": 62206,
+          "transferBytes": 12841
         },
         {
           "type": "css",
           "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
-          "durationMs": 32,
+          "durationMs": 54,
           "decodedBytes": 30092,
           "transferBytes": 30392
         },
         {
           "type": "css",
-          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
-          "durationMs": 31,
-          "decodedBytes": 146872,
-          "transferBytes": 147172
-        },
-        {
-          "type": "css",
           "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
-          "durationMs": 34,
+          "durationMs": 52,
           "decodedBytes": 132000,
           "transferBytes": 132300
         },
         {
           "type": "css",
+          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "durationMs": 52,
+          "decodedBytes": 146872,
+          "transferBytes": 147172
+        },
+        {
+          "type": "css",
+          "name": "/assets/ibm-plex-mono-latin-500-normal-DCk7SIos.woff2",
+          "durationMs": 51,
+          "decodedBytes": 14904,
+          "transferBytes": 15204
+        },
+        {
+          "type": "css",
           "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
-          "durationMs": 34,
+          "durationMs": 54,
           "decodedBytes": 14648,
           "transferBytes": 14948
         },
         {
           "type": "css",
           "name": "/assets/archivo-latin-wght-normal-E0tuGl4L.woff2",
-          "durationMs": 34,
+          "durationMs": 55,
           "decodedBytes": 34928,
           "transferBytes": 35228
         },
         {
-          "type": "css",
-          "name": "/assets/ibm-plex-mono-latin-500-normal-DCk7SIos.woff2",
-          "durationMs": 34,
-          "decodedBytes": 14904,
-          "transferBytes": 15204
+          "type": "script",
+          "name": "/assets/sculptureScene-9WXa16TJ.js",
+          "durationMs": 4,
+          "decodedBytes": 8412,
+          "transferBytes": 4102
+        },
+        {
+          "type": "script",
+          "name": "/assets/three.module-e1T0C05J.js",
+          "durationMs": 33,
+          "decodedBytes": 694406,
+          "transferBytes": 174989
         }
       ],
-      "interactionProbeSelector": ".w11-focus__controls button",
-      "syntheticCapabilityClickDurationMs": 32
+      "interactionProbeSelector": ".lp-flow button:visible",
+      "syntheticCapabilityClickDurationMs": 24
     },
     {
       "deviceProfile": "Mobile Chromium emulation 390x844",
@@ -796,107 +895,128 @@
       },
       "iteration": 3,
       "receivedHTTPStatus": 200,
-      "browserWallTimeMs": 1541,
+      "browserWallTimeMs": 4427,
       "navigation": {
-        "responseStartMs": 2,
-        "domContentLoadedMs": 32,
-        "loadEventMs": 32,
-        "firstContentfulPaintMs": 408
+        "responseStartMs": 3,
+        "domContentLoadedMs": 36,
+        "loadEventMs": 36,
+        "firstContentfulPaintMs": 392
       },
-      "observedLargestContentfulPaintMs": 436,
+      "observedLargestContentfulPaintMs": 456,
       "cumulativeLayoutShiftBeforeScroll": 0,
-      "longTaskCount": 0,
-      "longTaskDurationMs": 0,
-      "resourceCount": 12,
-      "transferredResourceBytes": 540854,
+      "longTaskCount": 1,
+      "longTaskDurationMs": 760,
+      "resourceCount": 15,
+      "transferredResourceBytes": 719540,
       "resources": [
         {
           "type": "script",
-          "name": "/assets/index-j1QOFAoG.js",
-          "durationMs": 12,
-          "decodedBytes": 222354,
-          "transferBytes": 69485
+          "name": "/assets/index--BCebs6q.js",
+          "durationMs": 13,
+          "decodedBytes": 222585,
+          "transferBytes": 69570
         },
         {
           "type": "script",
-          "name": "/assets/w10-DdoDvCr6.js",
-          "durationMs": 8,
-          "decodedBytes": 111101,
-          "transferBytes": 32348
+          "name": "/assets/w10-D6MBrJeX.js",
+          "durationMs": 21,
+          "decodedBytes": 107609,
+          "transferBytes": 31469
         },
         {
           "type": "script",
-          "name": "/assets/gsap-g6Rg7Puq.js",
-          "durationMs": 17,
+          "name": "/assets/gsap-CL0WVT4A.js",
+          "durationMs": 20,
           "decodedBytes": 70450,
-          "transferBytes": 27701
+          "transferBytes": 27700
         },
         {
           "type": "script",
-          "name": "/assets/productMedia-QQxlP9CW.js",
-          "durationMs": 16,
-          "decodedBytes": 11811,
-          "transferBytes": 4968
-        },
-        {
-          "type": "script",
-          "name": "/assets/ScrollTrigger-aOJoEqgK.js",
-          "durationMs": 16,
+          "name": "/assets/ScrollTrigger-UXuRStrf.js",
+          "durationMs": 20,
           "decodedBytes": 42913,
           "transferBytes": 17788
         },
         {
+          "type": "script",
+          "name": "/assets/productMedia-BZF50Vyn.js",
+          "durationMs": 20,
+          "decodedBytes": 9610,
+          "transferBytes": 3956
+        },
+        {
           "type": "link",
-          "name": "/assets/w10-DzXpkWc4.css",
-          "durationMs": 15,
-          "decodedBytes": 64443,
-          "transferBytes": 13320
+          "name": "/assets/w10-LUxpE6BK.css",
+          "durationMs": 18,
+          "decodedBytes": 62206,
+          "transferBytes": 12841
+        },
+        {
+          "type": "script",
+          "name": "/assets/identity-jGkXifb_.js",
+          "durationMs": 20,
+          "decodedBytes": 3783,
+          "transferBytes": 1881
         },
         {
           "type": "css",
           "name": "/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
-          "durationMs": 35,
+          "durationMs": 54,
           "decodedBytes": 30092,
           "transferBytes": 30392
         },
         {
           "type": "css",
-          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
-          "durationMs": 35,
-          "decodedBytes": 146872,
-          "transferBytes": 147172
-        },
-        {
-          "type": "css",
           "name": "/assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
-          "durationMs": 39,
+          "durationMs": 63,
           "decodedBytes": 132000,
           "transferBytes": 132300
         },
         {
           "type": "css",
-          "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
-          "durationMs": 39,
-          "decodedBytes": 14648,
-          "transferBytes": 14948
+          "name": "/assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+          "durationMs": 63,
+          "decodedBytes": 146872,
+          "transferBytes": 147172
         },
         {
           "type": "css",
           "name": "/assets/ibm-plex-mono-latin-500-normal-DCk7SIos.woff2",
-          "durationMs": 40,
+          "durationMs": 59,
           "decodedBytes": 14904,
           "transferBytes": 15204
         },
         {
           "type": "css",
+          "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+          "durationMs": 60,
+          "decodedBytes": 14648,
+          "transferBytes": 14948
+        },
+        {
+          "type": "css",
           "name": "/assets/archivo-latin-wght-normal-E0tuGl4L.woff2",
-          "durationMs": 42,
+          "durationMs": 71,
           "decodedBytes": 34928,
           "transferBytes": 35228
+        },
+        {
+          "type": "script",
+          "name": "/assets/sculptureScene-9WXa16TJ.js",
+          "durationMs": 3,
+          "decodedBytes": 8412,
+          "transferBytes": 4102
+        },
+        {
+          "type": "script",
+          "name": "/assets/three.module-e1T0C05J.js",
+          "durationMs": 42,
+          "decodedBytes": 694406,
+          "transferBytes": 174989
         }
       ],
-      "interactionProbeSelector": ".w11-focus__controls button",
-      "syntheticCapabilityClickDurationMs": 32
+      "interactionProbeSelector": ".lp-flow button:visible",
+      "syntheticCapabilityClickDurationMs": 24
     }
   ]
 }

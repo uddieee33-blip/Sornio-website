@@ -235,9 +235,36 @@ export function mountSculpture(
     instantProgress = false,
   } = {},
 ) {
+  // W12.9: get the context from the canvas we are about to use — the fix
+  // OperationsModel has carried since W12.6. Constructing WebGLRenderer bare
+  // makes three log "Error creating WebGL context" to the console before it
+  // throws; the try/catch swallowed the throw and left the console error
+  // behind. Pre-acquiring removes that path entirely: if the context is null
+  // the rendered poster stays and nothing is logged. The canvas and context
+  // are handed to the renderer so no second initialisation happens.
+  const canvas = document.createElement('canvas');
+  const contextAttributes = {
+    alpha: true,
+    antialias: true,
+    depth: true,
+    stencil: true,
+    premultipliedAlpha: true,
+    preserveDrawingBuffer,
+    powerPreference: 'high-performance',
+    failIfMajorPerformanceCaveat: false,
+  };
+  let context;
+  try {
+    context = canvas.getContext('webgl2', contextAttributes) || canvas.getContext('webgl', contextAttributes);
+  } catch {
+    context = null;
+  }
+  if (!context) return () => {};
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
+      canvas,
+      context,
       alpha: true,
       antialias: true,
       preserveDrawingBuffer,
